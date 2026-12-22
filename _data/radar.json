@@ -766,7 +766,22 @@
       "OpenAlex/forecast",
       "arXiv/forecast",
       "arXiv/operators"
-    ]
+    ],
+    "analysis": {
+      "summary": "针对全球中尺度涡旋时空异质性，提出物理信息深度学习模型，误差最高降低57%，物理信息还可迁移至其他模型。",
+      "method": "提出GC-EdCastX，用27年数据训练，融合物理公式与地理因子，并以可逆自适应归一化和多尺度建模施加物理约束。",
+      "evidence": "与最先进模型相比，GC-EdCastX误差最高降低57%；物理信息使其最高改善43%，并使其他模型误差最高降低45%。",
+      "limit": "摘要未说明数据来源与划分、评价指标、对比模型及物理一致性验证细节。",
+      "task": "forecast",
+      "methods": [
+        "physics-informed"
+      ],
+      "applications": [
+        "circulation-eddies",
+        "global-climate"
+      ],
+      "model": "MiniMax-M4"
+    }
   },
   {
     "arxiv": "",
