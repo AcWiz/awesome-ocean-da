@@ -2,10 +2,11 @@
 from datetime import date
 import json
 import os
+import time
 
-from scripts.admin.athena import abstract_for
+from scripts.admin.athena import abstract_for, source_for
 from scripts.admin.protocol import OWNER, OWNER_ID, REPO, select
-from scripts.ai_generation.minimax import CHOICES, MiniMax
+from scripts.ai_generation.minimax import CHOICES, MiniMax, MODEL, parse_content
 from scripts.ai_generation.priority import prioritize
 from scripts.collection import review_radar
 from scripts.collection.radar import ArxivSearchBackend, identities
@@ -43,6 +44,62 @@ def edit(row, patch):
 
 def write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+
+
+def approve_completed(selected, reviewer):
+    """Explicit opt-in only. Preserve edits; skip unresolved papers instead of inventing content."""
+    prepared = []
+    for row, request in selected:
+        comment = text(request.get('comment', ''), 600, required=False)
+        comment = comment or row.get('editor', {}).get('summary', '').strip() or row.get('analysis', {}).get('summary', '').strip()
+        extra = {}
+        if not row['authors'] and request.get('authors'):
+            draft = {}
+            edit(draft, {'authors': request['authors']})
+            extra['authors'] = draft['authors']
+        if 'draft' in request and not row.get('analysis'):
+            draft = request['draft']
+            if not isinstance(draft, dict) or not MODEL.fullmatch(draft.get('model', '')):
+                raise ValueError('请重新获取 AI 解读')
+            extra['analysis'] = dict(parse_content(json.dumps(draft)), model=draft['model'])
+            comment = comment or extra['analysis']['summary']
+        prepared.append((row, comment, extra))
+
+    client = None
+    backend = None
+    deadline = time.monotonic() + 27 * 60  # Leave time for validation and publishing.
+    skipped = []
+    for row, comment, extra in prepared:
+        authors = row['authors'] or extra.get('authors')
+        if (not comment or not authors) and time.monotonic() < deadline:
+            try:
+                if row.get('arxiv') and backend is None:
+                    backend = ArxivSearchBackend()
+                source = source_for(row, backend, need_authors=not authors)
+                if not authors and source['authors']:
+                    authors = extra['authors'] = source['authors']
+                if authors and not comment and source['abstract']:
+                    client = client or MiniMax(os.environ['MINIMAX_API_KEY'])
+                    analysis = client.analyze({'title':row['title'], 'abstract':source['abstract']})
+                    extra['analysis'] = {**analysis, **row.get('analysis', {})}
+                    comment = analysis['summary']
+            except Exception as exc:
+                print('::warning::Completion unavailable:', row['paper_url'], type(exc).__name__)
+        if not authors or not comment:
+            reason = '缺少可靠的作者信息' if not authors else '缺少总结，未取得摘要或 AI 解读'
+            skipped.append((row['paper_url'], reason))
+            print('::warning::Still pending:', row['paper_url'], reason)
+            continue
+        review_radar.decide('approve', row['paper_url'], reviewer, comment, apply=True, enrichment=extra)
+    report = f'收录 {len(selected) - len(skipped)} 篇，仍待审 {len(skipped)} 篇。'
+    print(report)
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf8') as handle:
+            print(report, file=handle)
+            for url, reason in skipped:
+                print(f'- {url}：{reason}', file=handle)
+    if len(skipped) == len(selected):
+        raise ValueError('没有可收录的论文。请补充总结或作者后重试。')
 
 
 def execute(payload, reviewer):
@@ -86,6 +143,9 @@ def execute(payload, reviewer):
             rows.append(row)
         rows.sort(key=lambda r: (r['published_date'], r['score'], r['title']), reverse=True)
         write(ledger, decisions)
+    elif action == 'approve' and all(i.get('complete') is True for _, i in selected):
+        approve_completed(selected, reviewer)
+        return
     elif action in ('approve', 'reject'):
         comments = [text(i.get('comment'), 600) for _, i in selected]
         if action == 'approve' and any(not r['authors'] for r, _ in selected):

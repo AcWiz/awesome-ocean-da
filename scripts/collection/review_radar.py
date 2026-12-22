@@ -9,14 +9,14 @@ from scripts.collection.radar import DATA, RADAR
 from scripts.collection.review_candidate import render_abstract, load_decisions
 
 
-def decide(action, identifier, reviewer, comment, apply=False):
+def decide(action, identifier, reviewer, comment, apply=False, *, enrichment=None):
     if not reviewer.strip() or not comment.strip():
         raise ValueError('请填写审核人和人工总结或拒绝原因')
     rows = json.loads(RADAR.read_text(encoding='utf8'))
     matches = [r for r in rows if identifier and identifier in (r['arxiv'], r['doi'], r['paper_url'])]
     if len(matches) != 1 or matches[0]['review_status'] != 'pending':
         raise ValueError('未找到唯一的待审条目')
-    row = matches[0]
+    row = {**matches[0], **(enrichment or {})}
     today = date.today().isoformat()
     if action == 'reject':
         dest = DATA / 'review_decisions.json'
@@ -53,7 +53,7 @@ def decide(action, identifier, reviewer, comment, apply=False):
         if action == 'approve':
             dest.parent.mkdir(parents=True)
         dest.write_text(text, encoding='utf8')
-        rows.remove(row)
+        rows.remove(matches[0])
         RADAR.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
 
 

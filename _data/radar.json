@@ -2322,6 +2322,23 @@
       "reason": "全球历史观测重建并明确采用生成式数据同化",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "研究用扩散模型同化历史观测，重建1950—2020年全球海洋，发现上层及部分内部大尺度状态可被约束。",
+      "method": "以MIROC6模拟训练基于得分的扩散模型，条件化海表温度、海平面气压及温盐剖面；不运行GCM，开展完美模式、跨模式和真实重建。",
+      "evidence": "模式试验恢复大尺度上层海洋及若干内部模态；未同化海面高度与高度计中位相关0.41，1990年后热含量与观测产品一致。",
+      "limit": "三组集合均欠离散；观测变稀时趋近先验，跨模式出现热含量、海冰趋势偏差，并漏掉南极海冰下降。",
+      "task": "assimilation",
+      "methods": [
+        "generative-probabilistic",
+        "assimilation-methods"
+      ],
+      "applications": [
+        "global-climate",
+        "sst",
+        "cryosphere-deep-ocean"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -2490,6 +2507,22 @@
       "reason": "明确同化SWOT海表高度并改进多尺度变率",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "针对有限分辨率区域模式难以同化SWOT短波SSH的问题，构建多尺度4DVAR并改善多尺度变率表示。",
+      "method": "采用两步多尺度4DVAR：先约束大尺度SSH差异，再以较短去相关尺度同化残余信息，并结合SST、Argo和漂流浮标检验。",
+      "evidence": "南海北部试验中，SWOT残差降低，多尺度SSH变率及预报持续性改善；独立观测显示混合层内热偏差减小。",
+      "limit": "结果限于有限分辨率区域模式；摘要未说明其他海区、模式配置及长期预报验证。",
+      "task": "assimilation",
+      "methods": [
+        "assimilation-methods"
+      ],
+      "applications": [
+        "ssh",
+        "regional-coastal",
+        "sst"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -4872,6 +4905,23 @@
       "reason": "潜空间同化并由稀疏观测重建海表高度",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "提出潜空间局地加权集合变换卡尔曼滤波，用于由稀疏观测重建多尺度海表高度，并提高非线性后验估计精度。",
+      "method": "卷积自编码器将SSH场映射为空间潜张量，分块进行非线性集合分析，并通过物理空间观测算子评估解码场似然。",
+      "evidence": "在Lorenz-63及吕宋海峡实验中，较局地粒子滤波改善边缘分布与低概率状态恢复；较4DVarNet-SSH的RMSE降低3.4%–12.6%。",
+      "limit": "摘要未说明该方法在其他海区、其他观测类型或更大规模系统上的泛化验证。",
+      "task": "assimilation",
+      "methods": [
+        "assimilation-methods",
+        "convolutional-encoders"
+      ],
+      "applications": [
+        "ssh",
+        "regional-coastal",
+        "cross-domain"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {

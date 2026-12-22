@@ -50,7 +50,7 @@ async function reload() {
       else banner('此文不在待审队列中，可能已处理或被更新。');
       requested=''; history.replaceState(null,'',location.pathname);
     }
-    render();
+    render();return true;
   } catch(e){banner(e.message,true);}
   finally {loading=false;$('reload').disabled=false;}
 }
@@ -88,7 +88,7 @@ function selection() {
   if (!n) return;
   const add=(name, action, cls='')=>batch.append(btn(name,()=>confirmAction(action,[...chosen]),cls));
   if(view==='archive') add('批量恢复','restore','main');
-  else {add('批量通过','approve','main');add('批量拒绝','reject','warn');add('批量分析','analyze');add('重点关注','feature');}
+  else {batch.append(quickButton([...chosen],`一键通过 ${n} 篇`));add('批量通过','approve');add('批量拒绝','reject','warn');add('批量分析','analyze');add('重点关注','feature');batch.append(el('small','一键通过会自动补齐并直接发布；批量通过可先核对。'));}
 }
 function render() {
   const results=filtered();
@@ -141,10 +141,12 @@ function detail(r) {
   if(view==='archive'){
     panel.append(el('h3',`拒绝原因 · ${r.rejected_at}`),el('p',r.reason));add('恢复至待审','restore','main');
   }else{
-    add('审核通过','approve','main');add('拒绝收录','reject','warn');bar.append(btn('编辑信息',()=>edit(r)));
+    bar.append(quickButton([r],'一键通过'));add('核对后通过','approve');add('拒绝收录','reject','warn');bar.append(btn('编辑信息',()=>edit(r)));
     add(r.analysis?'重新分析':'AI 分析','analyze');add(r.featured?'★ 取消关注':'☆ 重点关注',r.featured?'unfeature':'feature','star');
   }
-  panel.append(bar);showSections(panel,a);
+  panel.append(bar);
+  if(view!=='archive')panel.append(el('div','一键通过会直接发布，缺少总结时自动调用 AI。需要先检查内容，请点「核对后通过」。','hint'));
+  showSections(panel,a);
   if(a.model||a.by)panel.append(el('small',[a.model&&a.model+' 摘要解读',a.by&&a.by+' 编辑于 '+a.date,'请核对原文'].filter(Boolean).join(' · ')));
   if(!a.summary) panel.append(el('p','尚无中文总结。可以先预览 AI 解读，或直接填写人工总结。','hint'));
   if(view!=='archive'){
@@ -159,7 +161,8 @@ function detail(r) {
             extra.append(el('h3',`预览 · ${data.analysis.model} · 尚未保存`));showSections(extra,data.analysis);
             extra.append(btn('带入编辑器',()=>edit(r,data.analysis)));
           }
-          extra.append(el('h3','原始摘要'),el('div',data.abstract,'details'));
+          if(data.notice)extra.append(el('p',data.notice,'hint'));
+          if(data.abstract)extra.append(el('h3','原始摘要'),el('div',data.abstract,'details'));
         }catch(e){extra.replaceChildren(el('p',e.message,'hint'));}
         finally{actions.querySelectorAll('button').forEach(n=>n.disabled=false);}
       });actions.append(b);
@@ -175,39 +178,114 @@ function field(label,value,kind='textarea',required=true,max=600){
 }
 function modal(title,label,done){
   $('fields').replaceChildren();$('issue').textContent='';$('modalTitle').textContent=title;
-  $('submit').textContent=label;$('submit').hidden=!done;$('cancel').textContent=done?'取消':'关闭';
+  $('submit').disabled=false;$('submit').textContent=label;$('submit').hidden=!done;$('cancel').textContent=done?'取消':'关闭';
   $('form').onsubmit=async e=>{
     e.preventDefault(); if(sending||!done)return;
     $('issue').textContent='';sending=true;$('submit').disabled=$('cancel').disabled=$('close').disabled=true;
-    $('submit').textContent='正在验证…';
+    const previous=$('submit').textContent;$('submit').textContent='正在验证…';
     try{
-      if(pending)throw new Error('上一任务尚未结束，请稍后再试。');
-      const payload=done();const res=await api('submit',payload);
-      pending=res.name;localStorage.setItem('oda-pending',pending);$('dialog').close();chosen.clear();render();track();
+      await submitRequest(done());
     }catch(e){$('issue').textContent=e.message;}
-    finally{sending=false;$('submit').disabled=$('cancel').disabled=$('close').disabled=false;$('submit').textContent=label;}
+    finally{sending=false;$('submit').disabled=$('cancel').disabled=$('close').disabled=false;$('submit').textContent=previous;}
   };
   $('dialog').showModal();$('dialog').scrollTop=0;
 }
+// The owner explicitly chooses immediate publishing or opens a form to check the drafts first.
+async function submitRequest(payload){
+  if(pending)throw new Error('上一任务尚未结束，请稍后再试。');
+  const res=await api('submit',payload);
+  pending=res.name;localStorage.setItem('oda-pending',pending);
+  if(payload.action==='approve')localStorage.setItem('oda-review',JSON.stringify({name:pending,urls:payload.items.map(x=>x.url)}));
+  $('dialog').close();chosen.clear();render();track();
+}
+function approval(r, entry){
+  const x={...item(r),complete:true,comment:(entry ? entry.summary.value : desc(r).summary||'').trim()};
+  if(entry?.authors)x.authors=entry.authors.value.split('\n').map(a=>a.trim()).filter(Boolean);
+  if(entry?.draft&&!r.analysis)x.draft=entry.draft;
+  return x;
+}
+function quickButton(selected, label){
+  const button=btn(label,async()=>{
+    if(sending)return;
+    if(selected.length>20){banner('一次最多通过 20 篇。',true);return;}
+    sending=true;button.disabled=true;button.textContent='正在提交…';
+    banner(`正在提交 ${selected.length} 篇，缺失的总结将在 GitHub 后台补齐…`);
+    try{
+      await submitRequest({action:'approve',items:selected.map(r=>approval(r))});
+      banner('已提交，后台将自动补齐并发布。资料不足的论文会留在待审核中。');
+    }catch(e){banner(e.message,true);button.disabled=false;button.textContent=label;}
+    finally{sending=false;}
+  },'main');
+  button.title='不再弹窗，直接提交收录；缺少总结时调用 MiniMax，缺少作者时查询原始来源。';
+  button.disabled=Boolean(pending);return button;
+}
+function approvalDialog(selected){
+  const entries=[];
+  modal(`核对并收录 · ${selected.length} 篇`,'补齐并通过',()=>({action:'approve',items:entries.map(e=>approval(e.row,e))}));
+  const box=el('div','','fillbar'),counter=el('span'),fill=btn('一键补齐',runFill);
+  counter.setAttribute('role','status');box.append(counter,fill);
+  $('fields').append(box,el('p','一键补齐只填空白，不发布。直接通过时，后台也会尝试补齐；查不到摘要或作者的论文保留待审。','hint'));
+  function missing(e){return !e.summary.value.trim() || (e.authors&&!e.authors.value.trim());}
+  function update(){
+    const n=entries.filter(missing).length;
+    counter.textContent=n?`${entries.length} 篇中有 ${n} 篇待补齐`:`${entries.length} 篇资料已齐全`;
+    fill.disabled=!n; $('submit').textContent=n?'补齐并通过':'一键通过';
+  }
+  for(const [i,row] of selected.entries()){
+    const line=el('p','','reviewitem');line.append(link(`${i+1}. ${row.title} ↗`,row.paper_url));$('fields').append(line);
+    const authors=row.authors.length?null:field('作者（每行一位）','','textarea',false,12000);
+    const summary=field('确认后发布的一句话总结',desc(row).summary,'textarea',false);
+    summary.placeholder='可手填，也可留空自动生成';
+    const note=el('small','','fillnote');$('fields').append(note);
+    summary.oninput=update;if(authors)authors.oninput=update;
+    entries.push({row,authors,summary,note});
+  }
+  update();
+  async function runFill(){
+    const todo=entries.filter(missing);let count=0;
+    const total=todo.length;
+    fill.disabled=$('submit').disabled=true;
+    for(const e of entries){e.summary.readOnly=true;if(e.authors)e.authors.readOnly=true;}
+    const alive=()=>box.isConnected&&$('dialog').open;
+    async function worker(){
+      while(todo.length&&alive()){
+        const e=todo.shift();e.note.textContent='正在读取来源并补齐…';
+        try{
+          const data=await api(e.summary.value.trim()?'abstract':'preview',item(e.row));
+          if(!alive())return;
+          if(e.authors&&!e.authors.value.trim())e.authors.value=(data.authors||[]).join('\n');
+          if(!e.summary.value.trim()&&data.analysis){e.summary.value=data.analysis.summary;e.draft=data.analysis;}
+          e.note.textContent=missing(e)?(data.notice||'仍缺少资料，可手填或由后台重试。'):'已补齐，请核对后发布。';
+        }catch(err){e.note.textContent=err.message;}
+        e.note.classList.toggle('unresolved',Boolean(missing(e)));
+        counter.textContent=`补齐进度 ${++count} / ${total}`;
+      }
+    }
+    counter.textContent=`补齐进度 0 / ${total}`;
+    await Promise.all([worker(),worker()]);
+    if(!alive())return;
+    for(const e of entries){e.summary.readOnly=false;if(e.authors)e.authors.readOnly=false;}
+    $('submit').disabled=false;update();
+  }
+}
 function confirmAction(action, selected){
-  const titles={approve:'审核通过',reject:'拒绝收录',feature:'重点关注',unfeature:'取消关注',restore:'恢复至待审',analyze:'AI 分析'};
-  const help={approve:'请逐篇核对原文与总结。确认后将生成正式笔记并公开发布。',reject:'候选将移至已拒绝列表，后续采集会跳过。拒绝原因会公开，可恢复。',feature:'关注标记将显示在公开站点，不会改变审核状态。',unfeature:'将移除公开的关注标记。',restore:'恢复后将重新出现在待审列表，不会直接进入正式馆藏。',analyze:'会使用 MiniMax 重新分析所选摘要并发布结果，不会自动收录。已有人工编辑保留；缺少摘要时跳过。'};
+  const titles={reject:'拒绝收录',feature:'重点关注',unfeature:'取消关注',restore:'恢复至待审',analyze:'AI 分析'};
+  const help={reject:'候选将移至已拒绝列表，后续采集会跳过。拒绝原因会公开，可恢复。',feature:'关注标记将显示在公开站点，不会改变审核状态。',unfeature:'将移除公开的关注标记。',restore:'恢复后将重新出现在待审列表，不会直接进入正式馆藏。',analyze:'会使用 MiniMax 重新分析所选摘要并发布结果，不会自动收录。已有人工编辑保留；缺少摘要时跳过。'};
   const max=action==='analyze'?8:20;
   if(selected.length>max){banner(`一次最多处理 ${max} 篇，请减少选择。`,true);$('banner').scrollIntoView();return;}
-  const summaries=[];let reason;
-  modal(`${titles[action]} · ${selected.length} 篇`,'确认'+titles[action],()=>({action,items:selected.map((r,i)=>{
+  if(action==='approve')return approvalDialog(selected);
+  let reason;
+  modal(`${titles[action]} · ${selected.length} 篇`,'确认'+titles[action],()=>({action,items:selected.map(r=>{
     const value=item(r);
-    if(action==='approve'||action==='reject'){
-      value.comment=(reason||summaries[i]).value.trim();
-      if(!value.comment)throw new Error('请填写有效的总结或原因。');
-      if(action==='approve'&&!r.authors.length)throw new Error('有论文缺少作者，请先补充。');
+    if(action==='reject'){
+      value.comment=reason.value.trim();
+      if(!value.comment)throw new Error('请填写有效的拒绝原因。');
     }
     return value;
   })}));
   $('fields').append(el('p',help[action],'hint'));
   selected.forEach((r,i)=>{
     const line=el('p','','reviewitem');line.append(link(`${i+1}. ${r.title} ↗`,r.paper_url));$('fields').append(line);
-    if(action==='approve') summaries.push(field('确认后发布的一句话总结',desc(r).summary));
   });
   if(action==='reject')reason=field('拒绝原因（本批共用）','');
 }
@@ -231,6 +309,23 @@ function edit(r,preview){
     if(!Object.keys(patch).length)throw new Error('尚未修改任何内容。');
     return {action:'edit',items:[{...item(r),patch}]};
   });
+  const note=el('small'),fill=btn('一键补齐空白字段',async()=>{
+    const blank=k=>!inputs[k].value.trim();
+    const needAI=['summary','method','evidence','limit'].some(blank);
+    if(!needAI&&!['authors','venue','title'].some(blank)){note.textContent='没有空白字段。';return;}
+    fill.disabled=$('submit').disabled=true;note.textContent='查询原始信息中…';
+    try{
+      const data=await api(needAI?'preview':'abstract',item(r));
+      const values={...data.analysis,title:data.title,venue:data.venue,authors:(data.authors||[]).join('\n')};
+      let count=0;
+      for(const k of ['authors','venue','title','summary','method','evidence','limit']){
+        if(blank(k)&&values[k]){inputs[k].value=values[k];count++;}
+      }
+      note.textContent=`补齐 ${count} 项。${data.notice||'请核对后保存。'}`;
+    }catch(e){note.textContent=e.message;}
+    finally{if(fill.isConnected)fill.disabled=$('submit').disabled=false;}
+  });
+  const bar=el('div','','fillbar');bar.append(note,fill);$('fields').append(bar);
   $('fields').append(el('p','编辑内容将公开展示。保存后仍为待审核，人工改动优先于后续模型结果。','hint'));
   inputs.title=field('论文标题',r.title,'text',true,800);inputs.authors=field('作者（每行一位）',r.authors.join('\n'),'textarea',true,12000);inputs.venue=field('发表场所',r.venue,'text',true,400);
   const task=el('label','研究任务','field');inputs.task=el('select');task.append(inputs.task);$('fields').append(task);
@@ -268,7 +363,18 @@ async function track(attempt=0){
     if(match){
       status.textContent=`${pending} · ${states[match.status]||match.status}`;status.append(link('查看运行详情 ↗',match.url));
       if(!['in_progress','pending','queued','waiting','requested'].includes(match.status)){
-        pending='';localStorage.removeItem('oda-pending');await reload();return;
+        const review=JSON.parse(localStorage.getItem('oda-review')||'null');
+        const name=pending;pending='';localStorage.removeItem('oda-pending');localStorage.removeItem('oda-review');
+        const synced=await reload();
+        if(synced&&review?.name===name){
+          const left=rows.filter(r=>review.urls.includes(r.paper_url));
+          status.append(el('p',`已移出待审 ${review.urls.length-left.length} 篇，仍待审 ${left.length} 篇。`));
+          if(left.length){
+            status.append(el('small','以下论文未完成收录，可点击标题补充资料，或查看运行详情：'));
+            for(const row of left)status.append(btn(row.title,()=>approvalDialog([row]),'retry'));
+          }
+        }
+        return;
       }
     }else if(attempt>8){status.textContent='没有找到对应任务，请在任务记录中核对。';pending='';localStorage.removeItem('oda-pending');return;}
   }catch(e){status.textContent=e.message;}
