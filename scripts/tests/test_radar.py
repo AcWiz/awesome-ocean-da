@@ -37,7 +37,8 @@ class RadarTests(unittest.TestCase):
                              abstract_inverted_index={'state':[1], 'ocean':[0,2]}))
         self.assertEqual(row['abstract'], 'ocean state ocean')
 
-    def test_failures_never_erase_existing_rows(self):
+    @patch('builtins.print')
+    def test_failures_never_erase_existing_rows(self, _print):
         def fail():
             raise RuntimeError('failed source')
         rows, _, report = collect([('failed', fail), ('ok', lambda: [example()])])

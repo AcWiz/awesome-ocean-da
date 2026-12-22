@@ -31,7 +31,9 @@ def main():
     catalog = json.loads((ROOT / '_data/papers.json').read_text(encoding='utf8'))
     feed = json.loads((ROOT / '_data/radar.json').read_text(encoding='utf8'))
     labels = [{c.key: c.label for c in group} for group in (TASK_CATEGORIES, METHOD_CATEGORIES, APPLICATION_CATEGORIES)]
-    data = {'papers': [compact(p) for p in catalog['papers'] + feed], 'labels': labels}
+    status_path = ROOT / '_data/collection.json'
+    status = json.loads(status_path.read_text(encoding='utf8')) if status_path.exists() else {}
+    data = {'lastScan': status.get('collected_at', '')[:10], 'papers': [compact(p) for p in catalog['papers'] + feed], 'labels': labels}
     html = (WEB / 'index.html').read_text(encoding='utf8')
     html = html.replace('/*CSS*/', (WEB / 'site.css').read_text(encoding='utf8'))
     html = html.replace('/*JS*/', (WEB / 'site.js').read_text(encoding='utf8'))
@@ -39,6 +41,10 @@ def main():
     output = ROOT / '_site'
     output.mkdir(exist_ok=True)
     (output / 'index.html').write_text(html, encoding='utf8')
+    # Single public snapshot for the standby: no API token or git access needed.
+    mirror = dict(papers=catalog, radar=feed, collection=status,
+                  review_decisions=json.loads((ROOT / '_data/review_decisions.json').read_text(encoding='utf8')))
+    (output / 'mirror.json').write_text(json.dumps(mirror, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
     print('Built site:', len(data['papers']), 'entries')
 
 

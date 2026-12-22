@@ -60,10 +60,10 @@ jobs:
           python scripts/run_tests.py --offline
           python scripts/site_generation/build_web.py
           git diff --exit-code -- papers _data/papers.json
-      - name: Save only the pending feed and generated homepage
+      - name: Save pending feed, collection status and generated homepage
         if: github.event_name != 'push'
         run: |
-          git add -- _data/radar.json README.md
+          git add -- _data/radar.json _data/collection.json README.md
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

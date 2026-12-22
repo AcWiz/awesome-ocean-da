@@ -8,34 +8,24 @@ import sys
 
 import requests
 
-REPO = 'AcWiz/awesome-ocean-da'
-API = 'https://api.github.com/repos/' + REPO
+MIRROR = 'https://acwiz.github.io/awesome-ocean-da/mirror.json'
 ROOT = Path(__file__).resolve().parents[2]
 HOME = ROOT.parent
 
 
-def fetch(url):
-    response = requests.get(url, timeout=(8, 35))
-    response.raise_for_status()
-    return response.json()
-
-
 def sync():
-    runs = fetch(API + '/actions/workflows/collect.yml/runs?branch=master&per_page=12')['workflow_runs']
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=16)
-    healthy = any(r['event'] in ('schedule', 'workflow_dispatch') and r['conclusion'] == 'success'
-                  and datetime.fromisoformat(r['updated_at'].replace('Z', '+00:00')) > cutoff for r in runs)
-    if not healthy:
+    response = requests.get(MIRROR, timeout=(15, 90))
+    response.raise_for_status()
+    files = response.json()
+    collected = datetime.fromisoformat(files['collection']['collected_at'])
+    if collected < datetime.now(timezone.utc) - timedelta(hours=16):
         return False
-    sha = fetch(API + '/commits/master')['sha']
-    files = {name: fetch(f'https://raw.githubusercontent.com/{REPO}/{sha}/_data/{name}.json')
-             for name in ('papers', 'review_decisions', 'radar')}
     if not files['papers']['papers'] or not isinstance(files['radar'], list):
         raise ValueError('Incomplete snapshot')
-    for name, data in files.items():
+    for name in ('papers', 'radar', 'collection', 'review_decisions'):
         dest = ROOT / '_data' / (name + '.json')
-        dest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
-    print('Synced', sha)
+        dest.write_text(json.dumps(files[name], ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+    print('Synced collection from', collected)
     return True
 
 

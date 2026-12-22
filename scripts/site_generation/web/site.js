@@ -1,11 +1,12 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const {papers, labels} = JSON.parse($('data').textContent);
+const {papers, labels, lastScan} = JSON.parse($('data').textContent);
+if (lastScan) $('lastScan').textContent = '最近采集 · ' + lastScan;
 const [tasks, methods, applications] = labels;
 const perPage = 12;
 let page = 1, task = '', saved = new Set(), storageError = false;
 try { saved = new Set(JSON.parse(localStorage.getItem('ocean-da:saved') || '[]')); } catch { storageError = true; }
-const tab = () => ['#radar','#saved'].includes(location.hash) ? location.hash.slice(1) : 'library';
+const tab = () => ['#library','#radar','#saved'].includes(location.hash) ? location.hash.slice(1) : 'all';
 const el = (tag, text, cls) => {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -52,6 +53,7 @@ function card(p) {
   if (p.analysis || p.preview) item.append(el('p', p.analysis?.summary || p.preview));
   const tags = el('div', '', 'tags');
   if (!p.note) tags.append(el('span', '待审核', 'pending'));
+  else if (tab() !== 'library') tags.append(el('span', '正式馆藏', 'ai'));
   if (p.analysis) tags.append(el('span', 'AI 解读', 'ai'));
   for (const text of [...p.methods.map(k => methods[k]), ...p.applications.map(k => applications[k])]) tags.append(el('span', text));
   item.append(tags);
@@ -70,7 +72,7 @@ function card(p) {
   if (!p.note) actions.append(el('small', p.sources.join(' · ')));
   item.append(actions); return item;
 }
-function inTab(p, key) {return key === 'saved' ? saved.has(p.id) : (key === 'library') === Boolean(p.note);}
+function inTab(p, key) {return key === 'all' || (key === 'saved' ? saved.has(p.id) : (key === 'library') === Boolean(p.note));}
 function updateTabs() {
   document.querySelectorAll('[data-tab]').forEach(b => {
     b.setAttribute('aria-pressed', tab() === b.dataset.tab);

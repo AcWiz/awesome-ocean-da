@@ -232,6 +232,9 @@ def main():
     temp = RADAR.with_suffix('.tmp')
     temp.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     temp.replace(RADAR)
+    status = {'collected_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+              'start': str(start), 'end': str(end), 'analysis_errors': errors, 'queries': report}
+    (DATA / 'collection.json').write_text(json.dumps(status, indent=2) + '\n', encoding='utf8')
     summary = f'{start} → {end}: {sum(r["scanned"] for r in report.values())} hits, {len(rows)} candidates, {sum("analysis" in r for r in rows)} analyzed, {errors} AI errors.'
     print(summary)
     if os.getenv('GITHUB_STEP_SUMMARY'):
