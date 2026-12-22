@@ -8,31 +8,37 @@
 
 | 应用场景 | 论文数 | 范围 |
 |----------|-------:|------|
-| [海表温度与上层海洋](#海表温度与上层海洋) | 34 | SST、海洋热浪与上层海洋热状态 |
-| [海表高度与海平面](#海表高度与海平面) | 24 | SSH、卫星高度计、海平面及 SWOT 应用 |
+| [海表温度与上层海洋](#海表温度与上层海洋) | 40 | SST、海洋热浪与上层海洋热状态 |
+| [海表高度与海平面](#海表高度与海平面) | 28 | SSH、卫星高度计、海平面及 SWOT 应用 |
 | [海浪与潮汐](#海浪与潮汐) | 12 | 海浪重建和预报、波高、潮汐与近岸工程 |
 | [ENSO 与气候变率](#enso-与气候变率) | 17 | ENSO、PDO、NAO 及海气耦合气候预测 |
-| [环流、流场与涡旋](#环流流场与涡旋) | 38 | 海洋环流、流速、锋面、涡旋及多尺度动力过程 |
-| [区域海洋与近岸](#区域海洋与近岸) | 25 | 区域海洋、沿岸、边缘海及特定海盆应用 |
-| [全球海洋与气候系统](#全球海洋与气候系统) | 24 | 全球海洋模式、耦合气候与地球系统模拟 |
+| [环流、流场与涡旋](#环流流场与涡旋) | 41 | 海洋环流、流速、锋面、涡旋及多尺度动力过程 |
+| [区域海洋与近岸](#区域海洋与近岸) | 29 | 区域海洋、沿岸、边缘海及特定海盆应用 |
+| [全球海洋与气候系统](#全球海洋与气候系统) | 26 | 全球海洋模式、耦合气候与地球系统模拟 |
 | [海冰与深海](#海冰与深海) | 5 | 海冰、深海、次表层与深渊过程 |
 | [生物地球化学与环境](#生物地球化学与环境) | 5 | 碳循环、海洋生态、缺氧及污染物输运 |
-| [通用海洋建模与观测](#通用海洋建模与观测) | 8 | 未限定变量的海洋建模、观测、同化与预报任务 |
-| [大气与天气系统](#大气与天气系统) | 9 | 数值天气预报、大气科学及可迁移的地球系统任务 |
-| [跨领域动力系统与方法验证](#跨领域动力系统与方法验证) | 12 | 通用动力系统、反问题、控制及跨领域基准 |
+| [通用海洋建模与观测](#通用海洋建模与观测) | 10 | 未限定变量的海洋建模、观测、同化与预报任务 |
+| [大气与天气系统](#大气与天气系统) | 10 | 数值天气预报、大气科学及可迁移的地球系统任务 |
+| [跨领域动力系统与方法验证](#跨领域动力系统与方法验证) | 13 | 通用动力系统、反问题、控制及跨领域基准 |
 
 ---
 
 ## 海表温度与上层海洋
 
-> SST、海洋热浪与上层海洋热状态，共 34 篇。
+> SST、海洋热浪与上层海洋热状态，共 40 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要方法 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [High-resolution probabilistic estimation of three-dimensional regional ocean dynamics from sparse surface observations](https://arxiv.org/abs/2604.02850) | arXiv | 数据同化与状态重建 | 生成式与概率方法 | [笔记](./2026/2604.02850/abstract.md) |
+| 2026 | [Four-dimensional variational ocean reanalysis for the seas around Japan over 60 years (FORA-JPN60):Part I - system configuration and basic performance](https://doi.org/10.1007/s10872-026-00795-x) | Journal of Oceanography | 数据同化与状态重建 | 数据同化算法 | [笔记](./2026/doi-10-1007-s10872-026-00795-x/abstract.md) |
+| 2026 | [Impact of the Individual Satellite Sea Surface Temperature Observations in the Global Ocean Reanalysis GODAPS2-RA: an Observing System Experiment Approach](https://doi.org/10.1007/s13143-026-00465-4) | Asia-Pacific Journal of Atmospheric Sciences | 数据同化与状态重建 | 数据同化算法 | [笔记](./2026/doi-10-1007-s13143-026-00465-4/abstract.md) |
 | 2026 | [Data Driven Reconstruction of Upper Ocean Profiles for Improved State Estimation in the Philippine Sea](https://doi.org/10.1029/2025ms005679) | Journal of Advances in Modeling Earth Systems | 同化与预报一体化 | 数据同化算法 / 时序与注意力模型 | [笔记](./2026/doi-10-1029-2025ms005679/abstract.md) |
+| 2026 | [Spatiotemporal Mapping of Sea Surface Height and Temperature Fields From Satellite Observations Using Score‐Based Data Assimilation](https://doi.org/10.1029/2026ea005326) | Earth and Space Science | 数据同化与状态重建 | 数据同化算法 / 生成式与概率方法 | [笔记](./2026/doi-10-1029-2026ea005326/abstract.md) |
 | 2026 | [Specialized SWOT SSH Data Assimilation Improves the Representation of Multiscale Variability in the Ocean Model](https://doi.org/10.1029/2026gl124606) | Geophysical Research Letters | 数据同化与状态重建 | 数据同化算法 | [笔记](./2026/doi-10-1029-2026gl124606/abstract.md) |
+| 2026 | [Reducing Model Biases With Machine Learning Corrections Derived From Ocean Data Assimilation Increments](https://doi.org/10.1029/2026ms005736) | Journal of Advances in Modeling Earth Systems | 同化与预报一体化 | 数据同化算法 / 通用神经网络与基础模型 | [笔记](./2026/doi-10-1029-2026ms005736/abstract.md) |
 | 2026 | [Reconstructing the Global Ocean from the Historical Observing Record with Generative Data Assimilation](https://doi.org/10.22541/essoar.15011822/v1) | ESS Open Archive | 数据同化与状态重建 | 数据同化算法 / 生成式与概率方法 | [笔记](./2026/doi-10-22541-essoar-15011822-v1/abstract.md) |
 | 2026 | [Three-Dimensional Thermohaline Field Forecast Using a Numerical Model Assimilating AI-Reconstructed Parameters in the Western Indian Ocean](https://doi.org/10.3390/jmse14131214) | Journal of Marine Science and Engineering | 同化与预报一体化 | 数据同化算法 / 通用神经网络与基础模型 | [笔记](./2026/doi-10-3390-jmse14131214/abstract.md) |
+| 2026 | [LFS-SEnDA: a global ocean forecast system with an efficient Sliding-Ensemble-based Data Assimilation scheme](https://doi.org/10.5194/egusphere-2026-4602) | DOI | 同化与预报一体化 | 数据同化算法 | [笔记](./2026/doi-10-5194-egusphere-2026-4602/abstract.md) |
 | 2026 | [LETKF-based Ocean Research Analysis version 2.0 for a quasi-global domain (LORA-QG): validation and intercomparison with eddy-permitting global ocean reanalysis datasets](https://doi.org/10.5194/os-22-2915-2026) | Ocean science | 数据同化与状态重建 | 数据同化算法 | [笔记](./2026/doi-10-5194-os-22-2915-2026/abstract.md) |
 | 2026 | [CNN-based forecasting of early winter NAO using sea surface temperature](https://arxiv.org/abs/2603.16312) | arXiv | 海洋预报与模拟 | 时序与注意力模型 / 卷积与编码器网络 | [笔记](./2026/2603.16312/abstract.md) |
 | 2026 | [Probabilistic reconstruction of global sea surface temperature using generative diffusion models](https://arxiv.org/abs/2603.16272) | arXiv | 数据同化与状态重建 | 数据同化算法 / 生成式与概率方法 | [笔记](./2026/2603.16272/abstract.md) |
@@ -68,13 +74,17 @@
 
 ## 海表高度与海平面
 
-> SSH、卫星高度计、海平面及 SWOT 应用，共 24 篇。
+> SSH、卫星高度计、海平面及 SWOT 应用，共 28 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要方法 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [Four-dimensional variational ocean reanalysis for the seas around Japan over 60 years (FORA-JPN60):Part I - system configuration and basic performance](https://doi.org/10.1007/s10872-026-00795-x) | Journal of Oceanography | 数据同化与状态重建 | 数据同化算法 | [笔记](./2026/doi-10-1007-s10872-026-00795-x/abstract.md) |
+| 2026 | [Spatiotemporal Mapping of Sea Surface Height and Temperature Fields From Satellite Observations Using Score‐Based Data Assimilation](https://doi.org/10.1029/2026ea005326) | Earth and Space Science | 数据同化与状态重建 | 数据同化算法 / 生成式与概率方法 | [笔记](./2026/doi-10-1029-2026ea005326/abstract.md) |
 | 2026 | [Specialized SWOT SSH Data Assimilation Improves the Representation of Multiscale Variability in the Ocean Model](https://doi.org/10.1029/2026gl124606) | Geophysical Research Letters | 数据同化与状态重建 | 数据同化算法 | [笔记](./2026/doi-10-1029-2026gl124606/abstract.md) |
 | 2026 | [A Variationally Constrained Attention Model for Sea Surface Height Reconstruction With Multisource Observations](https://doi.org/10.1109/lsens.2026.3721340) | IEEE Sensors Letters | 数据同化与状态重建 | 数据同化算法 / 物理约束学习 / 时序与注意力模型 | [笔记](./2026/doi-10-1109-lsens-2026-3721340/abstract.md) |
 | 2026 | [Nonlinear Latent-Space Data Assimilation for Sea Surface Height Reconstruction from Sparse Observations](https://doi.org/10.3390/rs18183221) | Remote Sensing | 数据同化与状态重建 | 数据同化算法 / 卷积与编码器网络 | [笔记](./2026/doi-10-3390-rs18183221/abstract.md) |
+| 2026 | [LFS-SEnDA: a global ocean forecast system with an efficient Sliding-Ensemble-based Data Assimilation scheme](https://doi.org/10.5194/egusphere-2026-4602) | DOI | 同化与预报一体化 | 数据同化算法 | [笔记](./2026/doi-10-5194-egusphere-2026-4602/abstract.md) |
+| 2026 | [HIDRA-D: deep-learning model for dense sea level forecasting using sparse altimetry and tide gauge data](https://doi.org/10.5194/gmd-19-2177-2026) | Geoscientific model development | 海洋预报与模拟 | 通用神经网络与基础模型 / 其他数值与机器学习方法 | [笔记](./2026/doi-10-5194-gmd-19-2177-2026/abstract.md) |
 | 2026 | [A continuous implicit neural representation framework with gradient regularization for sea surface height reconstruction from satellite altimetry](https://doi.org/10.5194/gmd-19-7349-2026) | Geoscientific model development | 数据同化与状态重建 | 通用神经网络与基础模型 / 其他数值与机器学习方法 | [笔记](./2026/doi-10-5194-gmd-19-7349-2026/abstract.md) |
 | 2026 | [Two Localization Strategies for Sequential MCMC Data Assimilation with Applications to Nonlinear Non-Gaussian Geophysical Models](https://arxiv.org/abs/2603.05817) | arXiv | 数据同化与状态重建 | 数据同化算法 | [笔记](./2026/2603.05817/abstract.md) |
 | 2026 | [Reduced-Order Surrogates for Forced Flexible Mesh Coastal-Ocean Models](https://arxiv.org/abs/2602.05416) | arXiv | 海洋预报与模拟 | Koopman 与降阶模型 / 卷积与编码器网络 | [笔记](./2026/2602.05416/abstract.md) |
@@ -148,10 +158,13 @@
 
 ## 环流、流场与涡旋
 
-> 海洋环流、流速、锋面、涡旋及多尺度动力过程，共 38 篇。
+> 海洋环流、流速、锋面、涡旋及多尺度动力过程，共 41 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要方法 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [Generative data assimilation highlights fronts as key regulators of ocean energy cascade](https://arxiv.org/abs/2608.14955) | arXiv | 数据同化与状态重建 | 数据同化算法 / 生成式与概率方法 | [笔记](./2026/2608.14955/abstract.md) |
+| 2026 | [High-resolution probabilistic estimation of three-dimensional regional ocean dynamics from sparse surface observations](https://arxiv.org/abs/2604.02850) | arXiv | 数据同化与状态重建 | 生成式与概率方法 | [笔记](./2026/2604.02850/abstract.md) |
+| 2026 | [Data assimilation of coherent structures in parametric and gridded spaces: an idealized ocean eddy study](https://doi.org/10.5194/npg-33-489-2026) | Nonlinear processes in geophysics | 数据同化与状态重建 | 数据同化算法 / 其他数值与机器学习方法 | [笔记](./2026/doi-10-5194-npg-33-489-2026/abstract.md) |
 | 2026 | [A Lagrangian Conditional Gaussian Koopman Network for Data Assimilation and Prediction](https://arxiv.org/abs/2603.14115) | arXiv | 同化与预报一体化 | 数据同化算法 / Koopman 与降阶模型 | [笔记](./2026/2603.14115/abstract.md) |
 | 2026 | [CT-KAE: Continuous-Time Koopman Autoencoder for Efficient and Stable Ocean State Forecasting](https://arxiv.org/abs/2603.05560) | ICLR 2026 | 海洋预报与模拟 | Koopman 与降阶模型 / 卷积与编码器网络 | [笔记](./2026/2603.05560/abstract.md) |
 | 2026 | [Reduced-Order Surrogates for Forced Flexible Mesh Coastal-Ocean Models](https://arxiv.org/abs/2602.05416) | arXiv | 海洋预报与模拟 | Koopman 与降阶模型 / 卷积与编码器网络 | [笔记](./2026/2602.05416/abstract.md) |
@@ -195,16 +208,20 @@
 
 ## 区域海洋与近岸
 
-> 区域海洋、沿岸、边缘海及特定海盆应用，共 25 篇。
+> 区域海洋、沿岸、边缘海及特定海盆应用，共 29 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要方法 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [Generative data assimilation highlights fronts as key regulators of ocean energy cascade](https://arxiv.org/abs/2608.14955) | arXiv | 数据同化与状态重建 | 数据同化算法 / 生成式与概率方法 | [笔记](./2026/2608.14955/abstract.md) |
+| 2026 | [High-resolution probabilistic estimation of three-dimensional regional ocean dynamics from sparse surface observations](https://arxiv.org/abs/2604.02850) | arXiv | 数据同化与状态重建 | 生成式与概率方法 | [笔记](./2026/2604.02850/abstract.md) |
+| 2026 | [Four-dimensional variational ocean reanalysis for the seas around Japan over 60 years (FORA-JPN60):Part I - system configuration and basic performance](https://doi.org/10.1007/s10872-026-00795-x) | Journal of Oceanography | 数据同化与状态重建 | 数据同化算法 | [笔记](./2026/doi-10-1007-s10872-026-00795-x/abstract.md) |
 | 2026 | [Data Driven Reconstruction of Upper Ocean Profiles for Improved State Estimation in the Philippine Sea](https://doi.org/10.1029/2025ms005679) | Journal of Advances in Modeling Earth Systems | 同化与预报一体化 | 数据同化算法 / 时序与注意力模型 | [笔记](./2026/doi-10-1029-2025ms005679/abstract.md) |
 | 2026 | [Specialized SWOT SSH Data Assimilation Improves the Representation of Multiscale Variability in the Ocean Model](https://doi.org/10.1029/2026gl124606) | Geophysical Research Letters | 数据同化与状态重建 | 数据同化算法 | [笔记](./2026/doi-10-1029-2026gl124606/abstract.md) |
 | 2026 | [A Variationally Constrained Attention Model for Sea Surface Height Reconstruction With Multisource Observations](https://doi.org/10.1109/lsens.2026.3721340) | IEEE Sensors Letters | 数据同化与状态重建 | 数据同化算法 / 物理约束学习 / 时序与注意力模型 | [笔记](./2026/doi-10-1109-lsens-2026-3721340/abstract.md) |
 | 2026 | [Variational multivariate data assimilation improves sea-ice analysis and forecasting](https://doi.org/10.21203/rs.3.rs-10699873/v1) | Research Square | 同化与预报一体化 | 数据同化算法 / 生成式与概率方法 | [笔记](./2026/doi-10-21203-rs-3-rs-10699873-v1/abstract.md) |
 | 2026 | [Three-Dimensional Thermohaline Field Forecast Using a Numerical Model Assimilating AI-Reconstructed Parameters in the Western Indian Ocean](https://doi.org/10.3390/jmse14131214) | Journal of Marine Science and Engineering | 同化与预报一体化 | 数据同化算法 / 通用神经网络与基础模型 | [笔记](./2026/doi-10-3390-jmse14131214/abstract.md) |
 | 2026 | [Nonlinear Latent-Space Data Assimilation for Sea Surface Height Reconstruction from Sparse Observations](https://doi.org/10.3390/rs18183221) | Remote Sensing | 数据同化与状态重建 | 数据同化算法 / 卷积与编码器网络 | [笔记](./2026/doi-10-3390-rs18183221/abstract.md) |
+| 2026 | [HIDRA-D: deep-learning model for dense sea level forecasting using sparse altimetry and tide gauge data](https://doi.org/10.5194/gmd-19-2177-2026) | Geoscientific model development | 海洋预报与模拟 | 通用神经网络与基础模型 / 其他数值与机器学习方法 | [笔记](./2026/doi-10-5194-gmd-19-2177-2026/abstract.md) |
 | 2026 | [Ensemble Graph Neural Networks for Probabilistic Sea Surface Temperature Forecasting via Input Perturbations](https://arxiv.org/abs/2603.06153) | NeurIPS | 海洋预报与模拟 | 图神经网络 / 生成式与概率方法 | [笔记](./2026/2603.06153/abstract.md) |
 | 2026 | [Reduced-Order Surrogates for Forced Flexible Mesh Coastal-Ocean Models](https://arxiv.org/abs/2602.05416) | arXiv | 海洋预报与模拟 | Koopman 与降阶模型 / 卷积与编码器网络 | [笔记](./2026/2602.05416/abstract.md) |
 | 2026 | [Benchmarking Artificial Intelligence Models for Daily Coastal Hypoxia Forecasting](https://arxiv.org/abs/2602.05178) | arXiv | 海洋预报与模拟 | 时序与注意力模型 | [笔记](./2026/2602.05178/abstract.md) |
@@ -229,11 +246,13 @@
 
 ## 全球海洋与气候系统
 
-> 全球海洋模式、耦合气候与地球系统模拟，共 24 篇。
+> 全球海洋模式、耦合气候与地球系统模拟，共 26 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要方法 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [Impact of the Individual Satellite Sea Surface Temperature Observations in the Global Ocean Reanalysis GODAPS2-RA: an Observing System Experiment Approach](https://doi.org/10.1007/s13143-026-00465-4) | Asia-Pacific Journal of Atmospheric Sciences | 数据同化与状态重建 | 数据同化算法 | [笔记](./2026/doi-10-1007-s13143-026-00465-4/abstract.md) |
 | 2026 | [Reconstructing the Global Ocean from the Historical Observing Record with Generative Data Assimilation](https://doi.org/10.22541/essoar.15011822/v1) | ESS Open Archive | 数据同化与状态重建 | 数据同化算法 / 生成式与概率方法 | [笔记](./2026/doi-10-22541-essoar-15011822-v1/abstract.md) |
+| 2026 | [LFS-SEnDA: a global ocean forecast system with an efficient Sliding-Ensemble-based Data Assimilation scheme](https://doi.org/10.5194/egusphere-2026-4602) | DOI | 同化与预报一体化 | 数据同化算法 | [笔记](./2026/doi-10-5194-egusphere-2026-4602/abstract.md) |
 | 2026 | [CNN-based forecasting of early winter NAO using sea surface temperature](https://arxiv.org/abs/2603.16312) | arXiv | 海洋预报与模拟 | 时序与注意力模型 / 卷积与编码器网络 | [笔记](./2026/2603.16312/abstract.md) |
 | 2026 | [HybridOM: Hybrid Physics-Based and Data-Driven Global Ocean Modeling with Efficient Spatial Downscaling](https://arxiv.org/abs/2602.00598) | arXiv | 海洋预报与模拟 | 物理约束学习 / 神经算子 | [笔记](./2026/2602.00598/abstract.md) |
 | 2026 | [Eddy-Resolving Global Ocean Forecasting with Multi-Scale Graph Neural Networks](https://arxiv.org/abs/2601.12775) | ICML | 海洋预报与模拟 | 图神经网络 | [笔记](./2026/2601.12775/abstract.md) |
@@ -290,10 +309,12 @@
 
 ## 通用海洋建模与观测
 
-> 未限定变量的海洋建模、观测、同化与预报任务，共 8 篇。
+> 未限定变量的海洋建模、观测、同化与预报任务，共 10 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要方法 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [Reducing Model Biases With Machine Learning Corrections Derived From Ocean Data Assimilation Increments](https://doi.org/10.1029/2026ms005736) | Journal of Advances in Modeling Earth Systems | 同化与预报一体化 | 数据同化算法 / 通用神经网络与基础模型 | [笔记](./2026/doi-10-1029-2026ms005736/abstract.md) |
+| 2026 | [Weakly Coupled Atmosphere–Ocean Data Assimilation in the KIM (Korean Integrated Model) Coupled Earth System](https://doi.org/10.1175/mwr-d-26-0125.1) | Monthly Weather Review | 同化与预报一体化 | 数据同化算法 | [笔记](./2026/doi-10-1175-mwr-d-26-0125-1/abstract.md) |
 | 2026 | [Recovering Unobserved Ocean States from Atmospheric Observations with Latent Strongly Coupled Data Assimilation](https://doi.org/10.3390/atmos17121206) | Atmosphere | 数据同化与状态重建 | 数据同化算法 / 通用神经网络与基础模型 | [笔记](./2026/doi-10-3390-atmos17121206/abstract.md) |
 | 2026 | [LETKF-based Ocean Research Analysis version 2.0 for a quasi-global domain (LORA-QG): validation and intercomparison with eddy-permitting global ocean reanalysis datasets](https://doi.org/10.5194/os-22-2915-2026) | Ocean science | 数据同化与状态重建 | 数据同化算法 | [笔记](./2026/doi-10-5194-os-22-2915-2026/abstract.md) |
 | 2024 | [Conditional Gaussian Ensemble Kalman Filtering](https://arxiv.org/abs/2409.14300) | arXiv | 数据同化与状态重建 | 数据同化算法 / 生成式与概率方法 | [笔记](./2024/2409.14300/abstract.md) |
@@ -307,10 +328,11 @@
 
 ## 大气与天气系统
 
-> 数值天气预报、大气科学及可迁移的地球系统任务，共 9 篇。
+> 数值天气预报、大气科学及可迁移的地球系统任务，共 10 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要方法 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [Weakly Coupled Atmosphere–Ocean Data Assimilation in the KIM (Korean Integrated Model) Coupled Earth System](https://doi.org/10.1175/mwr-d-26-0125.1) | Monthly Weather Review | 同化与预报一体化 | 数据同化算法 | [笔记](./2026/doi-10-1175-mwr-d-26-0125-1/abstract.md) |
 | 2025 | [Meta-Learning Fourier Neural Operators for Hessian Inversion and Enhanced Variational Data Assimilation](https://arxiv.org/abs/2509.22949) | arXiv | 数据同化与状态重建 | 数据同化算法 / 神经算子 | [笔记](./2025/2509.22949/abstract.md) |
 | 2025 | [Tensor-Var: Efficient Four-Dimensional Variational Data Assimilation](https://arxiv.org/abs/2501.13312) | arXiv | 数据同化与状态重建 | 数据同化算法 | [笔记](./2025/2501.13312/abstract.md) |
 | 2024 | [Conditional Gaussian Ensemble Kalman Filtering](https://arxiv.org/abs/2409.14300) | arXiv | 数据同化与状态重建 | 数据同化算法 / 生成式与概率方法 | [笔记](./2024/2409.14300/abstract.md) |
@@ -325,10 +347,11 @@
 
 ## 跨领域动力系统与方法验证
 
-> 通用动力系统、反问题、控制及跨领域基准，共 12 篇。
+> 通用动力系统、反问题、控制及跨领域基准，共 13 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要方法 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [Weakly Coupled Atmosphere–Ocean Data Assimilation in the KIM (Korean Integrated Model) Coupled Earth System](https://doi.org/10.1175/mwr-d-26-0125.1) | Monthly Weather Review | 同化与预报一体化 | 数据同化算法 | [笔记](./2026/doi-10-1175-mwr-d-26-0125-1/abstract.md) |
 | 2026 | [Recovering Unobserved Ocean States from Atmospheric Observations with Latent Strongly Coupled Data Assimilation](https://doi.org/10.3390/atmos17121206) | Atmosphere | 数据同化与状态重建 | 数据同化算法 / 通用神经网络与基础模型 | [笔记](./2026/doi-10-3390-atmos17121206/abstract.md) |
 | 2026 | [Nonlinear Latent-Space Data Assimilation for Sea Surface Height Reconstruction from Sparse Observations](https://doi.org/10.3390/rs18183221) | Remote Sensing | 数据同化与状态重建 | 数据同化算法 / 卷积与编码器网络 | [笔记](./2026/doi-10-3390-rs18183221/abstract.md) |
 | 2024 | [Machine Learning for Inverse Problems and Data Assimilation](https://arxiv.org/abs/2410.10523) | arXiv | 数据同化与状态重建 | 数据同化算法 | [笔记](./2024/2410.10523/abstract.md) |

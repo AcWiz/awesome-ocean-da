@@ -6,16 +6,22 @@
 
 ## 数据同化与状态重建
 
-> 观测融合、状态估计、插值重建与反问题，共 47 篇。
+> 观测融合、状态估计、插值重建与反问题，共 53 篇。
 
 | 年份 | 论文 | arXiv | Venue | 方法标签 | 应用 | 总结 |
 |------|------|-------|-------|----------|------|------|
+| 2026 | [Generative data assimilation highlights fronts as key regulators of ocean energy cascade](https://arxiv.org/abs/2608.14955) | [2608.14955](https://arxiv.org/abs/2608.14955) | arXiv | generative-probabilistic, assimilation-methods | circulation-eddies, regional-coastal | [总结](./2026/2608.14955/abstract.md) |
+| 2026 | [High-resolution probabilistic estimation of three-dimensional regional ocean dynamics from sparse surface observations](https://arxiv.org/abs/2604.02850) | [2604.02850](https://arxiv.org/abs/2604.02850) | arXiv | generative-probabilistic | regional-coastal, circulation-eddies, sst | [总结](./2026/2604.02850/abstract.md) |
+| 2026 | [Four-dimensional variational ocean reanalysis for the seas around Japan over 60 years (FORA-JPN60):Part I - system configuration and basic performance](https://doi.org/10.1007/s10872-026-00795-x) | - | Journal of Oceanography | assimilation-methods | regional-coastal, sst, ssh | [总结](./2026/doi-10-1007-s10872-026-00795-x/abstract.md) |
+| 2026 | [Impact of the Individual Satellite Sea Surface Temperature Observations in the Global Ocean Reanalysis GODAPS2-RA: an Observing System Experiment Approach](https://doi.org/10.1007/s13143-026-00465-4) | - | Asia-Pacific Journal of Atmospheric Sciences | assimilation-methods | sst, global-climate | [总结](./2026/doi-10-1007-s13143-026-00465-4/abstract.md) |
+| 2026 | [Spatiotemporal Mapping of Sea Surface Height and Temperature Fields From Satellite Observations Using Score‐Based Data Assimilation](https://doi.org/10.1029/2026ea005326) | - | Earth and Space Science | generative-probabilistic, assimilation-methods | ssh, sst | [总结](./2026/doi-10-1029-2026ea005326/abstract.md) |
 | 2026 | [Specialized SWOT SSH Data Assimilation Improves the Representation of Multiscale Variability in the Ocean Model](https://doi.org/10.1029/2026gl124606) | - | Geophysical Research Letters | assimilation-methods | ssh, regional-coastal, sst | [总结](./2026/doi-10-1029-2026gl124606/abstract.md) |
 | 2026 | [A Variationally Constrained Attention Model for Sea Surface Height Reconstruction With Multisource Observations](https://doi.org/10.1109/lsens.2026.3721340) | - | IEEE Sensors Letters | assimilation-methods, physics-informed, sequence-models | ssh, regional-coastal | [总结](./2026/doi-10-1109-lsens-2026-3721340/abstract.md) |
 | 2026 | [Reconstructing the Global Ocean from the Historical Observing Record with Generative Data Assimilation](https://doi.org/10.22541/essoar.15011822/v1) | - | ESS Open Archive | generative-probabilistic, assimilation-methods | global-climate, sst, cryosphere-deep-ocean | [总结](./2026/doi-10-22541-essoar-15011822-v1/abstract.md) |
 | 2026 | [Recovering Unobserved Ocean States from Atmospheric Observations with Latent Strongly Coupled Data Assimilation](https://doi.org/10.3390/atmos17121206) | - | Atmosphere | assimilation-methods, general-neural-learning | cross-domain, general-ocean | [总结](./2026/doi-10-3390-atmos17121206/abstract.md) |
 | 2026 | [Nonlinear Latent-Space Data Assimilation for Sea Surface Height Reconstruction from Sparse Observations](https://doi.org/10.3390/rs18183221) | - | Remote Sensing | assimilation-methods, convolutional-encoders | ssh, regional-coastal, cross-domain | [总结](./2026/doi-10-3390-rs18183221/abstract.md) |
 | 2026 | [A continuous implicit neural representation framework with gradient regularization for sea surface height reconstruction from satellite altimetry](https://doi.org/10.5194/gmd-19-7349-2026) | - | Geoscientific model development | general-neural-learning, other-methods | ssh | [总结](./2026/doi-10-5194-gmd-19-7349-2026/abstract.md) |
+| 2026 | [Data assimilation of coherent structures in parametric and gridded spaces: an idealized ocean eddy study](https://doi.org/10.5194/npg-33-489-2026) | - | Nonlinear processes in geophysics | assimilation-methods, other-methods | circulation-eddies | [总结](./2026/doi-10-5194-npg-33-489-2026/abstract.md) |
 | 2026 | [LETKF-based Ocean Research Analysis version 2.0 for a quasi-global domain (LORA-QG): validation and intercomparison with eddy-permitting global ocean reanalysis datasets](https://doi.org/10.5194/os-22-2915-2026) | - | Ocean science | assimilation-methods | general-ocean, sst | [总结](./2026/doi-10-5194-os-22-2915-2026/abstract.md) |
 | 2026 | [Probabilistic reconstruction of global sea surface temperature using generative diffusion models](https://arxiv.org/abs/2603.16272) | [2603.16272](https://arxiv.org/abs/2603.16272) | arXiv | Diffusion-Model, Generative-Model, Uncertainty-Quantification, Data-Assimilation, Probabilistic-Reconstruction | Sea-Surface-Temperature, Climate-Prediction, Ocean-State-Estimation, El-Niño-Forecasting | [总结](./2026/2603.16272/abstract.md) |
 | 2026 | [Two Localization Strategies for Sequential MCMC Data Assimilation with Applications to Nonlinear Non-Gaussian Geophysical Models](https://arxiv.org/abs/2603.05817) | [2603.05817](https://arxiv.org/abs/2603.05817) | arXiv | Sequential-MCMC, Localization, Data-Assimilation, Markov-Chain-Monte-Carlo, Ensemble-Methods | Geophysical-Models, Ocean-Data-Assimilation, Shallow-Water-Equations, SWOT, Ocean-Drifters | [总结](./2026/2603.05817/abstract.md) |
@@ -62,10 +68,11 @@
 
 ## 海洋预报与模拟
 
-> 未来状态预测、代理模拟、参数化与数字孪生，共 66 篇。
+> 未来状态预测、代理模拟、参数化与数字孪生，共 67 篇。
 
 | 年份 | 论文 | arXiv | Venue | 方法标签 | 应用 | 总结 |
 |------|------|-------|-------|----------|------|------|
+| 2026 | [HIDRA-D: deep-learning model for dense sea level forecasting using sparse altimetry and tide gauge data](https://doi.org/10.5194/gmd-19-2177-2026) | - | Geoscientific model development | general-neural-learning, other-methods | ssh, regional-coastal | [总结](./2026/doi-10-5194-gmd-19-2177-2026/abstract.md) |
 | 2026 | [CNN-based forecasting of early winter NAO using sea surface temperature](https://arxiv.org/abs/2603.16312) | [2603.16312](https://arxiv.org/abs/2603.16312) | arXiv | Convolutional-Neural-Network, Sea-Surface-Temperature, Climate-Prediction, Time-Series-Forecasting, Deep-Learning | North-Atlantic-Oscillation, Early-Winter-Prediction, ENSO-Teleconnection, Climate-Modeling | [总结](./2026/2603.16312/abstract.md) |
 | 2026 | [Ensemble Graph Neural Networks for Probabilistic Sea Surface Temperature Forecasting via Input Perturbations](https://arxiv.org/abs/2603.06153) | [2603.06153](https://arxiv.org/abs/2603.06153) | NeurIPS | GNN, ensemble-learning, uncertainty-quantification, SST, Perlin-noise | SST-forecasting, regional-ocean, canary-current, ensemble-prediction, probabilistic-forecasting | [总结](./2026/2603.06153/abstract.md) |
 | 2026 | [CT-KAE: Continuous-Time Koopman Autoencoder for Efficient and Stable Ocean State Forecasting](https://arxiv.org/abs/2603.05560) | [2603.05560](https://arxiv.org/abs/2603.05560) | ICLR 2026 | Koopman-Operator, autoencoder, continuous-time, QG-model, ocean-dynamics | ocean-forecasting, quasi-geostrophic, chaotic-flows, long-horizon, surrogate-modeling | [总结](./2026/2603.05560/abstract.md) |
@@ -137,13 +144,16 @@
 
 ## 同化与预报一体化
 
-> 同时覆盖状态估计与动力演化预测，共 7 篇。
+> 同时覆盖状态估计与动力演化预测，共 10 篇。
 
 | 年份 | 论文 | arXiv | Venue | 方法标签 | 应用 | 总结 |
 |------|------|-------|-------|----------|------|------|
 | 2026 | [Data Driven Reconstruction of Upper Ocean Profiles for Improved State Estimation in the Philippine Sea](https://doi.org/10.1029/2025ms005679) | - | Journal of Advances in Modeling Earth Systems | sequence-models, assimilation-methods | sst, regional-coastal | [总结](./2026/doi-10-1029-2025ms005679/abstract.md) |
+| 2026 | [Reducing Model Biases With Machine Learning Corrections Derived From Ocean Data Assimilation Increments](https://doi.org/10.1029/2026ms005736) | - | Journal of Advances in Modeling Earth Systems | assimilation-methods, general-neural-learning | sst, general-ocean | [总结](./2026/doi-10-1029-2026ms005736/abstract.md) |
+| 2026 | [Weakly Coupled Atmosphere–Ocean Data Assimilation in the KIM (Korean Integrated Model) Coupled Earth System](https://doi.org/10.1175/mwr-d-26-0125.1) | - | Monthly Weather Review | assimilation-methods | cross-domain, atmosphere-weather, general-ocean | [总结](./2026/doi-10-1175-mwr-d-26-0125-1/abstract.md) |
 | 2026 | [Variational multivariate data assimilation improves sea-ice analysis and forecasting](https://doi.org/10.21203/rs.3.rs-10699873/v1) | - | Research Square | assimilation-methods, generative-probabilistic | cryosphere-deep-ocean, regional-coastal | [总结](./2026/doi-10-21203-rs-3-rs-10699873-v1/abstract.md) |
 | 2026 | [Three-Dimensional Thermohaline Field Forecast Using a Numerical Model Assimilating AI-Reconstructed Parameters in the Western Indian Ocean](https://doi.org/10.3390/jmse14131214) | - | Journal of Marine Science and Engineering | assimilation-methods, general-neural-learning | regional-coastal, sst | [总结](./2026/doi-10-3390-jmse14131214/abstract.md) |
+| 2026 | [LFS-SEnDA: a global ocean forecast system with an efficient Sliding-Ensemble-based Data Assimilation scheme](https://doi.org/10.5194/egusphere-2026-4602) | - | DOI | assimilation-methods | global-climate, sst, ssh | [总结](./2026/doi-10-5194-egusphere-2026-4602/abstract.md) |
 | 2026 | [A Lagrangian Conditional Gaussian Koopman Network for Data Assimilation and Prediction](https://arxiv.org/abs/2603.14115) | [2603.14115](https://arxiv.org/abs/2603.14115) | arXiv | Koopman-Operator, data-assimilation, Lagrangian, conditional-Gaussian, neural-network | Lagrangian-DA, tracer-observations, quasi-geostrophic, flow-estimation, ensemble-filter | [总结](./2026/2603.14115/abstract.md) |
 | 2025 | [Physics-informed neural networks for phase-resolved data assimilation and prediction of nonlinear ocean waves](https://arxiv.org/abs/2501.08430) | [2501.08430](https://arxiv.org/abs/2501.08430) | Physics of Fluids | PINN, potential-flow, wave-physics, phase-resolved, data-assimilation | ocean-waves, wave-prediction, data-assimilation, wave-flume, nonlinear-waves | [总结](./2025/2501.08430/abstract.md) |
 | 2024 | [KODA: A Data-Driven Recursive Model for Time Series Forecasting and data assimilation using koopman operators](https://arxiv.org/abs/2409.19518) | [2409.19518](https://arxiv.org/abs/2409.19518) | NeurIPS | Koopman-operator, data-assimilation, Kalman-filter, Fourier-filtering, disentangled-learning | time-series-forecasting, nonstationary-dynamics, state-estimation, long-term-forecast, LTSF | [总结](./2024/2409.19518/abstract.md) |

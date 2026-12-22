@@ -1,70 +1,6 @@
 [
   {
     "arxiv": "",
-    "doi": "10.1175/mwr-d-26-0125.1",
-    "title": "Weakly Coupled Atmosphere–Ocean Data Assimilation in the KIM (Korean Integrated Model) Coupled Earth System",
-    "authors": [
-      "Jiyoun Kim",
-      "Hyeyeong Jang",
-      "Eunbyeol Ko",
-      "Yonghwan Kwon",
-      "In‐Hyuk Kwon",
-      "Kyung-Ae Park"
-    ],
-    "published_date": "2026-12-21",
-    "paper_url": "https://doi.org/10.1175/mwr-d-26-0125.1",
-    "source": "OpenAlex",
-    "venue": "Monthly Weather Review",
-    "task": "assimilation",
-    "methods": [
-      "assimilation-methods"
-    ],
-    "applications": [
-      "sst",
-      "enso-climate",
-      "global-climate",
-      "cryosphere-deep-ocean"
-    ],
-    "score": 18,
-    "signals": [
-      "ocean:ocean",
-      "ocean:oceanic",
-      "ocean:sea surface",
-      "assimilation:data assimilation",
-      "task:forecast",
-      "task:prediction",
-      "task:forecasts",
-      "title-bonus:2"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/assimilation"
-    ],
-    "analysis": {
-      "summary": "研究弱耦合大气—海洋同化对海气一致性的影响，发现其改善大气与海洋分析并提升预报。",
-      "method": "在KIM耦合系统中，同化周期内交换大气与海洋分量边界信息，并与非耦合同化系统比较。",
-      "evidence": "弱耦合降低近地面温湿风误差并延续至5天预报，改善北半球次表层温盐、降水及海气一致性。",
-      "limit": "摘要未说明明确局限或尚缺的验证信息。",
-      "task": "assimilation-forecast",
-      "methods": [
-        "assimilation-methods"
-      ],
-      "applications": [
-        "cross-domain",
-        "atmosphere-weather",
-        "general-ocean"
-      ],
-      "model": "MiniMax-M4"
-    },
-    "priority": {
-      "score": 95,
-      "reason": "弱耦合同化直接改善海洋分析与预报",
-      "model": "MiniMax-M4",
-      "basis": "标题与摘要解读"
-    }
-  },
-  {
-    "arxiv": "",
     "doi": "10.9753/icce.v39.waves.82",
     "title": "PREDICTION OF SIGNIFICANT WAVE HEIGHT IN THE WESTERN PACIFIC OCEAN USING TRANSFORMER MODEL",
     "authors": [
@@ -1710,48 +1646,6 @@
     }
   },
   {
-    "arxiv": "",
-    "doi": "10.1007/s13143-026-00465-4",
-    "title": "Impact of the Individual Satellite Sea Surface Temperature Observations in the Global Ocean Reanalysis GODAPS2-RA: an Observing System Experiment Approach",
-    "authors": [
-      "Seung‐On Hwang",
-      "Myung‐Seok Kim",
-      "Yu‐Kyung Hyun",
-      "Sang-Min Lee",
-      "이조한"
-    ],
-    "published_date": "2026-11-18",
-    "paper_url": "https://doi.org/10.1007/s13143-026-00465-4",
-    "source": "OpenAlex",
-    "venue": "Asia-Pacific Journal of Atmospheric Sciences",
-    "task": "forecast",
-    "methods": [
-      "assimilation-methods"
-    ],
-    "applications": [
-      "sst",
-      "global-climate"
-    ],
-    "score": 14,
-    "signals": [
-      "ocean:ocean",
-      "ocean:sea surface",
-      "ocean:sea surface temperature",
-      "assimilation:ocean reanalysis",
-      "title-bonus:2"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/assimilation"
-    ],
-    "priority": {
-      "score": 96,
-      "reason": "全球再分析中的卫星SST观测影响试验",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
-    }
-  },
-  {
     "arxiv": "2611.23129",
     "doi": "",
     "title": "Where Should Physics Enter? Information, Identifiability and Calibration in Probabilistic Sea Surface Temperature Forecasting",
@@ -2510,53 +2404,6 @@
     }
   },
   {
-    "arxiv": "",
-    "doi": "10.1029/2026ea005326",
-    "title": "Spatiotemporal Mapping of Sea Surface Height and Temperature Fields From Satellite Observations Using Score‐Based Data Assimilation",
-    "authors": [
-      "Tatsu Monkman",
-      "Dhruv Balwada",
-      "C. Spencer Jones",
-      "Scott A. Martin",
-      "K. Shafer Smith"
-    ],
-    "published_date": "2026-11-01",
-    "paper_url": "https://doi.org/10.1029/2026ea005326",
-    "source": "OpenAlex",
-    "venue": "Earth and Space Science",
-    "task": "assimilation",
-    "methods": [
-      "assimilation-methods"
-    ],
-    "applications": [
-      "sst",
-      "ssh",
-      "circulation-eddies",
-      "global-climate"
-    ],
-    "score": 21,
-    "signals": [
-      "ocean:ocean",
-      "ocean:sea surface",
-      "ocean:ocean model",
-      "ai:diffusion models",
-      "assimilation:data assimilation",
-      "task:mapping",
-      "task:reconstruction",
-      "title-bonus:3"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/surface"
-    ],
-    "priority": {
-      "score": 96,
-      "reason": "卫星SSH/SST的评分式同化与场重建",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
-    }
-  },
-  {
     "arxiv": "2611.01680",
     "doi": "",
     "title": "Wave Physics as Representation: Tensor-Structured Neural Reconstruction for Ocean Acoustic Fields",
@@ -2853,59 +2700,6 @@
       "reason": "极稀疏观测同化与偏差订正方法较直接",
       "model": "MiniMax-M4",
       "basis": "标题与摘要解读"
-    }
-  },
-  {
-    "arxiv": "",
-    "doi": "10.5194/egusphere-2026-4602",
-    "title": "LFS-SEnDA: a global ocean forecast system with an efficient Sliding-Ensemble-based Data Assimilation scheme",
-    "authors": [
-      "Yanzhi Zhou",
-      "Zipeng Yu",
-      "Tao Zhang",
-      "Jiangfeng Yu",
-      "Maoxue Yu",
-      "Kai Xu",
-      "Weipeng Zheng",
-      "Hailong Liu",
-      "Pengfei Lin"
-    ],
-    "published_date": "2026-10-30",
-    "paper_url": "https://doi.org/10.5194/egusphere-2026-4602",
-    "source": "OpenAlex",
-    "venue": "DOI",
-    "task": "assimilation-forecast",
-    "methods": [
-      "assimilation-methods"
-    ],
-    "applications": [
-      "sst",
-      "ssh",
-      "circulation-eddies",
-      "global-climate"
-    ],
-    "score": 21,
-    "signals": [
-      "ocean:ocean",
-      "ocean:sea surface",
-      "ocean:sea level anomaly",
-      "assimilation:data assimilation",
-      "assimilation:ocean state estimation",
-      "assimilation:optimal interpolation",
-      "task:forecast",
-      "task:forecasting",
-      "title-bonus:3"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/assimilation",
-      "OpenAlex/forecast"
-    ],
-    "priority": {
-      "score": 96,
-      "reason": "全球海洋预报系统结合滑动集合同化",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
     }
   },
   {
@@ -4580,48 +4374,6 @@
   },
   {
     "arxiv": "",
-    "doi": "10.5194/npg-33-489-2026",
-    "title": "Data assimilation of coherent structures in parametric and gridded spaces: an idealized ocean eddy study",
-    "authors": [
-      "Solène Dealbera",
-      "Stéphane Raynaud",
-      "Carlos Granero-Belinchón",
-      "Brahim Boussidi",
-      "Clément Le Goff",
-      "Pierre Tandeo"
-    ],
-    "published_date": "2026-09-21",
-    "paper_url": "https://doi.org/10.5194/npg-33-489-2026",
-    "source": "OpenAlex",
-    "venue": "Nonlinear processes in geophysics",
-    "task": "assimilation",
-    "methods": [
-      "assimilation-methods"
-    ],
-    "applications": [
-      "circulation-eddies"
-    ],
-    "score": 12,
-    "signals": [
-      "ocean:ocean",
-      "ocean:eddy",
-      "assimilation:data assimilation",
-      "task:mapping",
-      "title-bonus:2"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/assimilation"
-    ],
-    "priority": {
-      "score": 95,
-      "reason": "理想化海洋涡旋中的相干结构数据同化",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
-    }
-  },
-  {
-    "arxiv": "",
     "doi": "10.1007/s44289-026-00160-2",
     "title": "AI-driven prediction of marine microplastics from space: a case study of the Indian Ocean",
     "authors": [
@@ -6220,51 +5972,6 @@
     "priority": {
       "score": 87,
       "reason": "海气耦合古气候再分析，直接相关",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
-    }
-  },
-  {
-    "arxiv": "2608.14955",
-    "doi": "10.48550/arxiv.2608.14955",
-    "title": "Generative data assimilation highlights fronts as key regulators of ocean energy cascade",
-    "authors": [
-      "Scott A. Martin",
-      "Georgy E. Manucharyan",
-      "Patrice Klein"
-    ],
-    "published_date": "2026-08-15",
-    "paper_url": "https://arxiv.org/abs/2608.14955",
-    "source": "arXiv",
-    "venue": "arXiv",
-    "task": "assimilation",
-    "methods": [
-      "assimilation-methods",
-      "generative-probabilistic"
-    ],
-    "applications": [
-      "circulation-eddies"
-    ],
-    "score": 21,
-    "signals": [
-      "ocean:ocean",
-      "ocean:ocean circulation",
-      "ocean:mesoscale",
-      "ai:deep learning",
-      "assimilation:data assimilation",
-      "task:predictions",
-      "task:reconstructing",
-      "title-bonus:2"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/assimilation",
-      "arXiv/assimilation",
-      "arXiv/forecast"
-    ],
-    "priority": {
-      "score": 96,
-      "reason": "生成式数据同化直接用于海洋动力研究",
       "model": "MiniMax-M4",
       "basis": "仅标题"
     }
@@ -8803,58 +8510,6 @@
   },
   {
     "arxiv": "",
-    "doi": "10.1007/s10872-026-00795-x",
-    "title": "Four-dimensional variational ocean reanalysis for the seas around Japan over 60 years (FORA-JPN60):Part I - system configuration and basic performance",
-    "authors": [
-      "Norihisa Usui",
-      "Nariaki Hirose",
-      "Kei Sakamoto",
-      "Hiroaki Asai",
-      "Shiro Nishikawa",
-      "Hiromichi Igarashi",
-      "Yuma Kawakami",
-      "Kunihiro Aoki",
-      "Hideyuki Nakano",
-      "Yoichi Ishikawa"
-    ],
-    "published_date": "2026-05-28",
-    "paper_url": "https://doi.org/10.1007/s10872-026-00795-x",
-    "source": "OpenAlex",
-    "venue": "Journal of Oceanography",
-    "task": "forecast",
-    "methods": [
-      "assimilation-methods"
-    ],
-    "applications": [
-      "sst",
-      "ssh",
-      "waves-tides",
-      "circulation-eddies",
-      "regional-coastal"
-    ],
-    "score": 16,
-    "signals": [
-      "ocean:ocean",
-      "ocean:sea surface",
-      "ocean:ocean model",
-      "assimilation:data assimilation",
-      "assimilation:ocean reanalysis",
-      "assimilation:variational assimilation",
-      "title-bonus:2"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/assimilation"
-    ],
-    "priority": {
-      "score": 97,
-      "reason": "四维变分海洋再分析系统及性能评估",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
-    }
-  },
-  {
-    "arxiv": "",
     "doi": "10.21622/marlog.2026.15.1.80",
     "title": "WAVE HEIGHT PREDICTION WITH GRADIENT BOOSTING: CASE STUDY IN JAMAICA BAY, NEW YORK",
     "authors": [
@@ -9580,48 +9235,6 @@
     "priority": {
       "score": 74,
       "reason": "耦合系统评估海洋对次季节预测的作用",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
-    }
-  },
-  {
-    "arxiv": "",
-    "doi": "10.1029/2026ms005736",
-    "title": "Reducing Model Biases With Machine Learning Corrections Derived From Ocean Data Assimilation Increments",
-    "authors": [
-      "Danni Du",
-      "Feiyu Lu",
-      "Alistair J. Adcroft"
-    ],
-    "published_date": "2026-05-01",
-    "paper_url": "https://doi.org/10.1029/2026ms005736",
-    "source": "OpenAlex",
-    "venue": "Journal of Advances in Modeling Earth Systems",
-    "task": "assimilation",
-    "methods": [
-      "assimilation-methods"
-    ],
-    "applications": [
-      "sst",
-      "global-climate",
-      "cryosphere-deep-ocean"
-    ],
-    "score": 18,
-    "signals": [
-      "ocean:ocean",
-      "ocean:sea surface",
-      "ocean:sea surface temperature",
-      "ai:machine learning",
-      "assimilation:data assimilation",
-      "title-bonus:3"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/assimilation"
-    ],
-    "priority": {
-      "score": 96,
-      "reason": "直接利用海洋同化增量训练偏差订正",
       "model": "MiniMax-M4",
       "basis": "仅标题"
     }
@@ -10867,53 +10480,6 @@
     }
   },
   {
-    "arxiv": "2604.02850",
-    "doi": "",
-    "title": "High-resolution probabilistic estimation of three-dimensional regional ocean dynamics from sparse surface observations",
-    "authors": [
-      "Niloofar Asefi",
-      "Tianning Wu",
-      "Ruoying He",
-      "Ashesh Chattopadhyay"
-    ],
-    "published_date": "2026-04-03",
-    "paper_url": "https://arxiv.org/abs/2604.02850",
-    "source": "arXiv",
-    "venue": "arXiv",
-    "task": "forecast",
-    "methods": [
-      "generative-probabilistic"
-    ],
-    "applications": [
-      "ssh",
-      "regional-coastal",
-      "cryosphere-deep-ocean"
-    ],
-    "score": 16,
-    "signals": [
-      "ocean:ocean",
-      "ocean:sea surface",
-      "ocean:sea surface height",
-      "ai:diffusion models",
-      "task:forecasting",
-      "task:reconstructing",
-      "task:reconstruction",
-      "title-bonus:1"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "arXiv/forecast",
-      "arXiv/operators",
-      "arXiv/subsurface"
-    ],
-    "priority": {
-      "score": 97,
-      "reason": "由稀疏表面观测概率估计三维区域海洋动力学",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
-    }
-  },
-  {
     "arxiv": "",
     "doi": "10.1016/j.scib.2026.04.002",
     "title": "Artificial intelligence for ocean phenomena forecasting",
@@ -11847,51 +11413,6 @@
     "priority": {
       "score": 92,
       "reason": "浮标观测同化海浪，方法直接相关",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
-    }
-  },
-  {
-    "arxiv": "",
-    "doi": "10.5194/gmd-19-2177-2026",
-    "title": "HIDRA-D: deep-learning model for dense sea level forecasting using sparse altimetry and tide gauge data",
-    "authors": [
-      "Marko Rus",
-      "Matjaž Ličer",
-      "Matej Kristan"
-    ],
-    "published_date": "2026-03-17",
-    "paper_url": "https://doi.org/10.5194/gmd-19-2177-2026",
-    "source": "OpenAlex",
-    "venue": "Geoscientific model development",
-    "task": "forecast",
-    "methods": [
-      "general-neural-learning"
-    ],
-    "applications": [
-      "ssh",
-      "waves-tides",
-      "regional-coastal",
-      "global-climate"
-    ],
-    "score": 18,
-    "signals": [
-      "ocean:ocean",
-      "ocean:altimetry",
-      "ocean:sea level",
-      "ai:deep learning",
-      "task:forecast",
-      "task:forecasting",
-      "task:prediction",
-      "title-bonus:3"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/surface"
-    ],
-    "priority": {
-      "score": 96,
-      "reason": "稀疏观测重建并预报密集海平面",
       "model": "MiniMax-M4",
       "basis": "仅标题"
     }
