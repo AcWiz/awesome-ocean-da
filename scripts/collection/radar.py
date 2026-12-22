@@ -13,6 +13,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 from scripts.ai_generation.minimax import MiniMax
+from scripts.ai_generation.priority import prioritize
 from scripts.collection.collect_papers import ArxivSearchBackend, score_relevance
 from scripts.search_strategy import SearchTopic, METHOD_TAGS, APPLICATION_TAGS
 from scripts.site_generation.taxonomy import classify_task, classify_applications, classify_methods
@@ -229,6 +230,8 @@ def main():
         except RuntimeError:
             print('::warning::Backfill unavailable; keeping current results')
     errors = analyze(rows, abstracts, args.limit, os.getenv('MINIMAX_API_KEY'))
+    if args.limit:
+        prioritize(rows, abstracts, os.getenv('MINIMAX_API_KEY'))
     temp = RADAR.with_suffix('.tmp')
     temp.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     temp.replace(RADAR)

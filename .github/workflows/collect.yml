@@ -1,4 +1,5 @@
 name: Collect Papers
+run-name: ${{ inputs.request_id || github.event_name }} · Ocean DA
 on:
   push:
     branches: [master]
@@ -6,6 +7,12 @@ on:
     - cron: '17 22 * * *'
   workflow_dispatch:
     inputs:
+      request_id:
+        description: 'Management console job name (leave blank for normal collection)'
+        type: string
+      review:
+        description: 'Review payload from the local console (leave blank to collect)'
+        type: string
       days:
         description: 'Lookback days (1–730)'
         type: number
@@ -26,7 +33,7 @@ concurrency:
 permissions: {}
 jobs:
   build:
-    if: github.ref == 'refs/heads/master' && github.repository == 'AcWiz/awesome-ocean-da'
+    if: github.ref == 'refs/heads/master' && github.repository == 'AcWiz/awesome-ocean-da' && (!inputs.review || github.actor_id == '85085135')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
@@ -42,7 +49,7 @@ jobs:
           cache-dependency-path: scripts/requirements-core.txt
       - run: pip install -r scripts/requirements-core.txt
       - name: Collect new candidates (pushes only rebuild the site)
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && !inputs.review
         env:
           MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
           MINIMAX_MODEL: ${{ vars.MINIMAX_MODEL }}
@@ -53,23 +60,34 @@ jobs:
           flags=()
           if [[ "$BACKFILL" == true ]]; then flags+=(--backfill); fi
           python -u -m scripts.collection.radar --days "$DAYS" --limit "$LIMIT" "${flags[@]}"
+      - name: Apply owner review in this isolated checkout
+        if: inputs.review != ''
+        env:
+          REVIEW_PAYLOAD: ${{ inputs.review }}
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          MINIMAX_MODEL: ${{ vars.MINIMAX_MODEL }}
+        run: python -m scripts.admin.apply
       - name: Build and check catalog, feed and website
         run: |
           python scripts/site_generation/build.py
           python -m unittest discover -s scripts/tests
           python scripts/run_tests.py --offline
           python scripts/site_generation/build_web.py
-          git diff --exit-code -- papers _data/papers.json
-      - name: Save pending feed, collection status and generated homepage
+          if [[ "$REVIEW_MODE" != true ]]; then git diff --exit-code -- papers _data/papers.json; fi
+        env:
+          REVIEW_MODE: ${{ inputs.review != '' }}
+      - name: Commit validated data, notes and indexes
         if: github.event_name != 'push'
         run: |
-          git add -- _data/radar.json _data/collection.json README.md
+          git add -- _data/radar.json _data/collection.json _data/review_decisions.json _data/papers.json papers README.md
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'chore: refresh ocean research candidates and analysis'
+            git commit -m "$COMMIT_SUBJECT"
             git push origin HEAD:master
           fi
+        env:
+          COMMIT_SUBJECT: ${{ inputs.review && 'review - update Ocean DA records by AcWiz' || 'chore - refresh ocean research candidates and analysis' }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

@@ -50,19 +50,24 @@ function card(p) {
   const author = el('div', p.authors.slice(0,4).join(' · ') + (p.authors.length > 4 ? ` 等 ${p.authors.length} 人` : ''), 'authors');
   author.title = p.authors.join(' · ');
   item.append(meta, heading, author);
-  if (p.analysis || p.preview) item.append(el('p', p.analysis?.summary || p.preview));
+  if (p.preview) item.append(el('p', p.analysis?.summary || p.preview));
   const tags = el('div', '', 'tags');
   if (!p.note) tags.append(el('span', '待审核', 'pending'));
   else if (tab() !== 'library') tags.append(el('span', '正式馆藏', 'ai'));
-  if (p.analysis) tags.append(el('span', 'AI 解读', 'ai'));
+  if (p.analysis) tags.append(el('span', p.analysis.by ? '人工编辑' : 'AI 解读', 'ai'));
+  if (p.featured) tags.append(el('span','★ 重点关注','pending'));
+  if (p.priority) {
+    const badge = el('span', `AI 相关性 ${p.priority.score} · ${p.priority.basis}`, 'priority');
+    badge.title = p.priority.reason; tags.append(badge);
+  }
   for (const text of [...p.methods.map(k => methods[k]), ...p.applications.map(k => applications[k])]) tags.append(el('span', text));
   item.append(tags);
   if (p.analysis) {
     const details = el('details'); details.append(el('summary', '方法、结果与局限'));
     for (const [k, v] of Object.entries({method:'研究方法',evidence:'实验结果',limit:'局限与待验证问题'})) {
-      details.append(el('p', v + '：' + p.analysis[k]));
+      if (p.analysis[k]) details.append(el('p', v + '：' + p.analysis[k]));
     }
-    details.append(el('small', `${p.analysis.model} · 基于摘要生成，未经人工审核，请以原文为准。`));
+    details.append(el('small', `${p.analysis.model || '编辑笔记'} · ${p.analysis.by ? '已由编辑修订，尚未归档。' : '基于摘要生成，未经人工审核，请以原文为准。'}`));
     item.append(details);
   }
   const actions = el('div', '', 'actions');
@@ -70,6 +75,10 @@ function card(p) {
   actions.append(link('阅读原文 ↗', p.url));
   if (p.id.match(/^\d{4}\.\d{4,5}$/)) actions.append(link('PDF ↗', 'https://arxiv.org/pdf/' + p.id));
   if (!p.note) actions.append(el('small', p.sources.join(' · ')));
+  if (!p.note && $('showReview').checked) {
+    const review = link('审核此文 ↗', 'http://127.0.0.1:8765/#' + encodeURIComponent(p.url));
+    review.className = 'review'; review.title = '仅限维护者，请先启动本机审核服务'; actions.append(review);
+  }
   item.append(actions); return item;
 }
 function inTab(p, key) {return key === 'all' || (key === 'saved' ? saved.has(p.id) : (key === 'library') === Boolean(p.note));}
@@ -95,7 +104,7 @@ function render() {
   }
   const results = rows.filter(p => !task || p.task === task);
   const sort = $('sort').value;
-  results.sort((a,b) => sort === 'title' ? a.title.localeCompare(b.title) :
+  results.sort((a,b) => sort === 'priority' ? (b.priority?.score ?? -1) - (a.priority?.score ?? -1) : sort === 'title' ? a.title.localeCompare(b.title) :
     (sort === 'old' ? 1 : -1) * (a.date.localeCompare(b.date) || a.id.localeCompare(b.id)));
   const pages = Math.max(1, Math.ceil(results.length / perPage));
   page = Math.min(page, pages);
@@ -115,6 +124,8 @@ function render() {
   }
 }
 function refresh() {page = 1; render();}
+$('manage').onclick = () => $('adminInfo').showModal();
+$('showReview').onchange = render;
 $('search').oninput = refresh;
 for (const key of ['year','applications','methods','sort','notes']) $(key).onchange = refresh;
 $('reset').onclick = () => {

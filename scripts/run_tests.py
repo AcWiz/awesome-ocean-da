@@ -456,10 +456,11 @@ def T7_readme_validity(runner):
 
     # 验证 arXiv 链接格式（在论文标题链接中）
     arxiv_links = re.findall(r'\[.+\]\(https://arxiv\.org/abs/\d{2,4}\.\d{4,5}\)', content)
+    source_links = re.findall(r'\]\(https://(?:arxiv\.org/abs/|doi\.org/|openreview\.net/forum\?id=)', latest_section)
     all_valid = all(re.match(r'\[.+\]\(https://arxiv\.org/abs/\d{2,4}\.\d{4,5}\)$', l) for l in arxiv_links)
     runner.test(
         "README 论文链接到arXiv正确",
-        all_valid and len(arxiv_links) > 0,
+        all_valid and len(source_links) == len(latest_rows) > 0,
         f"找到 {len(arxiv_links)} 个论文arXiv链接"
     )
 
@@ -533,7 +534,7 @@ def T7_readme_validity(runner):
         and task_navigation_valid
         and homepage_compact
         and all_valid
-        and len(arxiv_links) > 0
+        and len(source_links) == len(latest_rows) > 0
         and badges_valid
         and anchors_valid
     )

@@ -10,7 +10,7 @@
 <header><svg id="chart" aria-hidden="true" viewBox="0 0 880 330" preserveAspectRatio="xMaxYMid slice"></svg>
 <div class="wrap">
 <div class="top"><div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path d="M1 10Q9 3 17 10T34 10M1 16Q9 9 17 16T34 16M1 22Q9 15 17 22T34 22" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>OCEAN DA</div>
-<a href="https://github.com/AcWiz/awesome-ocean-da" target="_blank" rel="noopener">GitHub ↗</a></div>
+<div class="headerlinks"><button id="manage">审核管理</button><a href="https://github.com/AcWiz/awesome-ocean-da" target="_blank" rel="noopener">GitHub ↗</a></div></div>
 <h1>海洋数据同化论文库</h1>
 <p>人工智能 · 海洋状态重建 · 数值模拟与预报</p>
 <label class="search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" autocomplete="off" placeholder="搜索标题、作者、关键词或 DOI" aria-label="搜索论文"><kbd>/</kbd></label>
@@ -21,9 +21,16 @@
 <div id="tasks"></div>
 <div class="filters"><label>技术路线<select id="methods"></select></label><label>应用场景<select id="applications"></select></label><label>发表年份<select id="year"></select></label></div>
 <label class="check"><input type="checkbox" id="notes"> 仅看有解读的论文</label></aside>
-<section aria-label="检索结果"><div class="row resultbar"><strong id="count" aria-live="polite"></strong><select aria-label="排序" id="sort"><option value="date">最新发表</option><option value="old">最早发表</option><option value="title">标题 A–Z</option></select></div>
+<section aria-label="检索结果"><div class="row resultbar"><strong id="count" aria-live="polite"></strong><select aria-label="排序" id="sort"><option value="date">最新发表</option><option value="priority">相关性优先</option><option value="old">最早发表</option><option value="title">标题 A–Z</option></select></div>
 <div id="notice"></div><div id="list"></div><div id="pages"></div></section>
 </main>
 <footer class="wrap">Ocean DA　/　<a href="https://github.com/AcWiz/awesome-ocean-da/blob/master/CONTRIBUTING.md">提交论文与纠错 ↗</a></footer>
+<dialog id="adminInfo" aria-labelledby="adminTitle">
+<form method="dialog"><button aria-label="关闭" class="dismiss">×</button></form>
+<h2 id="adminTitle">审核管理</h2>
+<p>仅限维护者 AcWiz。请先在自己的电脑上双击「启动论文审核.cmd」，再使用本机 GitHub 账号登录。公开网页无法直接修改论文库。</p>
+<label><input id="showReview" type="checkbox"> 在本页候选论文旁显示“审核此文”</label>
+<div class="actions"><a href="http://127.0.0.1:8765/" rel="noopener noreferrer" target="_blank">进入本机工作台 ↗</a><a href="https://github.com/AcWiz/awesome-ocean-da/blob/master/OPERATIONS.md" target="_blank" rel="noopener noreferrer">启动说明 ↗</a></div>
+</dialog>
 <script type="application/json" id="data">/*DATA*/</script>
 <script>/*JS*/</script></body></html>

@@ -22,10 +22,10 @@ def decide(action, identifier, reviewer, comment, apply=False):
         dest = DATA / 'review_decisions.json'
         decisions = load_decisions(dest)
         decisions['rejected'].append(dict(title=row['title'], arxiv_id=row['arxiv'], doi=row['doi'],
-                                          reason=comment, decided_at=today, reviewed_by=reviewer))
+                                          reason=comment, decided_at=today, reviewed_by=reviewer, record=row))
         text = json.dumps(decisions, ensure_ascii=False, indent=2) + '\n'
     else:
-        ai = row.get('analysis', {})
+        ai = {**row.get('analysis', {}), **row.get('editor', {})}
         year = date.fromisoformat(row['published_date']).year
         ident = row['arxiv'] or 'doi-' + re.sub('[^a-z0-9]+', '-', row['doi'].lower()).strip('-')[:140]
         if not re.fullmatch(r'\d{4}\.\d{4,5}|doi-[a-z0-9-]+', ident):
@@ -43,8 +43,10 @@ def decide(action, identifier, reviewer, comment, apply=False):
                     reviewed_at=today, reviewed_by=reviewer, date_collected=today, read_status='skim',
                     discovery_source='manual', review_status='approved', collection_queries=row['queries'])
         body = f"# {row['title']}\n\n[论文原文]({row['paper_url']})\n\n## 一句话总结（TL;DR）\n\n{comment}"
-        if ai:
-            body += f"\n\n## 摘要解读（{ai['model']} 自动生成）\n\n- 方法：{ai['method']}\n- 结果：{ai['evidence']}\n- 局限：{ai['limit']}"
+        sections = [f'- {label}：{ai[k]}' for k, label in [('method', '方法'), ('evidence', '结果'), ('limit', '局限')] if ai.get(k)]
+        if sections:
+            credit = ai.get('model', '') + (' · 人工编辑' if row.get('editor') else ' 自动生成')
+            body += '\n\n## 摘要解读（' + credit.strip(' ·') + '）\n\n' + '\n'.join(sections)
         text = render_abstract(meta, body)
     print(action, row['title'], '→', dest)
     if apply:

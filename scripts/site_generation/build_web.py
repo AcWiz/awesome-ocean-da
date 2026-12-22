@@ -10,7 +10,7 @@ REPO = 'https://github.com/AcWiz/awesome-ocean-da'
 
 def compact(row):
     pending = row['review_status'] == 'pending'
-    analysis = row.get('analysis', {})
+    analysis = {**row.get('analysis', {}), **row.get('editor', {})}
     date = row['published_date'] or str(row.get('year', ''))
     if row.get('date_precision') == 'month':
         date = date[:7]
@@ -23,7 +23,9 @@ def compact(row):
                 applications=analysis.get('applications') or row.get('applications') or row['application_categories'],
                 tags=row.get('method_tags', []) + row.get('application_tags', []),
                 note='' if pending else REPO + '/blob/master/' + row['path'] + '/abstract.md',
-                preview=row.get('abstract_preview', '').lstrip('> '), analysis=analysis or None,
+                preview=analysis.get('summary') or row.get('abstract_preview', '').lstrip('> '),
+                analysis=analysis if any(analysis.get(k) for k in ('method','limit','evidence')) else None,
+                priority=row.get('priority'), featured=row.get('featured', False),
                 doi=row.get('doi', ''), sources=sorted({q.split('/')[0] for q in row.get('queries', [])}))
 
 

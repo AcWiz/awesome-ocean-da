@@ -55,6 +55,12 @@
         "general-ocean"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 95,
+      "reason": "弱耦合同化直接改善海洋分析与预报",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -106,6 +112,12 @@
         "regional-coastal"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 68,
+      "reason": "Transformer用于区域有效波高预报，属海浪应用",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -142,7 +154,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 62,
+      "reason": "聚焦破碎波高预测，属窄化海浪应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2612.29575",
@@ -196,6 +214,12 @@
         "sst"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 85,
+      "reason": "高分辨率海洋再分析揭示北太平洋变率",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -252,6 +276,12 @@
         "general-ocean"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 87,
+      "reason": "评估全球海洋AI预报的极端事件表现",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -310,6 +340,12 @@
         "waves-tides"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 67,
+      "reason": "海岸风暴潮与水位AI预测，属窄应用",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -362,6 +398,12 @@
         "atmosphere-weather"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 80,
+      "reason": "全球4D-Var方法直接，但海洋对象未明确",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -409,6 +451,12 @@
         "waves-tides"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 65,
+      "reason": "机器学习预测区域显著波高，属海浪应用",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -469,6 +517,12 @@
         "enso-climate"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 73,
+      "reason": "沿岸海面高度预测，区域应用较窄",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -530,6 +584,12 @@
         "biogeochemistry"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 91,
+      "reason": "涵盖海洋基础模型、环流预测及同化",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -579,6 +639,12 @@
         "ssh"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 61,
+      "reason": "长期验潮站海平面预测，属窄化应用",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -632,6 +698,12 @@
         "biogeochemistry"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 92,
+      "reason": "针对稀疏不均观测重建表层海洋pCO2",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -662,7 +734,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 63,
+      "reason": "模糊回归预测显著波高，属海浪应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -717,6 +795,12 @@
         "general-ocean"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 98,
+      "reason": "强耦合同化由大气观测反演未观测海洋状态",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -781,6 +865,12 @@
         "global-climate"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 88,
+      "reason": "物理信息深度学习直接预报全球海洋涡旋",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -813,7 +903,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "海冰预报与北极航运，属较窄海洋应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2612.07667",
@@ -848,7 +944,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 77,
+      "reason": "通用长程同化采样，未体现海洋对象",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2612.06156",
@@ -889,7 +991,13 @@
       "OpenAlex/forecast",
       "arXiv/assimilation",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 88,
+      "reason": "海洋边界预报结合动力与AI季节预测",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2612.04572",
@@ -926,7 +1034,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 80,
+      "reason": "生成式AI增强海冰记录，属状态重建但同化不明",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -965,7 +1079,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 38,
+      "reason": "海洋遥相关仅用于约旦降雪预测",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -1006,7 +1126,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 83,
+      "reason": "直接评估ENSO对南海SST预测技巧的影响",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2612.23256",
@@ -1043,7 +1169,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 67,
+      "reason": "飓风致海岸洪水模拟，属较窄海洋应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2612.19106",
@@ -1091,7 +1223,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 80,
+      "reason": "通用潜空间同化与偏差订正，未指明海洋",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2612.19104",
@@ -1127,7 +1265,13 @@
     "queries": [
       "arXiv/coastal",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 92,
+      "reason": "海洋波浪场稀疏探测重建，正中稀疏重建",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -1171,7 +1315,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 84,
+      "reason": "海表温度预测模型，属直接海洋预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.38085",
@@ -1208,7 +1358,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 79,
+      "reason": "通用窗口4D-Var框架，具同化方法相关性",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -1246,7 +1402,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "亚得里亚海高频海平面预测，应用较窄",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -1279,7 +1441,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 76,
+      "reason": "印度洋颗粒有机碳遥感与机器学习预测",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.34296",
@@ -1317,7 +1485,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/climate"
-    ]
+    ],
+    "priority": {
+      "score": 86,
+      "reason": "热带太平洋潜状态建模并用于ENSO预测",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.35016",
@@ -1360,7 +1534,13 @@
       "arXiv/assimilation",
       "arXiv/forecast",
       "arXiv/subsurface"
-    ]
+    ],
+    "priority": {
+      "score": 93,
+      "reason": "异构观测端到端预测海冰与上层海洋状态",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.28978",
@@ -1400,7 +1580,13 @@
       "OpenAlex/forecast",
       "arXiv/forecast",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 55,
+      "reason": "综述聚焦海洋工程与自主系统，非状态同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -1436,7 +1622,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 61,
+      "reason": "海洋声场预测属海洋工程，联系较间接",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -1468,7 +1660,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 69,
+      "reason": "渤海风暴潮预测，属较窄海洋应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.24124",
@@ -1514,7 +1712,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 85,
+      "reason": "长时程海洋动力学建模，属直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -1558,7 +1762,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 88,
+      "reason": "高分辨率南海海洋再分析数据集",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -1594,7 +1804,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 96,
+      "reason": "全球再分析中的卫星SST观测影响试验",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.23129",
@@ -1638,7 +1854,13 @@
     "queries": [
       "arXiv/assimilation",
       "arXiv/surface"
-    ]
+    ],
+    "priority": {
+      "score": 82,
+      "reason": "聚焦海表温度概率预报与校准",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.22601",
@@ -1678,7 +1900,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/surface"
-    ]
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "利用多模态高度计改进涡旋识别",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.21769",
@@ -1718,7 +1946,13 @@
     "queries": [
       "arXiv/forecast",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 67,
+      "reason": "预测海洋表层碳化学变量，属较窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.20268",
@@ -1755,7 +1989,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 55,
+      "reason": "强化学习用于沿海应急决策，非状态估计",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -1795,7 +2035,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 88,
+      "reason": "端到端机器学习直接进行全球高分辨率海洋预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.17854",
@@ -1844,7 +2090,13 @@
       "OpenAlex/forecast",
       "arXiv/assimilation",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 77,
+      "reason": "研究厄尔尼诺预测及海洋流速不确定性来源",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -1879,7 +2131,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 63,
+      "reason": "波流与海冰相互作用属较窄海洋动力应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.14136",
@@ -1920,7 +2178,13 @@
       "OpenAlex/forecast",
       "arXiv/forecast",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 87,
+      "reason": "卫星高度计基础模型直接预报海洋涡旋",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -1961,7 +2225,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 83,
+      "reason": "融合VMamba与CNN直接预测海表温度",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -1999,7 +2269,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "深度学习预测动态海岸海平面，属窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -2040,7 +2316,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 98,
+      "reason": "全球历史观测重建并明确采用生成式数据同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.07969",
@@ -2078,7 +2360,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 88,
+      "reason": "由水平流速反演垂向速度，属海洋状态估计",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -2108,7 +2396,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 80,
+      "reason": "评估海洋再分析中的持续盐度偏差",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.04270",
@@ -2146,7 +2440,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/surface"
-    ]
+    ],
+    "priority": {
+      "score": 91,
+      "reason": "由海表高度反演流速，直接对应海洋状态估计",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -2184,7 +2484,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 98,
+      "reason": "明确同化SWOT海表高度并改进多尺度变率",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.04892",
@@ -2233,7 +2539,13 @@
     "queries": [
       "OpenAlex/forecast",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 79,
+      "reason": "聚焦AI海洋状态预报的多维评价框架",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.02460",
@@ -2276,7 +2588,13 @@
       "OpenAlex/forecast",
       "arXiv/forecast",
       "arXiv/subsurface"
-    ]
+    ],
+    "priority": {
+      "score": 87,
+      "reason": "混合神经模型结合可微动力进行海洋预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -2335,6 +2653,12 @@
         "cross-domain"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 55,
+      "reason": "以海表高度服务气旋预测，主要属大气应用",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -2376,7 +2700,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 96,
+      "reason": "卫星SSH/SST的评分式同化与场重建",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.01680",
@@ -2415,7 +2745,13 @@
     "queries": [
       "arXiv/forecast",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "海洋声场重建较窄，非海洋状态同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -2453,7 +2789,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 71,
+      "reason": "混合层深度估计相关，但未体现同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -2498,7 +2840,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 91,
+      "reason": "区域海气弱耦合同化并开展观测系统试验",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -2537,7 +2885,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 71,
+      "reason": "地中海海平面预测，属较窄海洋应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2611.03717",
@@ -2582,7 +2936,13 @@
     "queries": [
       "arXiv/assimilation",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 70,
+      "reason": "通用稀疏时空重建，未见明确海洋场景",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2610.41596",
@@ -2639,6 +2999,12 @@
         "general-ocean"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 84,
+      "reason": "极稀疏观测同化与偏差订正方法较直接",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -2686,7 +3052,13 @@
     "queries": [
       "OpenAlex/assimilation",
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 96,
+      "reason": "全球海洋预报系统结合滑动集合同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -2724,7 +3096,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 65,
+      "reason": "有效波高预测，属海浪应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -2758,7 +3136,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 67,
+      "reason": "SWAN混合模型预测波高，属海浪应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2610.36297",
@@ -2796,7 +3180,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 63,
+      "reason": "服务长期海气耦合的大气模型，间接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -2830,7 +3220,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 73,
+      "reason": "北极海冰预报，属较窄海洋预报应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -2892,6 +3288,12 @@
         "global-climate"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 68,
+      "reason": "全球平均海平面预测，未涉及同化",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -2939,7 +3341,13 @@
       "arXiv/forecast",
       "arXiv/operators",
       "arXiv/subsurface"
-    ]
+    ],
+    "priority": {
+      "score": 86,
+      "reason": "多模态海洋基础模型，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -2975,7 +3383,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 38,
+      "reason": "预测海洋材料降解，非海洋状态任务",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3039,6 +3453,12 @@
         "regional-coastal"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 83,
+      "reason": "物理约束SST预报，属直接海洋预报",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -3076,7 +3496,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 54,
+      "reason": "浮标轨迹预测，非海洋状态同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2610.23748",
@@ -3118,7 +3544,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/surface"
-    ]
+    ],
+    "priority": {
+      "score": 57,
+      "reason": "由海平面指纹反演冰损失，主题间接",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3155,7 +3587,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "海冰浓度预测，属较窄海洋预报应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3191,7 +3629,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 74,
+      "reason": "海冰观测偏差校正并影响预报，非明确同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3229,7 +3673,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "聚焦海浪高度及波浪能应用，范围较窄",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3267,7 +3717,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 94,
+      "reason": "明确同化海冰浓度并评估南极次季节预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2610.15518",
@@ -3303,7 +3759,13 @@
     "queries": [
       "arXiv/forecast",
       "arXiv/subsurface"
-    ]
+    ],
+    "priority": {
+      "score": 82,
+      "reason": "概率海洋建模，属直接海洋AI模型研究",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2610.14645",
@@ -3350,7 +3812,13 @@
     "queries": [
       "arXiv/forecast",
       "arXiv/subsurface"
-    ]
+    ],
+    "priority": {
+      "score": 83,
+      "reason": "学习涡解析海洋动力学，属直接海洋建模",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3390,7 +3858,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 69,
+      "reason": "海岸平均海平面建模，属较窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2610.07895",
@@ -3430,7 +3904,13 @@
     "queries": [
       "arXiv/operators",
       "arXiv/surface"
-    ]
+    ],
+    "priority": {
+      "score": 81,
+      "reason": "基于大模型与空间图进行区域海温预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3467,7 +3947,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 83,
+      "reason": "神经方案用于海洋生物地球化学再分析校准",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3501,7 +3987,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 52,
+      "reason": "预测海洋源海盐气溶胶，目标偏大气领域",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3539,7 +4031,13 @@
     "queries": [
       "OpenAlex/forecast",
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 80,
+      "reason": "直接开展多海域海表温度预测",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3579,7 +4077,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 79,
+      "reason": "诊断耦合模式次季节海洋预报偏差",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3616,7 +4120,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "海岸海平面建模预报，属较窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3650,7 +4160,13 @@
     "queries": [
       "OpenAlex/forecast",
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 84,
+      "reason": "直接预测海表流与次表层温度",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2609.37565",
@@ -3686,7 +4202,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 66,
+      "reason": "海岸洪水预测迁移，属较窄海洋应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3723,7 +4245,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 55,
+      "reason": "海洋声场预测，并非海洋状态或同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3766,7 +4294,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 82,
+      "reason": "用时空网络校正海洋数值预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3801,7 +4335,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 65,
+      "reason": "由浮式结构响应预测波高，应用较窄",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2609.34954",
@@ -3839,7 +4379,13 @@
     "queries": [
       "arXiv/operators",
       "arXiv/surface"
-    ]
+    ],
+    "priority": {
+      "score": 38,
+      "reason": "SWOT像素云水体识别，属遥感分类而非同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2610.03759",
@@ -3883,7 +4429,13 @@
       "arXiv/assimilation",
       "arXiv/coastal",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "海浪预报转再分析，属较窄的AI海洋应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3922,7 +4474,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 92,
+      "reason": "LETKF准全球海洋分析并与再分析比较",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2609.30688",
@@ -3958,7 +4516,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 66,
+      "reason": "显著波高单变量预测，属海浪窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -3992,7 +4556,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 63,
+      "reason": "显著波高预测，信号重构并非观测同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2609.29827",
@@ -4032,7 +4602,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/surface"
-    ]
+    ],
+    "priority": {
+      "score": 65,
+      "reason": "短期海平面预测，属沿岸窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4068,7 +4644,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 63,
+      "reason": "综述海洋工程时序预测，非聚焦同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2609.28601",
@@ -4117,7 +4699,13 @@
       "arXiv/assimilation",
       "arXiv/forecast",
       "arXiv/subsurface"
-    ]
+    ],
+    "priority": {
+      "score": 85,
+      "reason": "全球非结构网格海洋模拟器，属直接海洋AI模型",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4179,7 +4767,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 83,
+      "reason": "全球业务海洋预报长期评估，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4215,7 +4809,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 95,
+      "reason": "理想化海洋涡旋中的相干结构数据同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4251,7 +4851,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 99,
+      "reason": "潜空间同化并由稀疏观测重建海表高度",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4292,7 +4898,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 30,
+      "reason": "海洋微塑料遥感预测，非海洋状态同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2609.22574",
@@ -4336,7 +4948,13 @@
     "queries": [
       "arXiv/assimilation",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 85,
+      "reason": "扩散模型超分区域海洋场，属AI重建",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4389,6 +5007,12 @@
         "cryosphere-deep-ocean"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 66,
+      "reason": "南极海冰浓度预测，属较窄的海洋要素预报",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -4431,7 +5055,13 @@
     "queries": [
       "arXiv/forecast",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 87,
+      "reason": "由现场与卫星观测学习海洋拉格朗日平流场",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4465,7 +5095,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 64,
+      "reason": "海洋与海岸灾害预测，范围宽且属应用侧",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2609.16347",
@@ -4498,7 +5134,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 47,
+      "reason": "海冰类型比例学习，属分类而非状态同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4534,7 +5176,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 80,
+      "reason": "观测与海洋再分析产品对比，属再分析评估",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2609.08606",
@@ -4587,7 +5235,13 @@
       "arXiv/forecast",
       "arXiv/operators",
       "arXiv/subsurface"
-    ]
+    ],
+    "priority": {
+      "score": 86,
+      "reason": "全球海洋次季节AI预测，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4622,7 +5276,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 92,
+      "reason": "耦合海冰—海洋资料同化研究",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2609.04635",
@@ -4656,7 +5316,13 @@
     "queries": [
       "arXiv/assimilation",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 77,
+      "reason": "区域海洋模拟器评估，属直接海洋预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4714,6 +5380,12 @@
         "regional-coastal"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 98,
+      "reason": "稀疏轨道观测联合同化并改善海冰预报",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -4753,7 +5425,13 @@
     "queries": [
       "arXiv/forecast",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 65,
+      "reason": "单柱海洋模式参数校准，属间接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4786,7 +5464,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 65,
+      "reason": "ERA5深度学习预测波高，属窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4824,7 +5508,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 64,
+      "reason": "风暴潮参数化中的深度学习，属窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4866,7 +5556,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 83,
+      "reason": "深度学习预测海洋中尺度涡，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4903,7 +5599,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 62,
+      "reason": "小样本海浪预测分解方法，属窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4935,7 +5637,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 84,
+      "reason": "海洋水文场时空预测，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -4975,7 +5683,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 85,
+      "reason": "三维深度学习预测印度洋偶极子",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5013,7 +5727,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 73,
+      "reason": "扩散模型预测海洋漂流轨迹，属窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5043,7 +5763,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 45,
+      "reason": "疑似实验室造波控制，非海洋业务预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2608.30654",
@@ -5077,7 +5803,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "南极海冰浓度预测，属较窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5115,7 +5847,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 87,
+      "reason": "物理约束海洋表面预报，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5155,7 +5893,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 95,
+      "reason": "E3SM弱耦合海洋资料同化，核心相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2608.21875",
@@ -5195,7 +5939,13 @@
       "OpenAlex/forecast",
       "arXiv/forecast",
       "arXiv/subsurface"
-    ]
+    ],
+    "priority": {
+      "score": 74,
+      "reason": "多模式融合预测表层漂流轨迹，窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2608.21767",
@@ -5234,7 +5984,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "北极海冰浓度短期预测，属较窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2610.03743",
@@ -5273,7 +6029,13 @@
     "queries": [
       "OpenAlex/coastal",
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 82,
+      "reason": "北极海冰浓度演变与预报，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2608.19469",
@@ -5309,7 +6071,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 81,
+      "reason": "四维变分古气候重建，海洋范围未明",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5345,7 +6113,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "多变量海浪预报，属较窄海洋应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2609.13206",
@@ -5381,7 +6155,13 @@
     "queries": [
       "OpenAlex/forecast",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 55,
+      "reason": "预测海洋生态分区，非状态或同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5420,7 +6200,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 20,
+      "reason": "土壤湿度预测，海洋仅指气候背景",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5458,7 +6244,13 @@
     "queries": [
       "OpenAlex/assimilation",
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "次表层叶绿素预测，偏生物地球化学",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2608.16070",
@@ -5501,7 +6293,13 @@
       "OpenAlex/forecast",
       "arXiv/forecast",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 87,
+      "reason": "全球海洋预报模型，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5539,7 +6337,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 94,
+      "reason": "海洋环流模拟中的集合卡尔曼同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2608.16449",
@@ -5582,7 +6386,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 71,
+      "reason": "地中海长期海浪重建，属窄领域应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2608.16373",
@@ -5625,7 +6435,13 @@
     "queries": [
       "arXiv/assimilation",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 65,
+      "reason": "海表与次表层配对观测，间接支持重建",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5661,7 +6477,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 63,
+      "reason": "声速剖面预测服务海底定位，关联较窄",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5697,7 +6519,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 87,
+      "reason": "海气耦合古气候再分析，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2608.14955",
@@ -5736,7 +6564,13 @@
       "OpenAlex/assimilation",
       "arXiv/assimilation",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 96,
+      "reason": "生成式数据同化直接用于海洋动力研究",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5776,7 +6610,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 84,
+      "reason": "全球海表pCO2再分析，属海洋再分析",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2608.11545",
@@ -5822,7 +6662,13 @@
       "arXiv/assimilation",
       "arXiv/coastal",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 84,
+      "reason": "全球上层海洋与海冰概率模拟，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5858,7 +6704,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 63,
+      "reason": "海浪高度预测但面向水下航行器",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5898,7 +6750,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 80,
+      "reason": "海冰模拟器用于混合耦合预测，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2608.10022",
@@ -5941,7 +6799,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/surface"
-    ]
+    ],
+    "priority": {
+      "score": 71,
+      "reason": "海表温度降尺度，非同化或预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -5978,7 +6842,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 97,
+      "reason": "卫星高度计稀疏观测的SSH神经重建",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2608.10003",
@@ -6013,7 +6883,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 35,
+      "reason": "用于金枪鱼渔获预测，非海洋状态同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6075,6 +6951,12 @@
         "regional-coastal"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 98,
+      "reason": "物理约束4DVar注意力融合多源观测重建SSH",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -6118,7 +7000,13 @@
     "queries": [
       "arXiv/operators",
       "arXiv/surface"
-    ]
+    ],
+    "priority": {
+      "score": 86,
+      "reason": "SST降尺度属海洋状态重建，但同化不明确",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6155,7 +7043,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 80,
+      "reason": "三维海声速预测属于直接海洋预测",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6195,7 +7089,13 @@
     "queries": [
       "OpenAlex/coastal",
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "海冰浓度估算属耦合预报中的窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6238,7 +7138,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 89,
+      "reason": "全球海洋预报大模型，主题直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6295,6 +7201,12 @@
         "regional-coastal"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 97,
+      "reason": "重建上层温盐剖面并同化以改善状态估计",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -6334,7 +7246,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 65,
+      "reason": "叶绿素预测属海洋生物地球化学窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6371,7 +7289,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 63,
+      "reason": "风暴潮预测属于较窄的海洋应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6407,7 +7331,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 93,
+      "reason": "直接研究海洋动力学中的数据同化算法",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6443,7 +7373,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 73,
+      "reason": "印度洋偶极子预测属较窄气候应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6478,7 +7414,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 63,
+      "reason": "台风风暴潮预测属于较窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6511,7 +7453,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "北极海冰短期预报属于较窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6549,7 +7497,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 80,
+      "reason": "综述涵盖人工智能海洋预报研究",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2608.09957",
@@ -6598,7 +7552,13 @@
       "arXiv/assimilation",
       "arXiv/coastal",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 85,
+      "reason": "区域海气冰浪耦合预报系统，海洋预报直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6631,7 +7591,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 62,
+      "reason": "有效波高预测属于海浪窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2607.19147",
@@ -6673,7 +7639,13 @@
       "arXiv/assimilation",
       "arXiv/forecast",
       "arXiv/subsurface"
-    ]
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "涉及不完整观测与海洋建模，但同化不明确",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6708,7 +7680,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 95,
+      "reason": "利用卫星重力改进海洋底压状态估计",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6762,6 +7740,12 @@
         "waves-tides"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 67,
+      "reason": "机器学习预测波浪参数与波浪能",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -6799,7 +7783,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 64,
+      "reason": "机器学习用于波浪能预测，属窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2607.13371",
@@ -6838,7 +7828,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 57,
+      "reason": "海冰粗糙度超分辨率，非海洋状态同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6874,7 +7870,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 94,
+      "reason": "针对全球海洋同化的观测变率参数化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6914,7 +7916,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 83,
+      "reason": "利用高频雷达与LSTM预测表面流场",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6946,7 +7954,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 81,
+      "reason": "KAN与Transformer融合的海洋预报模型",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -6981,7 +7995,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 79,
+      "reason": "比较统计模型与LSTM的海温预测",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7020,7 +8040,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 65,
+      "reason": "深度学习预测波高，属海浪应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7061,7 +8087,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 87,
+      "reason": "大气海洋数据潜空间同化用于古气候重建",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7107,7 +8139,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 79,
+      "reason": "面向海岸海洋预报的目标化自主观测",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7144,7 +8182,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 18,
+      "reason": "土壤湿度产品与陆面同化，非海洋",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7185,7 +8229,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 97,
+      "reason": "同化AI重建参数开展三维温盐预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7222,7 +8272,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 64,
+      "reason": "LSTM波高预测输入条件分析",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7255,7 +8311,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 66,
+      "reason": "可解释深度学习用于风暴潮预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7299,7 +8361,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 78,
+      "reason": "物理约束模态模型预测海洋锋",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7339,7 +8407,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 53,
+      "reason": "识别叶绿素驱动因素，非同化预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7380,7 +8454,13 @@
     "queries": [
       "OpenAlex/assimilation",
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 91,
+      "reason": "海气耦合同化提升北大西洋涛动预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2606.26389",
@@ -7418,7 +8498,13 @@
     "queries": [
       "arXiv/forecast",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "扩散模型推演全球海浪状态，属海浪应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7449,7 +8535,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 66,
+      "reason": "物理增强用于台风与风暴潮模拟，属窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7486,7 +8578,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 25,
+      "reason": "地下水氯离子预测，非海洋同化或预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7526,7 +8624,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 84,
+      "reason": "深度学习直接开展区域海洋预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7559,7 +8663,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "黄海有效波高预测，属海浪窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7594,7 +8704,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 84,
+      "reason": "海洋雷达资料同化用于海啸预警，方法直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7632,7 +8748,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 65,
+      "reason": "支持向量回归预测海峡波高，属海浪应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2606.13302",
@@ -7668,7 +8790,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 67,
+      "reason": "视频估算海岸波峰周期，属海浪状态估计",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2606.09369",
@@ -7709,7 +8837,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/climate"
-    ]
+    ],
+    "priority": {
+      "score": 74,
+      "reason": "物理信息Koopman用于热带太平洋与ENSO预测",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7752,7 +8886,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 56,
+      "reason": "同化海表风但服务大气模式，非海洋同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2606.17070",
@@ -7793,7 +8933,13 @@
     "queries": [
       "arXiv/forecast",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 86,
+      "reason": "面向连续海洋时空预报的直接方法研究",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7835,7 +8981,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "全球海浪参数预测，属海浪窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7875,7 +9027,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "多变量海气数据预测ENSO，关联较间接",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7913,7 +9071,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 67,
+      "reason": "南海有效波高预测，属海浪窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7951,7 +9115,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 45,
+      "reason": "预测海洋初级生产力，非目标状态或预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -7996,7 +9166,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 85,
+      "reason": "深度学习订正全球海洋预报，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8043,7 +9219,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 70,
+      "reason": "海冰厚度反演改进海冰预报，属窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8093,7 +9275,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 88,
+      "reason": "全球高分辨率深度学习海洋预报，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8129,7 +9317,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 78,
+      "reason": "基于GLORYS12再分析诊断冷空气爆发响应",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8175,7 +9369,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 97,
+      "reason": "四维变分海洋再分析系统及性能评估",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8210,7 +9410,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 63,
+      "reason": "梯度提升预测局地波高，属海浪应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8243,7 +9449,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 66,
+      "reason": "综述机器学习海浪参数预报方法",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8285,7 +9497,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 69,
+      "reason": "物理引导模型预测有效波高，属海浪应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8324,7 +9542,13 @@
     "queries": [
       "OpenAlex/forecast",
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 81,
+      "reason": "印度洋海表温度深度学习预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2606.02610",
@@ -8369,7 +9593,13 @@
     "queries": [
       "arXiv/forecast",
       "arXiv/subsurface"
-    ]
+    ],
+    "priority": {
+      "score": 86,
+      "reason": "跨分辨率海洋模拟器，属AI海洋模型",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8412,7 +9642,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 95,
+      "reason": "利用SWOT测高重建高分辨率海平面",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2605.24032",
@@ -8459,7 +9695,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 85,
+      "reason": "数据驱动海气耦合区域预报模型",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8498,7 +9740,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 80,
+      "reason": "台湾周边海平面异常深度学习预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2605.15470",
@@ -8540,7 +9788,13 @@
       "OpenAlex/forecast",
       "arXiv/forecast",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 85,
+      "reason": "图神经网络概率集合海洋预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8576,7 +9830,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 35,
+      "reason": "海流能装置振动预测，非海洋状态预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2605.12639",
@@ -8613,7 +9873,13 @@
     "queries": [
       "OpenAlex/forecast",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 80,
+      "reason": "概念瓶颈模型用于可解释海洋预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8649,7 +9915,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 64,
+      "reason": "局地海平面上升预测，应用较窄",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8687,7 +9959,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 69,
+      "reason": "残差网络确定性海浪预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8729,7 +10007,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 64,
+      "reason": "海面风速预测，属海洋气象窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8769,7 +10053,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 71,
+      "reason": "南印度洋偶极子预测，属海气气候应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2605.00621",
@@ -8810,7 +10100,13 @@
       "OpenAlex/forecast",
       "arXiv/assimilation",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 74,
+      "reason": "耦合系统评估海洋对次季节预测的作用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8846,7 +10142,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 96,
+      "reason": "直接利用海洋同化增量训练偏差订正",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8883,7 +10185,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "海洋声速场预报，属较窄的海洋应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -8925,7 +10233,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 88,
+      "reason": "业务化海洋分析预报系统，相关性直接",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.25559",
@@ -8988,7 +10302,13 @@
     "queries": [
       "OpenAlex/forecast",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 82,
+      "reason": "数据驱动预报系统中的海表海洋表示",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.25608",
@@ -9026,7 +10346,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 48,
+      "reason": "卫星缺氧检测，非同化或状态重建",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -9061,7 +10387,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 67,
+      "reason": "海洋观测用于季节气候预报，联系较间接",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.24236",
@@ -9097,7 +10429,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 44,
+      "reason": "溶解氧传感监测，非状态估计或预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.22511",
@@ -9133,7 +10471,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 95,
+      "reason": "面向海洋状态重建的稀疏观测布设",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.21180",
@@ -9173,7 +10517,13 @@
     "queries": [
       "arXiv/assimilation",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 82,
+      "reason": "直接研究时空超分辨率同化，但海域未明",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.20688",
@@ -9214,7 +10564,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "风暴潮预测，属于较窄的海洋应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -9253,7 +10609,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 66,
+      "reason": "台风浪高预测，属于海浪应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2605.00860",
@@ -9298,7 +10660,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 94,
+      "reason": "直接重建三维海洋次表层温度",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -9346,7 +10714,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 86,
+      "reason": "业务化海洋生物地球化学预测综述",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -9381,7 +10755,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 79,
+      "reason": "分析海洋再分析中的长期降温现象",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -9415,7 +10795,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 64,
+      "reason": "不规则海浪相位预测，属窄领域",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.18727",
@@ -9453,7 +10839,13 @@
     "queries": [
       "arXiv/assimilation",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 88,
+      "reason": "全球海洋模拟器，属于AI海洋预报方向",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -9485,7 +10877,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 65,
+      "reason": "南极海冰季节预测，海洋关联较间接",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -9528,7 +10926,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 62,
+      "reason": "有效波高预测，属于海浪窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.13131",
@@ -9565,7 +10969,13 @@
     "queries": [
       "arXiv/operators",
       "arXiv/surface"
-    ]
+    ],
+    "priority": {
+      "score": 94,
+      "reason": "融合卫星SST与稀疏测站重建珊瑚礁温度场",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -9611,7 +11021,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 84,
+      "reason": "多模型融合直接预测近岸海洋环流",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -9649,7 +11065,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 85,
+      "reason": "SWOT测高直接服务全球海洋预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.07861",
@@ -9694,7 +11116,13 @@
       "arXiv/assimilation",
       "arXiv/forecast",
       "arXiv/subsurface"
-    ]
+    ],
+    "priority": {
+      "score": 82,
+      "reason": "比较不同大气强迫驱动的海洋预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -9741,7 +11169,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 89,
+      "reason": "涡分辨率全球海洋分析与业务预报系统",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -9778,7 +11212,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "面向水轮机的海流预测属窄化应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.08171",
@@ -9814,7 +11254,13 @@
       "OpenAlex/forecast",
       "arXiv/forecast",
       "arXiv/operators"
-    ]
+    ],
+    "priority": {
+      "score": 85,
+      "reason": "海洋遥感基础模型，属直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.07129",
@@ -9847,7 +11293,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "可微海岸水动力框架，未明确同化或预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.06398",
@@ -9882,7 +11334,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 73,
+      "reason": "神经网络海洋闭合校准，属间接建模改进",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.04998",
@@ -9924,7 +11382,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/climate"
-    ]
+    ],
+    "priority": {
+      "score": 61,
+      "reason": "厄尔尼诺预测属海气气候间接应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2604.02850",
@@ -9965,7 +11429,13 @@
       "arXiv/forecast",
       "arXiv/operators",
       "arXiv/subsurface"
-    ]
+    ],
+    "priority": {
+      "score": 97,
+      "reason": "由稀疏表面观测概率估计三维区域海洋动力学",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10008,7 +11478,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 85,
+      "reason": "AI用于海洋现象预报，主题直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10039,7 +11515,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 69,
+      "reason": "渤海风暴潮概率预报属窄化海洋应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10078,7 +11560,13 @@
     "queries": [
       "OpenAlex/assimilation",
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 88,
+      "reason": "利用同化增量学习耦合模式系统误差",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10118,7 +11606,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 64,
+      "reason": "极端波高预测属海浪窄化应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10158,7 +11652,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 95,
+      "reason": "EnKF同化支撑实时温盐预测",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10193,7 +11693,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 52,
+      "reason": "海洋声场预测并非海洋状态或同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10231,7 +11737,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 89,
+      "reason": "面向南海海洋预报的基础模型方案",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10265,7 +11777,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 79,
+      "reason": "IOD年代际预测属海洋气候预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10312,7 +11830,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 85,
+      "reason": "深度学习结合海洋动力延长ENSO预测",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2603.29200",
@@ -10350,7 +11874,13 @@
     "queries": [
       "OpenAlex/forecast",
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 62,
+      "reason": "台风路径预报仅间接融合海洋数据",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10388,7 +11918,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 73,
+      "reason": "地球系统基础模型含海洋但范围较宽",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10430,7 +11966,13 @@
     "queries": [
       "OpenAlex/assimilation",
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 79,
+      "reason": "基于海岸海洋再分析预测高潮洪涝",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10466,7 +12008,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 44,
+      "reason": "预测台风能量，海洋仅为区域背景",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10506,7 +12054,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 83,
+      "reason": "深度学习直接预测近岸海表温度",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10543,7 +12097,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 86,
+      "reason": "全球海表温度长期预测，主题直接",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2603.25978",
@@ -10579,7 +12139,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "全球风暴潮峰值预测属窄应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10623,7 +12189,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 87,
+      "reason": "区域高分辨率多年代海洋再分析",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10655,7 +12227,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 66,
+      "reason": "印度洋偶极子相关气候预测较间接",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2603.19591",
@@ -10702,7 +12280,13 @@
       "arXiv/assimilation",
       "arXiv/forecast",
       "arXiv/subsurface"
-    ]
+    ],
+    "priority": {
+      "score": 88,
+      "reason": "数据驱动全球海洋集合预测，直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10740,7 +12324,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 42,
+      "reason": "海洋指数仅用于风电预测",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10777,7 +12367,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/assimilation"
-    ]
+    ],
+    "priority": {
+      "score": 92,
+      "reason": "浮标观测同化海浪，方法直接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10816,7 +12412,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 96,
+      "reason": "稀疏观测重建并预报密集海平面",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10857,7 +12459,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 65,
+      "reason": "海浪高度预测属较窄海洋应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2603.13573",
@@ -10894,7 +12502,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 56,
+      "reason": "海冰SAR反演非海洋同化或预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2603.12449",
@@ -10938,7 +12552,13 @@
     "queries": [
       "arXiv/assimilation",
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 62,
+      "reason": "全球海冰模拟器与海洋主题间接相关",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -10980,7 +12600,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 70,
+      "reason": "利用次表层变量预测南极海冰，属间接应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -11021,7 +12647,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 70,
+      "reason": "图模型与Transformer预报北极海冰，非海洋同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2603.04697",
@@ -11059,7 +12691,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 64,
+      "reason": "多保真张量模拟器用于海冰动力学，关联较间接",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -11092,7 +12730,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 78,
+      "reason": "物理模型结合深度学习直接预测海洋叶绿素",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -11133,7 +12777,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "深度学习模拟极端风暴潮，属窄领域应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -11168,7 +12818,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 45,
+      "reason": "机器学习分析陆海沉积有机质，非同化预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -11208,7 +12864,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "物理信息网络预测海洋热浪，属窄领域应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -11242,6 +12904,12 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 87,
+      "reason": "降阶模型结合滑翔机自适应观测开展海洋预测",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   }
 ]
