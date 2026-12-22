@@ -1,7 +1,10 @@
 *.pdf
 
-# Collected IDs (auto-generated)
+# Legacy local collection cache
 .collected_ids
+
+# Local/CI collection reports
+workspace/collection-report.json
 
 # Jekyll build output
 _site/
@@ -21,3 +24,9 @@ venv/
 .idea/
 .vscode/
 *.swp
+
+# Private service configuration
+.env
+.env.*
+*.key
+_data/*.tmp

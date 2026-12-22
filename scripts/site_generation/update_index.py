@@ -1,16 +1,27 @@
 # -*- coding: utf-8 -*-
-"""更新 Jekyll 索引文件"""
+"""从 abstract.md 更新结构化论文索引。"""
 
+from datetime import date, datetime
 import json
-import os
 import re
 import sys
 from pathlib import Path
-from datetime import datetime
+
+import yaml
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 PAPERS_DIR = PROJECT_ROOT / "papers"
 OUTPUT_FILE = PROJECT_ROOT / "_data" / "papers.json"
+
+sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+
+from utils.normalizers import normalize_arxiv, normalize_tag
+from utils.tag_config import get_canonical_tag
+from site_generation.taxonomy import (
+    classify_applications,
+    classify_methods,
+    classify_task,
+)
 
 
 def infer_date_from_arxiv(arxiv_id: str) -> str:
@@ -28,24 +39,33 @@ def infer_date_from_arxiv(arxiv_id: str) -> str:
     return ""
 
 
+def normalize_date(value: object) -> str:
+    if isinstance(value, (date, datetime)):
+        return value.isoformat()[:10]
+    return str(value or "").strip()
+
+
 def parse_abstract_md(file_path: Path) -> dict:
     """解析 abstract.md，提取 YAML front matter 和内容"""
     with open(file_path, 'r', encoding='utf-8') as f:
         content = f.read()
 
-    # 提取 YAML front matter
-    if content.startswith('---'):
-        parts = content.split('---', 2)
-        if len(parts) >= 3:
-            import yaml
-            try:
-                metadata = yaml.safe_load(parts[1]) or {}
-                body = parts[2].strip()
-                return metadata, body
-            except:
-                pass
+    if not content.startswith('---'):
+        raise ValueError(f"缺少 YAML front matter: {file_path}")
 
-    return {}, content
+    parts = content.split('---', 2)
+    if len(parts) < 3:
+        raise ValueError(f"YAML front matter 未闭合: {file_path}")
+
+    try:
+        metadata = yaml.safe_load(parts[1]) or {}
+    except yaml.YAMLError as exc:
+        raise ValueError(f"YAML front matter 无效: {file_path}: {exc}") from exc
+
+    if not isinstance(metadata, dict):
+        raise ValueError(f"YAML front matter 必须是对象: {file_path}")
+
+    return metadata, parts[2].strip()
 
 
 def _extract_preview(body: str) -> str:
@@ -97,14 +117,14 @@ def scan_papers() -> list:
 
             metadata, body = parse_abstract_md(abstract_file)
 
-            arxiv_id = metadata.get('arXiv', '')
-            date_collected = metadata.get('date_collected', '')
-            # 回填: 如果没有 date_collected，从 arXiv ID 推断
-            if not date_collected and arxiv_id:
-                date_collected = infer_date_from_arxiv(arxiv_id)
+            arxiv_id = normalize_arxiv(metadata.get('arXiv', '')) or ''
+            date_collected = normalize_date(metadata.get('date_collected', ''))
+            published_date = normalize_date(metadata.get('published_date', ''))
+            if not published_date and arxiv_id:
+                published_date = infer_date_from_arxiv(arxiv_id)
 
             paper_info = {
-                'path': str(paper_dir.relative_to(PROJECT_ROOT)),
+                'path': paper_dir.relative_to(PROJECT_ROOT).as_posix(),
                 'year': year,
                 'title': metadata.get('title', paper_dir.name),
                 'arxiv': arxiv_id,
@@ -114,12 +134,41 @@ def scan_papers() -> list:
                 'method_tags': metadata.get('method_tags', []),
                 'application_tags': metadata.get('application_tags', []),
                 'date_collected': date_collected,
-                'paper_url': metadata.get('paper_url', ''),
+                'published_date': published_date,
+                'date_precision': 'day' if metadata.get('published_date') else ('month' if arxiv_id else 'year'),
+                'updated_date': normalize_date(metadata.get('updated_date', '')),
+                'paper_url': metadata.get('paper_url', '') or (
+                    f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id else ''
+                ),
+                'pdf_url': metadata.get('pdf_url', '') or (
+                    f"https://arxiv.org/pdf/{arxiv_id}.pdf" if arxiv_id else ''
+                ),
+                'doi': metadata.get('doi') or '',
+                'read_status': metadata.get('read_status', ''),
+                'review_status': metadata.get('review_status', 'approved'),
+                'discovery_source': metadata.get('discovery_source', 'legacy'),
+                'reviewed_at': normalize_date(metadata.get('reviewed_at', '')),
+                'reviewed_by': metadata.get('reviewed_by', ''),
+                'arxiv_categories': metadata.get('arxiv_categories', []),
+                'primary_category': metadata.get('primary_category', ''),
+                'relevance_score': metadata.get('relevance_score'),
+                'collection_queries': metadata.get('collection_queries', []),
+                'collection_reasons': metadata.get('collection_reasons', []),
+                'task': metadata.get('task', ''),
+                'method_categories': metadata.get('method_categories', []),
+                'application_categories': metadata.get('application_categories', []),
             }
 
             # 提取摘要预览：优先从 TL;DR 部分提取，否则取前200字
             abstract_preview = _extract_preview(body)
             paper_info['abstract_preview'] = abstract_preview
+            paper_info['task'] = classify_task(paper_info).key
+            paper_info['method_categories'] = [
+                category.key for category in classify_methods(paper_info)
+            ]
+            paper_info['application_categories'] = [
+                category.key for category in classify_applications(paper_info)
+            ]
 
             papers.append(paper_info)
 
@@ -141,14 +190,33 @@ def generate_statistics(papers: list) -> dict:
         stats['by_year'][year] = stats['by_year'].get(year, 0) + 1
 
         # 按方法统计
-        for tag in paper['method_tags']:
-            stats['by_method'][tag] = stats['by_method'].get(tag, 0) + 1
+        method_tags = {
+            get_canonical_tag(normalize_tag(tag)) for tag in paper['method_tags']
+        }
+        for canonical in sorted(method_tags):
+            stats['by_method'][canonical] = stats['by_method'].get(canonical, 0) + 1
 
         # 按应用统计
-        for tag in paper['application_tags']:
-            stats['by_application'][tag] = stats['by_application'].get(tag, 0) + 1
+        application_tags = {
+            get_canonical_tag(normalize_tag(tag)) for tag in paper['application_tags']
+        }
+        for canonical in sorted(application_tags):
+            stats['by_application'][canonical] = stats['by_application'].get(canonical, 0) + 1
 
     return stats
+
+
+def _resolve_last_updated(papers: list) -> str:
+    """内容未变化时保留时间戳，使生成过程保持幂等。"""
+    if OUTPUT_FILE.exists():
+        try:
+            existing = json.loads(OUTPUT_FILE.read_text(encoding='utf-8'))
+            if existing.get('papers') == papers and existing.get('last_updated'):
+                return existing['last_updated']
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    return datetime.now().astimezone().isoformat(timespec='seconds')
 
 
 def update_index():
@@ -166,7 +234,7 @@ def update_index():
     data = {
         'papers': papers,
         'statistics': stats,
-        'last_updated': datetime.now().isoformat(),
+        'last_updated': _resolve_last_updated(papers),
     }
 
     with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:

@@ -3,7 +3,9 @@ title: "OceanBench: A Benchmark for Data-Driven Global Ocean Forecasting systems
 arXiv: ""
 authors: ["Anass El Aouni","Quentin Gaudel","Juan Emmanuel Johnson","Charly Regnier","Julien Le Sommer","Simon Van Gennip","Ronan Fablet","Marie Drevillon","Yann Drillet","Pierre-Yves Le Traon"]
 year: 2025
-source: "arXiv"
+source: "OpenReview"
+paper_url: "https://openreview.net/forum?id=wZGe1Kqs8G"
+task: foundations
 venue: "NeurIPS 2025 Track on Datasets and Benchmarks"
 method_tags: ["Deep-Learning","Physics-Informed"]
 application_tags: ["Global-Forecast","Ocean-DA","SSH","SST"]
@@ -15,7 +17,7 @@ read_status: "skim"
 # 📑 OceanBench: A Benchmark for Data-Driven Global Ocean Forecasting systems
 
 ## 📌 1. 基本信息
-- **论文链接**: https://arxiv.org/abs/
+- **论文链接**: https://openreview.net/forum?id=wZGe1Kqs8G
 - **作者**: Anass El Aouni, Quentin Gaudel, Juan Emmanuel Johnson, Charly Regnier, Julien Le Sommer, Simon Van Gennip, Ronan Fablet, Marie Drevillon, Yann Drillet, Pierre-Yves Le Traon
 - **年份**: 2025
 - **代码链接**: https://github.com/mercator-ocean/oceanbench
@@ -90,13 +92,11 @@ OceanBench provides a standardized benchmark for evaluating global ocean forecas
 
 ## 🧾 12. 引用格式（BibTex）
 ```bibtex
-@article{OceanBench:ABenchmarkforData-DrivenGlobalOceanForecastingsystems2025,
+@inproceedings{OceanBench:ABenchmarkforData-DrivenGlobalOceanForecastingsystems2025,
   title={OceanBench: A Benchmark for Data-Driven Global Ocean Forecasting systems},
   author={Anass El Aouni and Quentin Gaudel and Juan Emmanuel Johnson and Charly Regnier and Julien Le Sommer and Simon Van Gennip and Ronan Fablet and Marie Drevillon and Yann Drillet and Pierre-Yves Le Traon},
   year={2025},
-  eprint={},
-  eprinttype={arxiv},
-  eprintclass={},
-  journal={arXiv preprint},
+  booktitle={NeurIPS Datasets and Benchmarks Track},
+  url={https://openreview.net/forum?id=wZGe1Kqs8G},
 }
 ```

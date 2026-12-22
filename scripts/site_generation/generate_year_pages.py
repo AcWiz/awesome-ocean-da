@@ -3,13 +3,13 @@
 
 import json
 from pathlib import Path
-from collections import defaultdict
 import sys
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
 from utils.normalizers import normalize_arxiv
+from site_generation.common import get_last_updated_date
 
 PAPERS_JSON = PROJECT_ROOT / "_data" / "papers.json"
 PAPERS_DIR = PROJECT_ROOT / "papers"
@@ -51,16 +51,16 @@ def generate_paper_row(paper):
     if arxiv:
         title_link = f"[{title}](https://arxiv.org/abs/{arxiv})"
     else:
-        title_link = title
+        title_link = f"[{title}]({paper['paper_url']})"
 
     # 构建 arXiv 链接
     if arxiv:
         arxiv_link = f"[{arxiv}](https://arxiv.org/abs/{arxiv})"
     else:
-        arxiv_link = "ID 待查"
+        arxiv_link = "—"
 
     # 构建总结链接（相对于年份 index 页）
-    if arxiv:
+    if folder:
         summary_link = f"[总结](./{folder_name}/abstract.md)"
     else:
         summary_link = "-"
@@ -70,7 +70,7 @@ def generate_paper_row(paper):
     return row
 
 
-def generate_year_page(year, papers):
+def generate_year_page(year, papers, updated_date):
     """生成单个年份页面"""
     year_papers = [p for p in papers if p.get('year') == year]
 
@@ -78,6 +78,11 @@ def generate_year_page(year, papers):
     lines.append(f"# {year} 年论文列表")
     lines.append("")
     lines.append(f"> 共收录 {len(year_papers)} 篇论文。")
+    lines.append("")
+    lines.append(
+        "[返回主页](../../README.md) · [按任务](../by-task.md) · "
+        "[按方法](../by-method.md) · [按应用](../by-application.md)"
+    )
     lines.append("")
     lines.append("---")
     lines.append("")
@@ -90,23 +95,49 @@ def generate_year_page(year, papers):
     lines.append("")
     lines.append("---")
     lines.append("")
-    lines.append(f"*最后更新: 2026-03-23*")
+    lines.append(f"*最后更新: {updated_date}*")
 
     return '\n'.join(lines)
 
 
-def generate_all_year_pages(papers):
+def generate_all_year_pages(papers, updated_date):
     """生成所有年份页面"""
     years = set(p['year'] for p in papers)
 
     for year in sorted(years, reverse=True):
-        content = generate_year_page(year, papers)
+        content = generate_year_page(year, papers, updated_date)
         year_dir = PAPERS_DIR / str(year)
         year_dir.mkdir(exist_ok=True)
 
         filepath = year_dir / "index.md"
         filepath.write_text(content, encoding='utf-8')
         print(f"生成: {filepath}")
+
+
+def generate_papers_readme(papers, updated_date):
+    """生成 papers/README.md，作为年份索引的唯一聚合入口。"""
+    counts = {}
+    for paper in papers:
+        year = paper['year']
+        counts[year] = counts.get(year, 0) + 1
+
+    lines = [
+        "# 论文按年份索引",
+        "",
+        f"> 共收录 {len(papers)} 篇论文。",
+        "",
+        "[返回主页](../README.md) · [按任务](./by-task.md) · "
+        "[按方法](./by-method.md) · [按应用](./by-application.md)",
+        "",
+        "| 年份 | 论文数 | 浏览 |",
+        "|------|--------|------|",
+    ]
+    for year in sorted(counts, reverse=True):
+        lines.append(f"| {year} | {counts[year]} | [浏览](./{year}/index.md) |")
+
+    lines.extend(["", "---", "", f"*最后更新: {updated_date}*", ""])
+    (PAPERS_DIR / "README.md").write_text('\n'.join(lines), encoding='utf-8')
+    print(f"生成: {PAPERS_DIR / 'README.md'}")
 
 
 def main():
@@ -120,10 +151,12 @@ def main():
         data = json.load(f)
 
     papers = data.get('papers', [])
+    updated_date = get_last_updated_date(data)
     print(f"找到 {len(papers)} 篇论文")
 
     print("\n生成年份页面...")
-    generate_all_year_pages(papers)
+    generate_all_year_pages(papers, updated_date)
+    generate_papers_readme(papers, updated_date)
 
     print("\n完成!")
 

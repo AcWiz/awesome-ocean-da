@@ -10,6 +10,8 @@ TAG_ALIASES = {
     "physics-informed-ml": "pinn",
     # Neural Operator 别名
     "fourier-neural-operator": "neural-operator",
+    "fno": "neural-operator",
+    "pino": "neural-operator",
     "deeponet": "neural-operator",
     "neural-operators": "neural-operator",
     # GNN 别名
@@ -24,6 +26,36 @@ TAG_ALIASES = {
     "koopman-operator-theory": "koopman",
     "koopman-learning": "koopman",
     "koopman-autoencoder": "koopman",
+    # SST 别名
+    "sst-forecasting": "sst",
+    "sst-prediction": "sst",
+    "sst-reconstruction": "sst",
+    "sea-surface-temperature": "sst",
+    # SSH 别名
+    "ssh-forecasting": "ssh",
+    "ssh-prediction": "ssh",
+    "ssh-reconstruction": "ssh",
+    "sea-surface-height": "ssh",
+    # ENSO 别名
+    "enso-prediction": "enso",
+    "enso-forecast": "enso",
+    # 海浪别名
+    "wave-forecasting": "wave",
+    "wave-prediction": "wave",
+    "ocean-wave": "wave",
+    "ocean-wave-forecasting": "wave",
+    # 全球预报别名（仅保留明确的全球标签）
+    "global-forecasting": "global-forecast",
+    "global-ocean": "global-forecast",
+    "global-ocean-modeling": "global-forecast",
+    # 海洋数据同化别名
+    "ocean-data-assimilation": "ocean-da",
+    "data-assimilation": "ocean-da",
+    # 基础预报别名
+    "prediction": "forecasting",
+    "time-series-forecasting": "forecasting",
+    "ocean-forecast": "forecasting",
+    "ocean-forecasting": "forecasting",
 }
 
 
@@ -70,6 +102,11 @@ TAG_CATEGORIES = {
     "transformer": ("Transformer / Attention", "transformer.md"),
     "transformers": ("Transformer / Attention", "transformer.md"),
     "attention": ("Transformer / Attention", "transformer.md"),
+    # LSTM / Forecasting
+    "lstm": ("LSTM", "lstm.md"),
+    "forecasting": ("预报基础方法", "forecasting.md"),
+    "ocean-forecast": ("预报基础方法", "forecasting.md"),
+    "ocean-forecasting": ("预报基础方法", "forecasting.md"),
     # SST
     "sst": ("海表温度 (SST)", "sst.md"),
     "sst-forecasting": ("海表温度 (SST)", "sst.md"),
@@ -91,8 +128,6 @@ TAG_CATEGORIES = {
     # Global Forecast
     "global-forecast": ("全球预报", "global-forecast.md"),
     "global-forecasting": ("全球预报", "global-forecast.md"),
-    "ocean-forecast": ("全球预报", "global-forecast.md"),
-    "ocean-forecasting": ("全球预报", "global-forecast.md"),
     "global-ocean": ("全球预报", "global-forecast.md"),
     "global-ocean-modeling": ("全球预报", "global-forecast.md"),
     # Ocean DA

@@ -7,7 +7,7 @@ ASSIMILATION_METHOD_KEYWORDS = {
     'ensemble-kalman', 'kalman-filter', 'koopman', 'pinn'
 }
 ASSIMILATION_APP_KEYWORDS = {
-    'data-assimilation', 'reconstruction', 'state-estimation'
+    'data-assimilation', 'ocean-da', 'reconstruction', 'state-estimation'
 }
 
 # Keywords for 海洋预报 (Ocean Forecasting) category
@@ -16,7 +16,8 @@ FORECAST_METHOD_KEYWORDS = {
     'forecasting', 'prediction'
 }
 FORECAST_APP_KEYWORDS = {
-    'forecasting', 'prediction', 'sst-forecasting'
+    'forecasting', 'prediction', 'sst-forecasting', 'ocean-forecast',
+    'global-forecast', 'regional-forecast'
 }
 
 # Sub-categories for 数据同化方法 section
@@ -43,6 +44,7 @@ FORECAST_SUBTAGS = {
     'lstm': ('LSTM', 'lstm.md'),
     'forecasting': ('预报基础方法', 'forecasting.md'),
     'prediction': ('预报基础方法', 'forecasting.md'),
+    'ocean-forecast': ('预报基础方法', 'forecasting.md'),
 }
 
 ASSIMILATION_SUBTAG_DESCS = {
@@ -67,4 +69,5 @@ FORECAST_SUBTAG_DESCS = {
     'lstm': '长短期记忆网络，处理时序依赖关系',
     'forecasting': '时序预测与 forecasting 相关基础方法',
     'prediction': '时序预测与 prediction 相关基础方法',
+    'ocean-forecast': '未限定全球或区域范围的通用海洋预报任务',
 }

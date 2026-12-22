@@ -1,6 +1,8 @@
 # 2025 年论文列表
 
-> 共收录 34 篇论文。
+> 共收录 35 篇论文。
+
+[返回主页](../../README.md) · [按任务](../by-task.md) · [按方法](../by-method.md) · [按应用](../by-application.md)
 
 ---
 
@@ -40,7 +42,8 @@
 | 2025 | [Tensor-Var: Efficient Four-Dimensional Variational Data Assimilation](https://arxiv.org/abs/2501.13312) | [2501.13312](https://arxiv.org/abs/2501.13312) | arXiv | 4D-Var, Kernel-Methods, Conditional-Mean-Embedding, Deep-Learning, Data-Assimilation | Weather-Prediction, Chaotic-Systems, Numerical-Weather-Prediction, Dynamical-Systems | [总结](./2501.13312/abstract.md) |
 | 2025 | [ORCAst: Operational High-Resolution Current Forecasts](https://arxiv.org/abs/2501.12054) | [2501.12054](https://arxiv.org/abs/2501.12054) | arXiv | 深度学习, 多阶段学习, 多分支编码器-解码器, 海洋遥感, 时序预测 | 海洋表面流预测, 海表面高度, 地转流估计, 卫星高度计, 漂流浮标数据同化 | [总结](./2501.12054/abstract.md) |
 | 2025 | [Physics-informed neural networks for phase-resolved data assimilation and prediction of nonlinear ocean waves](https://arxiv.org/abs/2501.08430) | [2501.08430](https://arxiv.org/abs/2501.08430) | Physics of Fluids | PINN, potential-flow, wave-physics, phase-resolved, data-assimilation | ocean-waves, wave-prediction, data-assimilation, wave-flume, nonlinear-waves | [总结](./2501.08430/abstract.md) |
+| 2025 | [OceanBench: A Benchmark for Data-Driven Global Ocean Forecasting systems](https://openreview.net/forum?id=wZGe1Kqs8G) | — | NeurIPS 2025 Track on Datasets and Benchmarks | Deep-Learning, Physics-Informed | Global-Forecast, Ocean-DA, SSH, SST | [总结](./oceanbench-a-benchmark-for-data-driven-global-ocea/abstract.md) |
 
 ---
 
-*最后更新: 2026-03-23*
+*最后更新: 2026-12-22*

@@ -10,7 +10,8 @@ PROJECT_ROOT = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
 from utils.normalizers import normalize_arxiv, normalize_tag
-from utils.tag_config import TAG_CATEGORIES, TAG_ALIASES, get_canonical_tag
+from utils.tag_config import TAG_CATEGORIES, get_canonical_tag
+from site_generation.common import get_last_updated_date
 
 PAPERS_JSON = PROJECT_ROOT / "_data" / "papers.json"
 PAPERS_DIR = PROJECT_ROOT / "papers"
@@ -62,17 +63,17 @@ def generate_paper_row(paper):
     if arxiv:
         title_link = f"[{title}](https://arxiv.org/abs/{arxiv})"
     else:
-        title_link = title
+        title_link = f"[{title}]({paper['paper_url']})"
 
     # 构建 arXiv 链接
     if arxiv:
         arxiv_link = f"[{arxiv}](https://arxiv.org/abs/{arxiv})"
     else:
-        arxiv_link = "ID 待查"
+        arxiv_link = "—"
 
     # 构建总结链接（指向 abstract.md）
     # folder 格式是 "2022/2211.05904"，直接使用即可
-    if arxiv:
+    if folder:
         summary_link = f"[总结](./{folder}/abstract.md)"
     else:
         summary_link = "-"
@@ -83,7 +84,7 @@ def generate_paper_row(paper):
     return row
 
 
-def generate_category_page(category_name, papers, normalized_tag):
+def generate_category_page(category_name, papers, normalized_tag, updated_date):
     """生成单个分类页面"""
     # 过滤包含该标签的论文
     filtered = []
@@ -115,12 +116,12 @@ def generate_category_page(category_name, papers, normalized_tag):
     lines.append("")
     lines.append("---")
     lines.append("")
-    lines.append(f"*最后更新: 2026-03-23*")
+    lines.append(f"*最后更新: {updated_date}*")
 
     return '\n'.join(lines)
 
 
-def generate_all_category_pages(papers):
+def generate_all_category_pages(papers, updated_date):
     """生成所有分类页面"""
     # 收集所有唯一标签（规范化后，包含别名解析后的规范形式）
     all_normalized_tags = set()
@@ -139,7 +140,7 @@ def generate_all_category_pages(papers):
         if filename in generated:
             continue
 
-        content = generate_category_page(category_name, papers, normalized_tag)
+        content = generate_category_page(category_name, papers, normalized_tag, updated_date)
         filepath = OUTPUT_DIR / filename
         filepath.write_text(content, encoding='utf-8')
         print(f"生成: {filepath}")
@@ -157,10 +158,11 @@ def main():
         data = json.load(f)
 
     papers = data.get('papers', [])
+    updated_date = get_last_updated_date(data)
     print(f"找到 {len(papers)} 篇论文")
 
     print("\n生成分类页面...")
-    generate_all_category_pages(papers)
+    generate_all_category_pages(papers, updated_date)
 
     print("\n完成!")
 

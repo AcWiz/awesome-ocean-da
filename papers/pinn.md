@@ -1,6 +1,6 @@
 # 物理信息神经网络 (PINN) 论文列表
 
-> 收录 AI/深度学习 + 物理信息神经网络 (PINN) 相关论文，共 17 篇。
+> 收录 AI/深度学习 + 物理信息神经网络 (PINN) 相关论文，共 18 篇。
 
 ---
 
@@ -17,6 +17,7 @@
 | 2025 | [CTP: A hybrid CNN-Transformer-PINN model for ocean front](https://arxiv.org/abs/2505.10894) | [2505.10894](https://arxiv.org/abs/2505.10894) | arXiv | CNN, Transformer, PINN, Navier-Stokes, deep-learning | ocean-front, SST, forecasting, classification, Kuroshio | [总结](./2025/2505.10894/abstract.md) |
 | 2025 | [Deep learning in the abyss: a stratified Physics Informed Neural Network for data assimilation](https://arxiv.org/abs/2503.19160) | [2503.19160](https://arxiv.org/abs/2503.19160) | JGR (Journal of Geophysical Research) | PINN, SIREN, data-assimilation, quasi-geostrophic, stratified-ocean | deep-ocean, SWOT, ARGO, ocean-circulation, mesoscale | [总结](./2025/2503.19160/abstract.md) |
 | 2025 | [Physics-informed neural networks for phase-resolved data assimilation and prediction of nonlinear ocean waves](https://arxiv.org/abs/2501.08430) | [2501.08430](https://arxiv.org/abs/2501.08430) | Physics of Fluids | PINN, potential-flow, wave-physics, phase-resolved, data-assimilation | ocean-waves, wave-prediction, data-assimilation, wave-flume, nonlinear-waves | [总结](./2025/2501.08430/abstract.md) |
+| 2025 | [OceanBench: A Benchmark for Data-Driven Global Ocean Forecasting systems](https://openreview.net/forum?id=wZGe1Kqs8G) | — | NeurIPS 2025 Track on Datasets and Benchmarks | Deep-Learning, Physics-Informed | Global-Forecast, Ocean-DA, SSH, SST | [总结](./2025/oceanbench-a-benchmark-for-data-driven-global-ocea/abstract.md) |
 | 2024 | [Randomized Physics-Informed Neural Networks for Bayesian Data Assimilation](https://arxiv.org/abs/2407.04617) | [2407.04617](https://arxiv.org/abs/2407.04617) | arXiv | Bayesian-Data-Assimilation, Physics-Informed-Neural-Networks, Uncertainty-Quantification | Inverse-Problems, PDE | [总结](./2024/2407.04617/abstract.md) |
 | 2022 | [Physics-Informed Deep Neural Operator Networks](https://arxiv.org/abs/2207.05748) | [2207.05748](https://arxiv.org/abs/2207.05748) | arXiv | DeepONet, Neural-Operator, Physics-Informed, Fourier-Neural-Operator | Operator-Learning, Surrogate-Modeling | [总结](./2022/2207.05748/abstract.md) |
 | 2022 | [Scientific Machine Learning through Physics-Informed Neural Networks: Where we are and What&#39;s next](https://arxiv.org/abs/2201.05624) | [2201.05624](https://arxiv.org/abs/2201.05624) | arXiv | Physics-Informed-Neural-Networks, PINN, Scientific-Machine-Learning | Scientific-Computing, PDE | [总结](./2022/2201.05624/abstract.md) |
@@ -26,4 +27,4 @@
 
 ---
 
-*最后更新: 2026-03-23*
+*最后更新: 2026-12-22*

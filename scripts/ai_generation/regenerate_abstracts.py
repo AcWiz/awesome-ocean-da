@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-使用 MiniMax-Text-01 生成新模板内容
+使用 MiniMax 生成新模板内容
 
 基于下载的 arXiv 内容（Abstract + Introduction），使用 MiniMax API 生成结构化的论文分析模板
 
@@ -39,7 +39,14 @@ PAPERS_DIR = PROJECT_ROOT / "papers"
 
 # MiniMax API 配置
 MINIMAX_API_KEY = os.environ.get("MINIMAX_API_KEY", "")
-MINIMAX_BASE_URL = "https://api.minimax.chat/v1/text/chatcompletion_pro"
+sys.path.insert(0, str(PROJECT_ROOT))
+from scripts.ai_generation.minimax import MiniMax
+from functools import lru_cache
+
+
+@lru_cache(maxsize=1)
+def client():
+    return MiniMax(MINIMAX_API_KEY)
 
 # MiniMax Prompt 模板
 PROMPT_TEMPLATE = """你是一个海洋科学和机器学习交叉领域的研究助手。请根据以下论文原文（标题 + 摘要 + 引言），按照新模板格式生成论文分析。
@@ -48,7 +55,7 @@ PROMPT_TEMPLATE = """你是一个海洋科学和机器学习交叉领域的研�
 {title}
 
 ## 摘要
-{Abstract}
+{abstract}
 
 ## 引言
 {introduction}
@@ -58,7 +65,7 @@ PROMPT_TEMPLATE = """你是一个海洋科学和机器学习交叉领域的研�
 请按以下格式重写（使用中文）：
 
 ## TL;DR
-一句话总结核心贡献（英文，50词以内）
+一句话总结核心贡献（中文，80字以内）
 
 ## 研究问题
 本文解决什么问题？研究动机和背景？
@@ -85,7 +92,7 @@ PROMPT_TEMPLATE = """你是一个海洋科学和机器学习交叉领域的研�
 可借鉴到其他研究的想法
 
 ## BibTeX
-根据论文信息生成标准格式引用
+仅使用给定信息；未知项不要补写，禁止虚构数据、作者和引文。
 """
 
 
@@ -135,55 +142,14 @@ def parse_abstract_md(abstract_md_path: Path) -> dict:
     return {}
 
 
-def call_minimax(prompt: str, model: str = "MiniMax-Text-01", timeout: int = 120) -> Optional[str]:
-    """
-    调用 MiniMax API
-
-    Args:
-        prompt: 提示词
-        model: 模型名称
-        timeout: 超时时间（秒）
-
-    Returns:
-        生成的文本，失败返回 None
-    """
+def call_minimax(prompt: str) -> Optional[str]:
     if not MINIMAX_API_KEY:
         logger.error("MINIMAX_API_KEY 环境变量未设置")
         return None
-
-    headers = {
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {MINIMAX_API_KEY}"
-    }
-
-    data = {
-        "model": model,
-        "messages": [
-            {"role": "user", "content": prompt}
-        ],
-        "temperature": 0.7,
-        "max_tokens": 4096
-    }
-
     try:
-        import requests
-        resp = requests.post(
-            MINIMAX_BASE_URL,
-            headers=headers,
-            json=data,
-            timeout=timeout
-        )
-        resp.raise_for_status()
-        result = resp.json()
-
-        if "choices" in result and len(result["choices"]) > 0:
-            return result["choices"][0]["message"]["content"]
-        else:
-            logger.error(f"API 返回格式异常: {result}")
-            return None
-
-    except Exception as e:
-        logger.error(f"MiniMax API 调用失败: {e}")
+        return client().complete([{"role": "user", "content": prompt}])
+    except Exception as exc:
+        logger.error("MiniMax API 调用失败: %s", type(exc).__name__)
         return None
 
 
@@ -232,7 +198,7 @@ def find_papers_to_process() -> list:
             # 检查是否已有新模板（通过检查是否有 TL;DR）
             with open(abstract_md, 'r', encoding='utf-8') as f:
                 content = f.read()
-                if "## TL;DR" in content or "## TL;DR" in content:
+                if "TL;DR" in content or "一句话总结" in content:
                     continue
 
             papers.append(paper_dir)
@@ -254,23 +220,13 @@ def update_abstract_md(paper_dir: Path, metadata: dict, generated_content: str) 
     """
     abstract_md = paper_dir / "abstract.md"
 
-    # 构建新的 YAML front matter
-    new_front_matter = f"""---
-title: '{metadata.get('title', '')}'
-arXiv: '{metadata.get('arXiv', '')}'
-authors: {metadata.get('authors', [])}
-year: {metadata.get('year', '')}
-source: {metadata.get('source', 'arXiv')}
-venue: {metadata.get('venue', 'arXiv')}
-domain_tags: {metadata.get('domain_tags', [])}
-ocean_vars: {metadata.get('ocean_vars', '')}
-spatiotemporal_res: {metadata.get('spatiotemporal_res', 'Unknown')}
-difficulty: '{metadata.get('difficulty', '★★★☆☆')}'
-importance: '{metadata.get('importance', '★★★☆☆')}'
-read_status: {metadata.get('read_status', 'skim')}
----
-
-"""
+    # 保留已有结构化元数据，模型只负责正文。
+    new_front_matter = "---\n" + yaml.safe_dump(
+        metadata,
+        allow_unicode=True,
+        default_flow_style=False,
+        sort_keys=False,
+    ) + "---\n\n"
     new_content = new_front_matter + generated_content
 
     try:

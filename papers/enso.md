@@ -1,6 +1,6 @@
 # ENSO 预测 论文列表
 
-> 收录 AI/深度学习 + ENSO 预测 相关论文，共 7 篇。
+> 收录 AI/深度学习 + ENSO 预测 相关论文，共 8 篇。
 
 ---
 
@@ -8,6 +8,7 @@
 |------|------|-------|-------|----------|------|------|
 | 2025 | [SamudrACE: Fast and Accurate Coupled Climate Modeling with 3D Ocean and Atmosphere Emulators](https://arxiv.org/abs/2509.12490) | [2509.12490](https://arxiv.org/abs/2509.12490) | arXiv | Climate-Modeling, Ocean-Emulator, Atmosphere-Emulator, Coupled-Modeling, Machine-Learning | Climate-Modeling, ENSO, Ocean-Atmosphere-Coupling, Weather-Prediction | [总结](./2025/2509.12490/abstract.md) |
 | 2024 | [CAS-C ANGLONG: A SKILLFUL 3D TRANSFORMER MODEL FOR SUB-SEASONAL TO SEASONAL GLOBAL SEA SURFACE TEMPERATURE PREDICTION](https://arxiv.org/abs/2409.05369) | [2409.05369](https://arxiv.org/abs/2409.05369) | arXiv | transformer, swin-transformer, attention-mechanism, 3d-cnn, lstm | sst-prediction, s2s-forecasting, enso, ocean-modeling, climate-prediction | [总结](./2024/2409.05369/abstract.md) |
+| 2024 | [Tropical Pacific Ocean Data Assimilation](https://arxiv.org/abs/2406.07063) | [2406.07063](https://arxiv.org/abs/2406.07063) | arXiv | Deep-Learning, Transformer, Data-Assimilation, Ensemble-Kalman-Filter, Linear-Inverse-Model | Climate-Reconstruction, ENSO-Prediction, Paleoclimate-Proxies, Tropical-Pacific-Ocean | [总结](./2024/2406.07063/abstract.md) |
 | 2024 | [Using Deep Learning to Identify Initial Error Sensitivity for Interpretable ENSO Forecasts](https://arxiv.org/abs/2404.15419) | [2404.15419](https://arxiv.org/abs/2404.15419) | arXiv | Deep-Learning, ENSO-Forecast, Initial-Error-Sensitivity, CNN | ENSO, Climate-Forecast, Pacific-Ocean | [总结](./2024/2404.15419/abstract.md) |
 | 2023 | [Graph-Based Deep Learning for Sea Surface Temperature Forecasts](https://arxiv.org/abs/2305.09468) | [2305.09468](https://arxiv.org/abs/2305.09468) | ICLR Workshop | Graph-Neural-Network, GCN, GAT, GraphSAGE, SST-Forecasting, Climate-ML | Sea-Surface-Temperature, SST-Prediction, Climate-Modeling, ENSO, Ocean-Forecasting | [总结](./2023/2305.09468/abstract.md) |
 | 2023 | [On the Relative Role of East and West Pacific Sea Surface Temperature (SST) Gradients in the Prediction Skill of Central Pacific NINO3.4 SST](https://arxiv.org/abs/2302.11357) | [2302.11357](https://arxiv.org/abs/2302.11357) | Ocean Dynamics | CNN, Sea-Surface-Temperature-Prediction, ENSO, Climate-Modeling, Deep-Learning | Climate-Prediction, El-Nino/La-Nina-Forecast, Ocean-Atmosphere-Interaction, Sea-Surface-Temperature | [总结](./2023/2302.11357/abstract.md) |
@@ -16,4 +17,4 @@
 
 ---
 
-*最后更新: 2026-03-23*
+*最后更新: 2026-12-22*

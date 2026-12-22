@@ -7,9 +7,15 @@ source: "arXiv"
 venue: "arXiv"
 method_tags: ["PINN", "Deep-Learning"]
 application_tags: ["SST", "Global-Forecast"]
+task: "forecast"
+method_categories: ["physics-informed"]
+application_categories: ["sst", "global-climate"]
 difficulty: "★★★☆☆"
 importance: "★★★★☆"
-read_status: "skim"
+read_status: "unread"
+date_collected: "2026-08-05"
+review_status: "pending"
+discovery_source: "manual"
 ---
 
 # 📑 论文标题

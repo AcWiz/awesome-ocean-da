@@ -2,6 +2,19 @@
 
 欢迎提交新的论文到本项目！
 
+## 审核“最新发现”中的论文
+
+在项目根目录安装 `scripts/requirements-core.txt`。先用 DOI、arXiv 编号或原文 URL 预览单条决定；替换示例中的审核人、标识符和说明。确认后加 `--apply`，批准与拒绝二选一。
+
+```bash
+python -m scripts.collection.review_radar approve ID --reviewer NAME --comment "人工核实的一句话总结"
+python -m scripts.collection.review_radar reject ID --reviewer NAME --comment "拒绝原因"
+python scripts/site_generation/build.py
+python scripts/run_tests.py --offline
+```
+
+批准会生成带审核人和日期的中文笔记；拒绝会记录在 `_data/review_decisions.json`。请检查分类、作者、摘要和原文，连同 `_data/radar.json` 与生成的索引一并提交。
+
 ## 快速开始
 
 ### 1. Fork 本仓库
@@ -11,8 +24,8 @@
 ### 2. 克隆你的 Fork
 
 ```bash
-git clone https://github.com/[你的用户名]/ai-data-assimilation-papers.git
-cd ai-data-assimilation-papers
+git clone https://github.com/[你的用户名]/awesome-ocean-da.git
+cd awesome-ocean-da
 ```
 
 ### 3. 创建论文目录
@@ -20,7 +33,7 @@ cd ai-data-assimilation-papers
 ```bash
 # 根据论文的 arXiv ID 确定年份
 # 例如 arXiv ID 2503.19160 → 年份 2025
-mkdir -p papers/2025/paper-short-name/
+mkdir -p papers/2025/2503.19160/
 ```
 
 ### 4. 填写 abstract.md
@@ -31,7 +44,9 @@ mkdir -p papers/2025/paper-short-name/
 
 ```bash
 git checkout -b feat/add-paper-[arxiv-id]
-git add papers/2025/paper-short-name/
+python scripts/site_generation/build.py
+python scripts/run_tests.py --offline
+git add papers/2025/2503.19160/ papers/ README.md _data/papers.json
 git commit -m "feat: 添加 [论文简称] (arXiv: XXXX.XXXXX)"
 git push origin feat/add-paper-[arxiv-id]
 ```
@@ -49,12 +64,11 @@ git push origin feat/add-paper-[arxiv-id]
 
 ### 必需文件
 
-每篇论文一个目录，放在对应年份下（如 `papers/2025/paper-name/`）：
+每篇论文一个目录，放在对应年份下；目录名必须是完整 arXiv ID：
 
 ```
-papers/[年份]/[论文简称]/
-├── abstract.md    # 必须：论文摘要和总结（中文）
-└── summary.md    # 必须：与 abstract.md 内容一致
+papers/[年份]/[arXiv ID]/
+└── abstract.md    # 唯一内容源：结构化元数据和中文总结
 ```
 
 ### arXiv ID 要求
@@ -62,13 +76,12 @@ papers/[年份]/[论文简称]/
 > **重要**：`arXiv` 是 **必填字段**。如果论文尚未发布在 arXiv 上，请先搜索确认。
 
 - 优先通过 [arXiv](https://arxiv.org) 检索论文
-- 如果论文有正式期刊发表但未上 arXiv，请注明 DOI
-- 确实无法获取 arXiv ID 的论文，需在 PR 中说明原因
+- 当前自动索引要求有效 arXiv ID；仅有 DOI 的论文请先通过 Issue 讨论
 
 ## 目录结构
 
 ```
-papers/[年份]/[论文简称]/
+papers/[年份]/[arXiv ID]/
 └── abstract.md    # 必须：论文摘要和总结
 ```
 
@@ -84,9 +97,15 @@ source: "arXiv"
 venue: "arXiv"
 method_tags: ["PINN", "Deep-Learning"]
 application_tags: ["SST", "Global-Forecast"]
+task: "forecast"
+method_categories: ["physics-informed"]
+application_categories: ["sst", "global-climate"]
 difficulty: "★★★☆☆"
 importance: "★★★★☆"
-read_status: "skim"
+read_status: "unread"
+date_collected: "2026-08-05"
+review_status: "pending"
+discovery_source: "manual"
 ---
 
 # 论文标题
@@ -151,21 +170,29 @@ read_status: "skim"
 - `Global-Forecast` - 全球预报
 - `Regional-Forecast` - 区域预报
 - `Ocean-DA` - 海洋数据同化
+- `Ocean-Forecast` - 未限定全球或区域范围的海洋预报
+- `Ocean-Modeling` - 海洋建模、模拟或代理模型
 - `Deep-Ocean` - 深海
 - `Climate` - 气候
 
 ## 更新索引
 
-提交 PR 时，请同时更新：
+索引文件由统一脚本生成：
 
-1. `papers/README.md` - 添加到对应年份的论文列表
-2. 根目录 `README.md` - 如果需要，按方法或应用分类添加链接
+```bash
+python scripts/site_generation/build.py
+python scripts/run_tests.py --offline
+```
+
+生成后的 `README.md`、`papers/` 索引页和 `_data/papers.json` 需要一并提交。
 
 ## 审核标准
 
 - 论文必须与 AI/深度学习 + 海洋数据同化/预报相关
 - `abstract.md` 必须包含中文总结
 - 标签需要准确反映论文的方法和应用
+- `task`、`method_categories`、`application_categories` 必须使用受控分类键
+- 新投稿必须保持 `review_status: pending`，由维护者审核后改为 `approved`
 - arXiv ID 格式必须正确（如 `2503.19160`）
 
 ---
@@ -178,7 +205,7 @@ read_status: "skim"
 
 ### Q: 论文暂时没有 arXiv ID 怎么办？
 
-请先尝试在 arXiv 搜索论文。如果确实没有，可以提交但需要在 PR 中说明。后续需要补充有效的 arXiv ID。
+无 arXiv 的 OpenAlex 论文可通过 DOI 从待审区归档。特殊会议条目需附有效的 OpenReview 记录，不得虚构 arXiv ID。
 
 ### Q: method_tags 和 application_tags 如何选择？
 
@@ -186,7 +213,7 @@ read_status: "skim"
 
 ### Q: 可以直接上传 PDF 吗？
 
-PDF 文件已被 `.gitignore` 排除，不会上传到仓库。如果需要上传 PDF，请使用 [PDF上传工具](https://github.com/[your-repo]/paper-uploader)。
+PDF 文件已被 `.gitignore` 排除，请提交论文链接和结构化总结，不要提交 PDF。
 
 ### Q: 如何更新已存在的论文？
 
@@ -202,4 +229,4 @@ PDF 文件已被 `.gitignore` 排除，不会上传到仓库。如果需要上�
 
 - [论文模板下载](./_templates/abstract_template.md)
 - [PR 模板](./.github/PULL_REQUEST_TEMPLATE.md)
-- [问题反馈](https://github.com/[owner]/ai-data-assimilation-papers/issues/new/choose)
+- [问题反馈](https://github.com/AcWiz/awesome-ocean-da/issues/new/choose)

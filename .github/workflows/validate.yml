@@ -1,0 +1,46 @@
+name: Validate Repository
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [master]
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scripts/requirements-core.txt
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements-core.txt
+
+      - name: Compile Python scripts
+        run: python -m compileall -q scripts
+
+      - name: Regenerate indexes
+        run: |
+          python scripts/site_generation/build.py
+          python scripts/site_generation/build_web.py
+
+      - name: Run offline validation
+        run: |
+          python -m unittest discover -s scripts/tests -v
+          python scripts/run_tests.py --offline
+
+      - name: Verify generated files are committed
+        run: git diff --exit-code -- README.md papers _data/papers.json

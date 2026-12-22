@@ -1,351 +1,97 @@
 #!/usr/bin/env python3
-"""
-Generate Chinese summary.md files for ai-data-assimilation-papers project.
+# -*- coding: utf-8 -*-
+"""使用 Claude 为缺少详细分析的 abstract.md 生成中文正文。
 
-This script:
-1. Scans for papers missing summary.md
-2. Reads abstract.md and content files
-3. Uses Claude API to generate summary.md in the correct Chinese format
-
-Target format matches existing 76 summary.md files with:
-- YAML frontmatter with authors as Python list
-- 11 Chinese sections with emoji headers
+YAML front matter 始终由本地代码保留，模型只生成 Markdown 正文。
+默认不写文件；正式覆盖必须显式传入 ``--apply``。
 """
 
 import argparse
 import os
-import re
 import sys
 import time
-from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
-try:
-    from anthropic import Anthropic
-except ImportError:
-    print("Error: anthropic package not installed. Install with: pip install anthropic")
-    sys.exit(1)
-
+import yaml
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
+PAPERS_DIR = PROJECT_ROOT / "papers"
 
 
-def get_api_key() -> str:
-    """Get API key from environment or arguments."""
-    for env_var in ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"]:
-        api_key = os.environ.get(env_var, "")
-        if api_key:
-            return api_key
-
-    env_locations = [
-        Path.home() / ".env",
-        Path.home() / ".claude" / "projects" / ".env",
-        Path.home() / ".claude" / ".env",
-    ]
-
-    for env_path in env_locations:
-        if env_path.exists():
-            with open(env_path) as f:
-                for line in f:
-                    if line.startswith("ANTHROPIC_API_KEY=") or line.startswith("ANTHROPIC_AUTH_TOKEN="):
-                        return line.split("=", 1)[1].strip()
-
-    return ""
+def get_api_key(argument: Optional[str] = None) -> str:
+    """只从显式参数或环境变量读取 API key。"""
+    if argument:
+        return argument
+    return os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN", "")
 
 
-def parse_abstract_md(abstract_path: Path) -> dict:
-    """Parse abstract.md to extract structured information."""
-    if not abstract_path.exists():
-        return {}
+def parse_abstract_md(abstract_path: Path) -> tuple[dict, str]:
+    content = abstract_path.read_text(encoding="utf-8")
+    if not content.startswith("---"):
+        raise ValueError(f"缺少 YAML front matter: {abstract_path}")
 
-    content = abstract_path.read_text(encoding='utf-8')
+    parts = content.split("---", 2)
+    if len(parts) < 3:
+        raise ValueError(f"YAML front matter 未闭合: {abstract_path}")
 
-    info = {
-        'title': '',
-        'arxiv': '',
-        'authors': [],
-        'year': '',
-        'source': 'arXiv',
-        'venue': 'arXiv',
-        'difficulty': '★★★☆☆',
-        'importance': '★★★☆☆',
-        'read_status': 'skim',
-        'method_tags': [],
-        'application_tags': [],
-        'sections': {}
-    }
-
-    # Parse YAML frontmatter
-    if content.startswith('---'):
-        parts = content.split('---', 2)
-        if len(parts) >= 3:
-            yaml_content = parts[1]
-            for line in yaml_content.split('\n'):
-                if ':' in line:
-                    key, val = line.split(':', 1)
-                    key = key.strip()
-                    val = val.strip().strip('"').strip("'")
-
-                    if key == 'title':
-                        info['title'] = val
-                    elif key == 'arXiv':
-                        info['arxiv'] = val
-                    elif key == 'year':
-                        info['year'] = val
-                    elif key == 'source':
-                        info['source'] = val
-                    elif key == 'venue':
-                        info['venue'] = val
-                    elif key == 'difficulty':
-                        info['difficulty'] = val
-                    elif key == 'importance':
-                        info['importance'] = val
-                    elif key == 'read_status':
-                        info['read_status'] = val
-                    elif key == 'method_tags':
-                        # Parse list format
-                        tag_content = val
-                        if '[' in val:
-                            tag_content = val
-                        info['method_tags'] = [t.strip().strip('"').strip("'") for t in re.findall(r'["\']([^"\']+)["\']', val)]
-                        if not info['method_tags']:
-                            info['method_tags'] = [t.strip() for t in val.strip('[]').split(',')]
-                    elif key == 'application_tags':
-                        info['application_tags'] = [t.strip().strip('"').strip("'") for t in re.findall(r'["\']([^"\']+)["\']', val)]
-                        if not info['application_tags']:
-                            info['application_tags'] = [t.strip() for t in val.strip('[]').split(',')]
-
-            # Parse authors section if separate
-            yaml_lines = yaml_content.split('\n')
-            in_authors = False
-            authors_list = []
-            for line in yaml_lines:
-                if line.strip().startswith('authors:'):
-                    in_authors = True
-                    continue
-                if in_authors:
-                    if line.startswith('- '):
-                        authors_list.append(line[2:].strip().strip('"').strip("'")))
-                    elif line.startswith(' ') or line.startswith('\t'):
-                        continue
-                    else:
-                        break
-            if authors_list:
-                info['authors'] = authors_list
-
-    # Parse markdown sections
-    current_section = None
-    current_content = []
-    sections = {}
-
-    for line in content.split('\n'):
-        if line.startswith('## '):
-            if current_section:
-                sections[current_section] = '\n'.join(current_content).strip()
-            current_section = line[3:].strip()
-            current_content = []
-        elif current_section:
-            current_content.append(line)
-
-    if current_section:
-        sections[current_section] = '\n'.join(current_content).strip()
-
-    info['sections'] = sections
-
-    # Extract TL;DR
-    if 'TL;DR' in sections:
-        info['tldr'] = sections['TL;DR']
-
-    # Extract Research Question
-    if 'Research Question' in sections:
-        info['research_question'] = sections['Research Question']
-
-    # Extract Method
-    if 'Method' in sections:
-        info['method'] = sections['Method']
-
-    # Extract Main Contributions
-    if 'Main Contributions' in sections:
-        contributions_text = sections['Main Contributions']
-        info['contributions'] = re.findall(r'^\d+\.\s*(.+)$', contributions_text, re.MULTILINE)
-        if not info['contributions']:
-            info['contributions'] = [c.strip() for c in contributions_text.split('\n') if c.strip()]
-
-    # Extract Datasets
-    if 'Datasets' in sections:
-        datasets_text = sections['Datasets']
-        info['datasets'] = re.findall(r'^- (.+)$', datasets_text, re.MULTILINE)
-        if not info['datasets']:
-            info['datasets'] = [d.strip() for d in datasets_text.split('\n') if d.strip()]
-
-    # Extract Core Results
-    if 'Core Results' in sections:
-        results_text = sections['Core Results']
-        info['results'] = re.findall(r'^- (.+)$', results_text, re.MULTILINE)
-        if not info['results']:
-            info['results'] = [r.strip() for r in results_text.split('\n') if r.strip()]
-
-    # Extract Limitations
-    if 'Limitations' in sections:
-        limitations_text = sections['Limitations']
-        info['limitations'] = re.findall(r'^- (.+)$', limitations_text, re.MULTILINE)
-
-    # Extract Research Gaps
-    if 'Research Gaps' in sections:
-        gaps_text = sections['Research Gaps']
-        info['research_gaps'] = re.findall(r'^- (.+)$', gaps_text, re.MULTILINE)
-
-    return info
+    metadata = yaml.safe_load(parts[1]) or {}
+    if not isinstance(metadata, dict):
+        raise ValueError(f"YAML front matter 必须是对象: {abstract_path}")
+    return metadata, parts[2].strip()
 
 
 def read_content_file(paper_dir: Path) -> str:
-    """Read content from arxiv_content.txt or paper_content.txt."""
-    for fname in ['arxiv_content.txt', 'paper_content.txt']:
-        content_path = paper_dir / fname
+    for filename in ("arxiv_content.txt", "paper_content.txt"):
+        content_path = paper_dir / filename
         if content_path.exists():
-            return content_path.read_text(encoding='utf-8', errors='ignore')
+            return content_path.read_text(encoding="utf-8", errors="ignore")
     return ""
 
 
-def generate_summary_markdown(info: dict, paper_dir: Path) -> str:
-    """Generate summary.md content using Claude API."""
+def build_prompt(metadata: dict, existing_body: str, source_content: str) -> str:
+    paper_info = yaml.safe_dump(
+        metadata, allow_unicode=True, default_flow_style=False, sort_keys=False
+    ).strip()
+    return f"""你是海洋科学与机器学习交叉领域的研究助手。请依据给出的论文材料，生成严谨的中文论文分析正文。
 
-    abstract_info = info.get('abstract_info', {})
+要求：
+1. 只输出 Markdown 正文，不输出 YAML front matter，也不要使用包裹全文的代码块。
+2. 不得编造数据集、硬件、数值结果、代码链接或作者机构；原文没有说明时明确写“论文未说明”。
+3. 使用以下二级标题，顺序保持一致：
+   - 基本信息
+   - 一句话总结（TL;DR）
+   - 研究问题（Problem Definition）
+   - 核心贡献（Contributions）
+   - 方法详解（Methodology）
+   - 实验配置（Experimental Setup）
+   - 数学与物理建模（Math & Physics）
+   - 实验分析（Experiments）
+   - 优缺点分析（Critical Review）
+   - 对我的启发（For My Research）
+   - Idea 扩展与下一步（Next Steps）
+   - 引用格式（BibTeX）
+4. 内容以论文证据为准，批判性评价与论文报告的事实明确区分。
 
-    # Build context from existing abstract.md
-    tldr = info.get('tldr', abstract_info.get('tldr', 'Not available'))
-    research_question = info.get('research_question', abstract_info.get('research_question', 'Not available'))
-    method = info.get('method', abstract_info.get('method', 'Not available'))
-    contributions = info.get('contributions', abstract_info.get('contributions', []))
-    results = info.get('results', abstract_info.get('results', []))
-    datasets = info.get('datasets', abstract_info.get('datasets', []))
-    limitations = info.get('limitations', abstract_info.get('limitations', []))
-    research_gaps = info.get('research_gaps', abstract_info.get('research_gaps', []))
+论文元数据：
+{paper_info}
 
-    # Get content for context
-    content_sample = info.get('content_sample', '')
-    if len(content_sample) > 6000:
-        content_sample = content_sample[:6000]
+现有正文（可能不完整）：
+{existing_body[:6000]}
 
-    # Build method_tags string
-    method_tags = info.get('method_tags', [])
-    if isinstance(method_tags, list):
-        method_tags_str = ', '.join(method_tags)
-    else:
-        method_tags_str = str(method_tags)
-
-    # Build application_tags string
-    app_tags = info.get('application_tags', [])
-    if isinstance(app_tags, list):
-        app_tags_str = ', '.join(app_tags)
-    else:
-        app_tags_str = str(app_tags)
-
-    prompt = f"""You are generating a structured summary for an academic paper in Chinese. Generate a complete summary.md file with YAML front matter and detailed sections in Chinese.
-
-## Paper Information
-- Title: {info.get('title', 'Unknown')}
-- arXiv ID: {info.get('arxiv', 'Unknown')}
-- Year: {info.get('year', 'Unknown')}
-- Authors: {', '.join(info.get('authors', ['Unknown'])) if isinstance(info.get('authors'), list) else info.get('authors', 'Unknown')}
-- Venue: {info.get('venue', 'arXiv')}
-
-## Existing Abstract Info (from abstract.md)
-- TL;DR: {tldr}
-- Research Question: {research_question}
-- Method: {method[:500] if len(method) > 500 else method}
-- Contributions: {'; '.join(str(c) for c in contributions[:5]) if contributions else 'Not specified'}
-- Results: {'; '.join(str(r) for r in results[:5]) if results else 'Not specified'}
-- Datasets: {'; '.join(str(d) for d in datasets[:5]) if datasets else 'Not specified'}
-- Limitations: {'; '.join(str(l) for l in limitations[:3]) if limitations else 'Not specified'}
-- Research Gaps: {'; '.join(str(g) for g in research_gaps[:3]) if research_gaps else 'Not specified'}
-
-## Paper Content Sample (first 6000 chars)
-{content_sample[:6000] if content_sample else 'No content available'}
-
-## Required Output Format
-Generate ONLY the summary.md content in Chinese, following this exact structure:
-
-```markdown
----
-title: "Paper Title Here"
-arXiv: "XXXXX.XXXXXvN"
-authors: ["Author1", "Author2", "Author3"]
-year: YYYY
-source: "arXiv"
-venue: "Venue Name"
-method_tags: ["Tag1", "Tag2", "Tag3"]
-application_tags: ["AppTag1", "AppTag2"]
-difficulty: "★★★☆☆"
-importance: "★★★★☆"
-read_status: "skim"
----
-
-# Paper Title Here
-
-## 1. 基本信息
-- **论文链接**: https://arxiv.org/abs/XXXXX.XXXXX
-- **作者机构**: [Extract author affiliations if available, otherwise use first 2-3 authors + et al.]
-- **开源代码**: [Check content for GitHub link or mention "None" if not found]
-
-## 2. 一句话总结（TL;DR）
-[2-3 sentence summary in Chinese]
-
-## 3. 研究问题（Problem Definition）
-[What is the core research problem? Why is it important? What are the key challenges?]
-
-## 4. 核心贡献（Contributions）
-1. [Contribution 1]
-2. [Contribution 2]
-3. [Contribution 3]
-
-## 5. 方法详解（Methodology）
-[Detailed description of the method, architecture, and approach]
-
-## 6. 数学与物理建模（Math & Physics）
-[Key equations, physical constraints, mathematical formulations if applicable]
-
-## 7. 实验分析（Experiments）
-**数据集**: [List datasets]
-**评估指标**: [List metrics]
-**对比方法**: [List baselines]
-**核心结果**: [Key findings]
-
-## 8. 优缺点分析（Critical Review）
-**优点**:
-- [Strength 1]
-- [Strength 2]
-
-**缺点**:
-- [Weakness 1]
-- [Weakness 2]
-
-## 9. 对我的启发（For My Research）
-[How can this paper inspire your research in ocean data assimilation?]
-
-## 10. Idea 扩展与下一步（Next Steps）
-1. [Extension direction 1]
-2. [Extension direction 2]
-3. [Extension direction 3]
-
-## 11. 引用格式（BibTex）
-```bibtex
-[Generate proper BibTeX citation]
-```
-```
-
-Generate ONLY the summary.md content, no additional explanation. Output in Chinese.
+论文原文节选：
+{source_content[:12000]}
 """
-
-    return prompt
 
 
 def call_claude_api(prompt: str, api_key: str) -> Optional[str]:
-    """Call Claude API to generate summary content."""
+    try:
+        from anthropic import Anthropic
+    except ImportError as exc:
+        raise RuntimeError("缺少 anthropic 依赖，请安装 scripts/requirements.txt") from exc
+
     base_url = os.environ.get("ANTHROPIC_BASE_URL", "")
     model = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-20250514")
-
     if base_url:
         client = Anthropic(api_key=api_key, base_url=base_url)
     else:
@@ -354,166 +100,123 @@ def call_claude_api(prompt: str, api_key: str) -> Optional[str]:
     try:
         response = client.messages.create(
             model=model,
-            max_tokens=4096,
-            messages=[
-                {
-                    "role": "user",
-                    "content": prompt
-                }
-            ]
+            max_tokens=8192,
+            messages=[{"role": "user", "content": prompt}],
         )
-
-        for block in response.content:
-            if hasattr(block, 'text') and block.text:
-                return block.text
-
+    except Exception as exc:
+        print(f"  [API ERROR] {exc}")
         return None
 
-    except Exception as e:
-        print(f"  [API ERROR] {e}")
-        return None
+    text_blocks = [
+        block.text for block in response.content
+        if getattr(block, "text", None)
+    ]
+    return "\n".join(text_blocks).strip() or None
 
 
-def process_paper(paper_dir: Path, year: str, api_key: str) -> bool:
-    """Process a single paper and generate summary.md."""
+def clean_generated_body(content: str) -> str:
+    cleaned = content.strip()
+    wrapped = False
+    if cleaned.startswith("```markdown"):
+        wrapped = True
+        cleaned = cleaned[len("```markdown"):].strip()
+    elif cleaned.startswith("```"):
+        wrapped = True
+        cleaned = cleaned[3:].strip()
+    if wrapped and cleaned.endswith("```"):
+        cleaned = cleaned[:-3].strip()
+    if cleaned.startswith("---"):
+        parts = cleaned.split("---", 2)
+        if len(parts) >= 3:
+            cleaned = parts[2].strip()
+    if "TL;DR" not in cleaned and "一句话总结" not in cleaned:
+        raise ValueError("模型输出缺少 TL;DR 章节")
+    return cleaned
+
+
+def render_abstract(metadata: dict, body: str) -> str:
+    frontmatter = yaml.safe_dump(
+        metadata, allow_unicode=True, default_flow_style=False, sort_keys=False
+    ).strip()
+    return f"---\n{frontmatter}\n---\n\n{body.strip()}\n"
+
+
+def needs_regeneration(content: str) -> bool:
+    return "TL;DR" not in content and "一句话总结" not in content
+
+
+def find_papers_to_process(base_dir: Path, force: bool = False) -> list[Path]:
+    papers = []
+    for abstract_path in sorted(base_dir.glob("[0-9][0-9][0-9][0-9]/*/abstract.md")):
+        paper_dir = abstract_path.parent
+        if not read_content_file(paper_dir):
+            continue
+        content = abstract_path.read_text(encoding="utf-8")
+        if force or needs_regeneration(content):
+            papers.append(paper_dir)
+    return papers
+
+
+def process_paper(paper_dir: Path, api_key: str) -> bool:
     abstract_path = paper_dir / "abstract.md"
-
-    if not abstract_path.exists():
-        print(f"  [SKIP] No abstract.md: {paper_dir.name}")
-        return False
-
     try:
-        # Parse abstract.md
-        abstract_info = parse_abstract_md(abstract_path)
-
-        if not abstract_info.get('title'):
-            abstract_info['title'] = paper_dir.name
-
-        # Get content sample
-        content_sample = read_content_file(paper_dir)
-        abstract_info['content_sample'] = content_sample
-
-        print(f"  Processing: {abstract_info.get('title', paper_dir.name)[:60]}...")
-
-        # Generate prompt
-        prompt = generate_summary_markdown(abstract_info, paper_dir)
-
-        # Call API
-        summary_content = call_claude_api(prompt, api_key)
-
-        if not summary_content:
-            print(f"  [FAILED] API call failed: {paper_dir.name}")
+        metadata, existing_body = parse_abstract_md(abstract_path)
+        source_content = read_content_file(paper_dir)
+        print(f"  Processing: {metadata.get('title', paper_dir.name)}")
+        generated = call_claude_api(
+            build_prompt(metadata, existing_body, source_content), api_key
+        )
+        if not generated:
             return False
-
-        # Clean up markdown code block markers
-        cleaned_content = summary_content.strip()
-        if cleaned_content.startswith("```markdown"):
-            cleaned_content = cleaned_content[len("```markdown"):].strip()
-        if cleaned_content.startswith("```"):
-            cleaned_content = cleaned_content[3:].strip()
-        if cleaned_content.endswith("```"):
-            cleaned_content = cleaned_content[:-3].strip()
-
-        # Write output
-        output_path = paper_dir / "summary.md"
-        with open(output_path, 'w', encoding='utf-8') as f:
-            f.write(cleaned_content)
-
-        print(f"  [OK] Generated: {paper_dir.name}")
+        body = clean_generated_body(generated)
+        abstract_path.write_text(render_abstract(metadata, body), encoding="utf-8")
+        print(f"  [OK] Updated: {abstract_path}")
         return True
-
-    except Exception as e:
-        print(f"  [ERROR] {paper_dir.name}: {e}")
-        import traceback
-        traceback.print_exc()
+    except (OSError, ValueError, yaml.YAMLError, RuntimeError) as exc:
+        print(f"  [ERROR] {paper_dir.name}: {exc}")
         return False
 
 
-def find_papers_missing_summary(base_dir: Path) -> list:
-    """Find all papers missing summary.md."""
-    missing = []
-
-    for year_dir in sorted(base_dir.iterdir()):
-        if not year_dir.is_dir():
-            continue
-        if not year_dir.name.isdigit():
-            continue
-        year = year_dir.name
-
-        for paper_dir in sorted(year_dir.iterdir()):
-            if not paper_dir.is_dir():
-                continue
-            if not (paper_dir / "abstract.md").exists():
-                continue
-            if (paper_dir / "summary.md").exists():
-                continue
-
-            missing.append((paper_dir, year))
-
-    return missing
-
-
-def main():
-    parser = argparse.ArgumentParser(description="Generate Chinese summary.md for ai-data-assimilation-papers")
-    parser.add_argument("--api-key", type=str, default=None, help="Anthropic API key")
-    parser.add_argument("--limit", type=int, default=None, help="Limit number of papers to process")
-    parser.add_argument("--dry-run", action="store_true", help="Show what would be processed")
-    parser.add_argument("--base-dir", type=str, default=None, help="Base directory for papers")
+def main() -> int:
+    parser = argparse.ArgumentParser(description="使用 Claude 完善 abstract.md 中文分析")
+    parser.add_argument("--api-key", default=None, help="Anthropic API key，推荐使用环境变量")
+    parser.add_argument("--limit", type=int, default=0, help="处理数量上限，0 表示全部")
+    parser.add_argument("--dry-run", action="store_true", help="仅列出待处理论文")
+    parser.add_argument("--apply", action="store_true", help="调用 API 并覆盖 abstract.md")
+    parser.add_argument("--force", action="store_true", help="包括已有 TL;DR 的论文")
+    parser.add_argument("--base-dir", type=Path, default=PAPERS_DIR)
     args = parser.parse_args()
 
-    # Get API key
-    api_key = args.api_key if args.api_key else get_api_key()
-    if not api_key:
-        print("Error: ANTHROPIC_API_KEY not found")
-        print("Set it with: export ANTHROPIC_API_KEY=sk-ant-...")
-        sys.exit(1)
+    if args.dry_run == args.apply:
+        parser.error("必须且只能指定 --dry-run 或 --apply")
+    if not args.base_dir.exists():
+        parser.error(f"论文目录不存在: {args.base_dir}")
 
-    # Determine base directory
-    if args.base_dir:
-        base_dir = Path(args.base_dir)
-    else:
-        base_dir = PROJECT_ROOT / "papers"
-
-    if not base_dir.exists():
-        print(f"Error: Base directory not found: {base_dir}")
-        sys.exit(1)
-
-    # Find papers missing summary.md
-    missing_papers = find_papers_missing_summary(base_dir)
-
-    print(f"Found {len(missing_papers)} papers missing summary.md")
-    print("=" * 60)
+    papers = find_papers_to_process(args.base_dir, force=args.force)
+    if args.limit > 0:
+        papers = papers[:args.limit]
+    print(f"找到 {len(papers)} 篇待处理论文")
 
     if args.dry_run:
-        print("\nPapers that would be processed:")
-        for paper_dir, year in missing_papers[:20]:
-            print(f"  {year}/{paper_dir.name}")
-        if len(missing_papers) > 20:
-            print(f"  ... and {len(missing_papers) - 20} more")
-        return
+        for paper_dir in papers:
+            print(f"  {paper_dir.relative_to(args.base_dir)}")
+        return 0
 
-    if args.limit:
-        missing_papers = missing_papers[:args.limit]
+    api_key = get_api_key(args.api_key)
+    if not api_key:
+        print("错误: 请设置 ANTHROPIC_API_KEY", file=sys.stderr)
+        return 1
 
-    success = 0
-    failed = 0
-
-    for i, (paper_dir, year) in enumerate(missing_papers):
-        print(f"\n[{i+1}/{len(missing_papers)}] ", end="", flush=True)
-
-        result = process_paper(paper_dir, year, api_key)
-        if result:
-            success += 1
-        else:
-            failed += 1
-
-        # Rate limiting
-        if i < len(missing_papers) - 1:
+    succeeded = 0
+    for index, paper_dir in enumerate(papers):
+        succeeded += int(process_paper(paper_dir, api_key))
+        if index < len(papers) - 1:
             time.sleep(1.5)
 
-    print("\n" + "=" * 60)
-    print(f"Done: {success} succeeded, {failed} failed")
+    failed = len(papers) - succeeded
+    print(f"完成: {succeeded} 成功, {failed} 失败")
+    return 0 if failed == 0 else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

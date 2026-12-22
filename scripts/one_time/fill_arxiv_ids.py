@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 import sys
+from datetime import date
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
@@ -56,7 +57,7 @@ def main():
     lines = []
     lines.append("# arXiv ID 补充报告")
     lines.append("")
-    lines.append(f"生成时间: 2026-03-23")
+    lines.append(f"生成时间: {date.today().isoformat()}")
     lines.append(f"")
     lines.append(f"## 统计")
     lines.append(f"- 总论文数: {len(papers)}")
@@ -100,9 +101,9 @@ def main():
     lines.append(f"")
     lines.append(f"1. 找到对应论文的 `abstract.md` 文件")
     lines.append(f"2. 修改 `arXiv:` 字段为正确的 arXiv ID")
-    lines.append(f"3. 运行 `python scripts/site_generation/update_index.py` 更新索引")
-    lines.append(f"4. 运行 `python scripts/repair/fix_arxiv_links.py` 修复格式")
-    lines.append(f"5. 重新生成页面")
+    lines.append("3. 运行 `python scripts/site_generation/update_index.py` 更新索引")
+    lines.append("4. 按 `scripts/README.md` 中的顺序重新生成页面")
+    lines.append("5. 运行 `python scripts/run_tests.py --offline` 校验")
 
     content = '\n'.join(lines)
     OUTPUT_FILE.write_text(content, encoding='utf-8')
