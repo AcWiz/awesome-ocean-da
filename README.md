@@ -8,7 +8,7 @@
 
 ## 最新发现
 
-arXiv 与 OpenAlex 自动筛选，**278** 篇待审核，含 **22** 篇 AI 摘要解读。以下内容不计入正式馆藏。
+arXiv 与 OpenAlex 自动筛选，**278** 篇待审核，含 **23** 篇 AI 摘要解读。以下内容不计入正式馆藏。
 
 - 2026-12-21 · [Weakly Coupled Atmosphere–Ocean Data Assimilation in the KIM (Korean Integrated Model) Coupled Earth System](https://doi.org/10.1175/mwr-d-26-0125.1)
 - 2026-12-21 · [PREDICTION OF SIGNIFICANT WAVE HEIGHT IN THE WESTERN PACIFIC OCEAN USING TRANSFORMER MODEL](https://doi.org/10.9753/icce.v39.waves.82)

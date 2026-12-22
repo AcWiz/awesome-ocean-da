@@ -4475,11 +4475,26 @@
     "queries": [
       "OpenAlex/assimilation"
     ],
+    "analysis": {
+      "summary": "研究构建准全球涡分辨LETKF海洋再分析LORA-QG，其总体精度在四套比较数据集中居第二。",
+      "method": "采用LETKF构建准全球涡分辨同化系统，自2002年6月生成LORA-QG；验证采用漂流浮标、潮位站和海洋气候站观测。",
+      "evidence": "与GLORYS2V4、ORAS5和C-GLORSv7相比，LORA-QG总体均方根偏差精度居第二，并提供集合不确定度及热量、盐度收支项。",
+      "limit": "热带尤其西热带太平洋有显著暖偏差；混合层盐度松弛可能限制海表盐度；验证观测并非完全独立于GLORYS2V4。",
+      "task": "assimilation",
+      "methods": [
+        "assimilation-methods"
+      ],
+      "applications": [
+        "general-ocean",
+        "sst"
+      ],
+      "model": "MiniMax-M4"
+    },
     "priority": {
-      "score": 92,
-      "reason": "LETKF准全球海洋分析并与再分析比较",
+      "score": 98,
+      "reason": "LETKF海洋同化系统并开展准全球再分析验证",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
