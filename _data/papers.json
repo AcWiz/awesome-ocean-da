@@ -818,6 +818,518 @@
       "abstract_preview": "本研究开发了一个基于卷积神经网络（CNN）的统计预测框架，利用海表温度（SST）场预测早冬（11-12月）的北大西洋涛动（NAO）指数。该方法在ERA5再分析数据（1940-2023年）上训练，相比传统线性基准模型表现更优，尤其在强ENSO事件期间预测技能显著提升，证明了深度学习在捕捉SST-NAO非线性关系方面的潜力。"
     },
     {
+      "path": "papers/2026/doi-10-1029-2025ms005679",
+      "year": 2026,
+      "title": "Data Driven Reconstruction of Upper Ocean Profiles for Improved State Estimation in the Philippine Sea",
+      "arxiv": "",
+      "authors": [
+        "Guangpeng Liu",
+        "Brian Powell"
+      ],
+      "source": "OpenAlex",
+      "venue": "Journal of Advances in Modeling Earth Systems",
+      "method_tags": [
+        "sequence-models",
+        "assimilation-methods"
+      ],
+      "application_tags": [
+        "sst",
+        "regional-coastal"
+      ],
+      "date_collected": "2026-12-22",
+      "published_date": "2026-08-01",
+      "date_precision": "day",
+      "updated_date": "",
+      "paper_url": "https://doi.org/10.1029/2025ms005679",
+      "pdf_url": "",
+      "doi": "10.1029/2025ms005679",
+      "read_status": "skim",
+      "review_status": "approved",
+      "discovery_source": "manual",
+      "reviewed_at": "2026-12-22",
+      "reviewed_by": "AcWiz",
+      "arxiv_categories": [],
+      "primary_category": "",
+      "relevance_score": null,
+      "collection_queries": [
+        "OpenAlex/assimilation"
+      ],
+      "collection_reasons": [],
+      "task": "assimilation-forecast",
+      "method_categories": [
+        "assimilation-methods",
+        "sequence-models"
+      ],
+      "application_categories": [
+        "sst",
+        "regional-coastal"
+      ],
+      "abstract_preview": "利用卫星SSH和SST异常重建菲律宾海上层温盐剖面，并同化以改善区域海洋状态估计。"
+    },
+    {
+      "path": "papers/2026/doi-10-1029-2026gl124606",
+      "year": 2026,
+      "title": "Specialized SWOT SSH Data Assimilation Improves the Representation of Multiscale Variability in the Ocean Model",
+      "arxiv": "",
+      "authors": [
+        "Chaojie Zhou",
+        "Wei Wu",
+        "Jungang Yang",
+        "Xinhua Zhao",
+        "Zhanpeng Zhuang"
+      ],
+      "source": "OpenAlex",
+      "venue": "Geophysical Research Letters",
+      "method_tags": [
+        "assimilation-methods"
+      ],
+      "application_tags": [
+        "ssh",
+        "regional-coastal",
+        "sst"
+      ],
+      "date_collected": "2026-12-22",
+      "published_date": "2026-11-03",
+      "date_precision": "day",
+      "updated_date": "",
+      "paper_url": "https://doi.org/10.1029/2026gl124606",
+      "pdf_url": "",
+      "doi": "10.1029/2026gl124606",
+      "read_status": "skim",
+      "review_status": "approved",
+      "discovery_source": "manual",
+      "reviewed_at": "2026-12-22",
+      "reviewed_by": "AcWiz",
+      "arxiv_categories": [],
+      "primary_category": "",
+      "relevance_score": null,
+      "collection_queries": [
+        "OpenAlex/assimilation"
+      ],
+      "collection_reasons": [],
+      "task": "assimilation",
+      "method_categories": [
+        "assimilation-methods"
+      ],
+      "application_categories": [
+        "sst",
+        "ssh",
+        "regional-coastal"
+      ],
+      "abstract_preview": "针对有限分辨率区域模式难以同化SWOT短波SSH的问题，构建多尺度4DVAR并改善多尺度变率表示。"
+    },
+    {
+      "path": "papers/2026/doi-10-1109-lsens-2026-3721340",
+      "year": 2026,
+      "title": "A Variationally Constrained Attention Model for Sea Surface Height Reconstruction With Multisource Observations",
+      "arxiv": "",
+      "authors": [
+        "Xuerong Cui",
+        "Yuanhao Fang",
+        "Juan Li",
+        "Yu Zhang",
+        "Lei Li",
+        "Bin Jiang"
+      ],
+      "source": "OpenAlex",
+      "venue": "IEEE Sensors Letters",
+      "method_tags": [
+        "assimilation-methods",
+        "physics-informed",
+        "sequence-models"
+      ],
+      "application_tags": [
+        "ssh",
+        "regional-coastal"
+      ],
+      "date_collected": "2026-12-22",
+      "published_date": "2026-08-06",
+      "date_precision": "day",
+      "updated_date": "",
+      "paper_url": "https://doi.org/10.1109/lsens.2026.3721340",
+      "pdf_url": "",
+      "doi": "10.1109/lsens.2026.3721340",
+      "read_status": "skim",
+      "review_status": "approved",
+      "discovery_source": "manual",
+      "reviewed_at": "2026-12-22",
+      "reviewed_by": "AcWiz",
+      "arxiv_categories": [],
+      "primary_category": "",
+      "relevance_score": null,
+      "collection_queries": [
+        "OpenAlex/surface"
+      ],
+      "collection_reasons": [],
+      "task": "assimilation",
+      "method_categories": [
+        "assimilation-methods",
+        "physics-informed",
+        "sequence-models"
+      ],
+      "application_categories": [
+        "ssh",
+        "regional-coastal"
+      ],
+      "abstract_preview": "针对稀疏卫星观测下高分辨率SSH重建难题，提出物理约束4DVar Attention并联合多源观测，提升重建精度与时空连续性。"
+    },
+    {
+      "path": "papers/2026/doi-10-21203-rs-3-rs-10699873-v1",
+      "year": 2026,
+      "title": "Variational multivariate data assimilation improves sea-ice analysis and forecasting",
+      "arxiv": "",
+      "authors": [
+        "Vasily Ivanov",
+        "Liubov Antiufrieva",
+        "Vladimir Vanovskiy",
+        "Evgeny Vladimirovich Burnaev"
+      ],
+      "source": "OpenAlex",
+      "venue": "Research Square",
+      "method_tags": [
+        "assimilation-methods",
+        "generative-probabilistic"
+      ],
+      "application_tags": [
+        "cryosphere-deep-ocean",
+        "regional-coastal"
+      ],
+      "date_collected": "2026-12-22",
+      "published_date": "2026-09-03",
+      "date_precision": "day",
+      "updated_date": "",
+      "paper_url": "https://doi.org/10.21203/rs.3.rs-10699873/v1",
+      "pdf_url": "",
+      "doi": "10.21203/rs.3.rs-10699873/v1",
+      "read_status": "skim",
+      "review_status": "approved",
+      "discovery_source": "manual",
+      "reviewed_at": "2026-12-22",
+      "reviewed_by": "AcWiz",
+      "arxiv_categories": [],
+      "primary_category": "",
+      "relevance_score": null,
+      "collection_queries": [
+        "OpenAlex/coastal"
+      ],
+      "collection_reasons": [],
+      "task": "assimilation-forecast",
+      "method_categories": [
+        "assimilation-methods",
+        "generative-probabilistic"
+      ],
+      "application_categories": [
+        "regional-coastal",
+        "cryosphere-deep-ocean"
+      ],
+      "abstract_preview": "提出VAE-MDA联合同化海冰相关多变量，仅用稀疏轨道观测降低海冰浓度误差，并改善72小时预报技巧。"
+    },
+    {
+      "path": "papers/2026/doi-10-22541-essoar-15011822-v1",
+      "year": 2026,
+      "title": "Reconstructing the Global Ocean from the Historical Observing Record with Generative Data Assimilation",
+      "arxiv": "",
+      "authors": [
+        "Andrei Medvedev",
+        "Vincent T. Cooper",
+        "Georgy E. Manucharyan"
+      ],
+      "source": "OpenAlex",
+      "venue": "ESS Open Archive",
+      "method_tags": [
+        "generative-probabilistic",
+        "assimilation-methods"
+      ],
+      "application_tags": [
+        "global-climate",
+        "sst",
+        "cryosphere-deep-ocean"
+      ],
+      "date_collected": "2026-12-22",
+      "published_date": "2026-11-06",
+      "date_precision": "day",
+      "updated_date": "",
+      "paper_url": "https://doi.org/10.22541/essoar.15011822/v1",
+      "pdf_url": "",
+      "doi": "10.22541/essoar.15011822/v1",
+      "read_status": "skim",
+      "review_status": "approved",
+      "discovery_source": "manual",
+      "reviewed_at": "2026-12-22",
+      "reviewed_by": "AcWiz",
+      "arxiv_categories": [],
+      "primary_category": "",
+      "relevance_score": null,
+      "collection_queries": [
+        "OpenAlex/assimilation"
+      ],
+      "collection_reasons": [],
+      "task": "assimilation",
+      "method_categories": [
+        "assimilation-methods",
+        "generative-probabilistic"
+      ],
+      "application_categories": [
+        "sst",
+        "global-climate",
+        "cryosphere-deep-ocean"
+      ],
+      "abstract_preview": "研究用扩散模型同化历史观测，重建1950—2020年全球海洋，发现上层及部分内部大尺度状态可被约束。"
+    },
+    {
+      "path": "papers/2026/doi-10-3390-atmos17121206",
+      "year": 2026,
+      "title": "Recovering Unobserved Ocean States from Atmospheric Observations with Latent Strongly Coupled Data Assimilation",
+      "arxiv": "",
+      "authors": [
+        "Yi Li",
+        "Hao Liu",
+        "Shouwen Zhang",
+        "Feng Pan"
+      ],
+      "source": "OpenAlex",
+      "venue": "Atmosphere",
+      "method_tags": [
+        "assimilation-methods",
+        "general-neural-learning"
+      ],
+      "application_tags": [
+        "cross-domain",
+        "general-ocean"
+      ],
+      "date_collected": "2026-12-22",
+      "published_date": "2026-12-05",
+      "date_precision": "day",
+      "updated_date": "",
+      "paper_url": "https://doi.org/10.3390/atmos17121206",
+      "pdf_url": "",
+      "doi": "10.3390/atmos17121206",
+      "read_status": "skim",
+      "review_status": "approved",
+      "discovery_source": "manual",
+      "reviewed_at": "2026-12-22",
+      "reviewed_by": "AcWiz",
+      "arxiv_categories": [],
+      "primary_category": "",
+      "relevance_score": null,
+      "collection_queries": [
+        "OpenAlex/assimilation"
+      ],
+      "collection_reasons": [],
+      "task": "assimilation",
+      "method_categories": [
+        "assimilation-methods",
+        "general-neural-learning"
+      ],
+      "application_categories": [
+        "general-ocean",
+        "cross-domain"
+      ],
+      "abstract_preview": "针对海气时间尺度差异及海洋观测稀疏，潜空间强耦合同化利用大气观测历史改善未观测海洋状态估计。"
+    },
+    {
+      "path": "papers/2026/doi-10-3390-jmse14131214",
+      "year": 2026,
+      "title": "Three-Dimensional Thermohaline Field Forecast Using a Numerical Model Assimilating AI-Reconstructed Parameters in the Western Indian Ocean",
+      "arxiv": "",
+      "authors": [
+        "Qi Yang",
+        "Dianjun Zhang",
+        "Jun Wang",
+        "Ruixue Xia",
+        "Xuefeng Zhang"
+      ],
+      "source": "OpenAlex",
+      "venue": "Journal of Marine Science and Engineering",
+      "method_tags": [
+        "assimilation-methods",
+        "general-neural-learning"
+      ],
+      "application_tags": [
+        "regional-coastal",
+        "sst"
+      ],
+      "date_collected": "2026-12-22",
+      "published_date": "2026-06-30",
+      "date_precision": "day",
+      "updated_date": "",
+      "paper_url": "https://doi.org/10.3390/jmse14131214",
+      "pdf_url": "",
+      "doi": "10.3390/jmse14131214",
+      "read_status": "skim",
+      "review_status": "approved",
+      "discovery_source": "manual",
+      "reviewed_at": "2026-12-22",
+      "reviewed_by": "AcWiz",
+      "arxiv_categories": [],
+      "primary_category": "",
+      "relevance_score": null,
+      "collection_queries": [
+        "OpenAlex/forecast"
+      ],
+      "collection_reasons": [],
+      "task": "assimilation-forecast",
+      "method_categories": [
+        "assimilation-methods",
+        "general-neural-learning"
+      ],
+      "application_categories": [
+        "sst",
+        "regional-coastal"
+      ],
+      "abstract_preview": "研究将语言模型重建的温盐场同化入FVCOM–3DVAR，西印度洋5日滚动预报多数深度和提前时间误差更低。"
+    },
+    {
+      "path": "papers/2026/doi-10-3390-rs18183221",
+      "year": 2026,
+      "title": "Nonlinear Latent-Space Data Assimilation for Sea Surface Height Reconstruction from Sparse Observations",
+      "arxiv": "",
+      "authors": [
+        "Mengge Zhou",
+        "Xiaoqun Cao",
+        "Yan Chen",
+        "Xiaoyong Li"
+      ],
+      "source": "OpenAlex",
+      "venue": "Remote Sensing",
+      "method_tags": [
+        "assimilation-methods",
+        "convolutional-encoders"
+      ],
+      "application_tags": [
+        "ssh",
+        "regional-coastal",
+        "cross-domain"
+      ],
+      "date_collected": "2026-12-22",
+      "published_date": "2026-09-19",
+      "date_precision": "day",
+      "updated_date": "",
+      "paper_url": "https://doi.org/10.3390/rs18183221",
+      "pdf_url": "",
+      "doi": "10.3390/rs18183221",
+      "read_status": "skim",
+      "review_status": "approved",
+      "discovery_source": "manual",
+      "reviewed_at": "2026-12-22",
+      "reviewed_by": "AcWiz",
+      "arxiv_categories": [],
+      "primary_category": "",
+      "relevance_score": null,
+      "collection_queries": [
+        "OpenAlex/surface"
+      ],
+      "collection_reasons": [],
+      "task": "assimilation",
+      "method_categories": [
+        "assimilation-methods",
+        "convolutional-encoders"
+      ],
+      "application_categories": [
+        "ssh",
+        "regional-coastal",
+        "cross-domain"
+      ],
+      "abstract_preview": "提出潜空间局地加权集合变换卡尔曼滤波，用于由稀疏观测重建多尺度海表高度，并提高非线性后验估计精度。"
+    },
+    {
+      "path": "papers/2026/doi-10-5194-gmd-19-7349-2026",
+      "year": 2026,
+      "title": "A continuous implicit neural representation framework with gradient regularization for sea surface height reconstruction from satellite altimetry",
+      "arxiv": "",
+      "authors": [
+        "Dongshuang Li",
+        "L. Pan",
+        "Zhaoyuan Yu",
+        "Linwang Yuan"
+      ],
+      "source": "OpenAlex",
+      "venue": "Geoscientific model development",
+      "method_tags": [
+        "general-neural-learning",
+        "other-methods"
+      ],
+      "application_tags": [
+        "ssh"
+      ],
+      "date_collected": "2026-12-22",
+      "published_date": "2026-08-07",
+      "date_precision": "day",
+      "updated_date": "",
+      "paper_url": "https://doi.org/10.5194/gmd-19-7349-2026",
+      "pdf_url": "",
+      "doi": "10.5194/gmd-19-7349-2026",
+      "read_status": "skim",
+      "review_status": "approved",
+      "discovery_source": "manual",
+      "reviewed_at": "2026-12-22",
+      "reviewed_by": "AcWiz",
+      "arxiv_categories": [],
+      "primary_category": "",
+      "relevance_score": null,
+      "collection_queries": [
+        "OpenAlex/surface"
+      ],
+      "collection_reasons": [],
+      "task": "assimilation",
+      "method_categories": [
+        "general-neural-learning",
+        "other-methods"
+      ],
+      "application_categories": [
+        "ssh"
+      ],
+      "abstract_preview": "针对卫星测高SSH采样稀疏、不规则且存在缺口的问题，提出连续隐式神经表示与梯度正则框架，可重建主要SSH变化和中尺度形态。"
+    },
+    {
+      "path": "papers/2026/doi-10-5194-os-22-2915-2026",
+      "year": 2026,
+      "title": "LETKF-based Ocean Research Analysis version 2.0 for a quasi-global domain (LORA-QG): validation and intercomparison with eddy-permitting global ocean reanalysis datasets",
+      "arxiv": "",
+      "authors": [
+        "Shun Ohishi",
+        "Takemasa Miyoshi",
+        "Misako Kachi"
+      ],
+      "source": "OpenAlex",
+      "venue": "Ocean science",
+      "method_tags": [
+        "assimilation-methods"
+      ],
+      "application_tags": [
+        "general-ocean",
+        "sst"
+      ],
+      "date_collected": "2026-12-22",
+      "published_date": "2026-09-25",
+      "date_precision": "day",
+      "updated_date": "",
+      "paper_url": "https://doi.org/10.5194/os-22-2915-2026",
+      "pdf_url": "",
+      "doi": "10.5194/os-22-2915-2026",
+      "read_status": "skim",
+      "review_status": "approved",
+      "discovery_source": "manual",
+      "reviewed_at": "2026-12-22",
+      "reviewed_by": "AcWiz",
+      "arxiv_categories": [],
+      "primary_category": "",
+      "relevance_score": null,
+      "collection_queries": [
+        "OpenAlex/assimilation"
+      ],
+      "collection_reasons": [],
+      "task": "assimilation",
+      "method_categories": [
+        "assimilation-methods"
+      ],
+      "application_categories": [
+        "sst",
+        "general-ocean"
+      ],
+      "abstract_preview": "研究构建准全球涡分辨LETKF海洋再分析LORA-QG，其总体精度在四套比较数据集中居第二。"
+    },
+    {
       "path": "papers/2025/2501.08430",
       "year": 2025,
       "title": "Physics-informed neural networks for phase-resolved data assimilation and prediction of nonlinear ocean waves",
@@ -6259,9 +6771,9 @@
     }
   ],
   "statistics": {
-    "total": 116,
+    "total": 126,
     "by_year": {
-      "2026": 15,
+      "2026": 25,
       "2025": 35,
       "2024": 22,
       "2023": 14,
@@ -6297,7 +6809,7 @@
       "differentiable-solver": 1,
       "hybrid-model": 2,
       "ocean-modeling": 4,
-      "pinn": 18,
+      "pinn": 19,
       "参数化": 1,
       "多层感知器": 1,
       "机器学习": 1,
@@ -6338,6 +6850,12 @@
       "climate-prediction": 1,
       "convolutional-neural-network": 2,
       "forecasting": 4,
+      "assimilation-methods": 9,
+      "sequence-models": 2,
+      "generative-probabilistic": 2,
+      "general-neural-learning": 3,
+      "convolutional-encoders": 1,
+      "other-methods": 1,
       "phase-resolved": 1,
       "potential-flow": 1,
       "wave-physics": 1,
@@ -6607,7 +7125,7 @@
       "forecasting": 21,
       "ocean-modeling": 14,
       "precipitation": 1,
-      "sst": 24,
+      "sst": 29,
       "climate-prediction": 5,
       "north-pacific": 1,
       "pacific-decadal-oscillation": 1,
@@ -6660,6 +7178,12 @@
       "early-winter-prediction": 1,
       "enso-teleconnection": 1,
       "north-atlantic-oscillation": 1,
+      "regional-coastal": 6,
+      "ssh": 13,
+      "cryosphere-deep-ocean": 2,
+      "global-climate": 1,
+      "cross-domain": 2,
+      "general-ocean": 2,
       "nonlinear-waves": 1,
       "ocean-waves": 3,
       "wave": 5,
@@ -6703,7 +7227,6 @@
       "tumor-diffusion": 1,
       "currents": 1,
       "mediterranean-sea": 2,
-      "ssh": 9,
       "temperature": 1,
       "gulf-of-mexico": 3,
       "ocean-reconstruction": 1,
@@ -6906,5 +7429,5 @@
       "oceanic-assimilation": 1
     }
   },
-  "last_updated": "2026-12-22T21:34:37+08:00"
+  "last_updated": "2026-12-22T17:15:15+00:00"
 }

@@ -1,12 +1,13 @@
 # 物理信息神经网络 (PINN) 论文列表
 
-> 收录 AI/深度学习 + 物理信息神经网络 (PINN) 相关论文，共 18 篇。
+> 收录 AI/深度学习 + 物理信息神经网络 (PINN) 相关论文，共 19 篇。
 
 ---
 
 | 年份 | 论文 | arXiv | Venue | 方法标签 | 应用 | 总结 |
 |------|------|-------|-------|----------|------|------|
 | 2026 | [HybridOM: Hybrid Physics-Based and Data-Driven Global Ocean Modeling with Efficient Spatial Downscaling](https://arxiv.org/abs/2602.00598) | [2602.00598](https://arxiv.org/abs/2602.00598) | arXiv | Hybrid-Model, Physics-Informed-Neural-Network, Differentiable-Solver, Ocean-Modeling, Neural-Operator | Climate-Modeling, Ocean-Forecasting, Subseasonal-to-Seasonal-Prediction, Downscaling, Digital-Twin | [总结](./2026/2602.00598/abstract.md) |
+| 2026 | [A Variationally Constrained Attention Model for Sea Surface Height Reconstruction With Multisource Observations](https://doi.org/10.1109/lsens.2026.3721340) | — | IEEE Sensors Letters | assimilation-methods, physics-informed, sequence-models | ssh, regional-coastal | [总结](./2026/doi-10-1109-lsens-2026-3721340/abstract.md) |
 | 2025 | [SWR-Viz: AI-assisted Interactive Visual Analytics Framework for Ship Weather Routing](https://arxiv.org/abs/2511.15182) | [2511.15182](https://arxiv.org/abs/2511.15182) | arXiv | Fourier-Neural-Operator, Physics-informed-Neural-Network, Visual-Analytics, Weather-Routing | Maritime-Transport, Wave-Forecasting, Emissions-Analytics, Decision-Support-System | [总结](./2025/2511.15182/abstract.md) |
 | 2025 | [SSTODE: Ocean-Atmosphere Physics-Informed Neural ODEs for Sea Surface Temperature Prediction](https://arxiv.org/abs/2511.05629) | [2511.05629](https://arxiv.org/abs/2511.05629) | NeurIPS | Neural-ODE, physics-informed, advection-diffusion, SST-prediction, energy-exchange | sea-surface-temperature, ocean-atmosphere-coupling, global-ocean, upwelling, diurnal-cycle | [总结](./2025/2511.05629/abstract.md) |
 | 2025 | [Prediction of Sea Ice Velocity and Concentration in the Arctic Ocean using Physics-informed Neural Network](https://arxiv.org/abs/2510.17756) | [2510.17756](https://arxiv.org/abs/2510.17756) | arXiv | PINN, HIS-Unet, CNN, physics-informed, sea-ice | Arctic-Ocean, sea-ice-velocity, sea-ice-concentration, remote-sensing, multi-task-learning | [总结](./2025/2510.17756/abstract.md) |

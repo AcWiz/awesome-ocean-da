@@ -8,25 +8,34 @@
 
 | 技术路线 | 论文数 | 范围 |
 |----------|-------:|------|
-| [数据同化算法](#数据同化算法) | 41 | 4D-Var、EnKF、连续同化及可学习同化 |
-| [物理约束学习](#物理约束学习) | 21 | PINN、可微分物理与物理约束神经网络 |
+| [数据同化算法](#数据同化算法) | 50 | 4D-Var、EnKF、连续同化及可学习同化 |
+| [物理约束学习](#物理约束学习) | 22 | PINN、可微分物理与物理约束神经网络 |
 | [神经算子](#神经算子) | 17 | FNO、PINO、DeepONet 与算子学习 |
 | [图神经网络](#图神经网络) | 11 | GNN、图卷积与网格图代理模型 |
-| [时序与注意力模型](#时序与注意力模型) | 17 | Transformer、Mamba、LSTM 与时空序列网络 |
+| [时序与注意力模型](#时序与注意力模型) | 19 | Transformer、Mamba、LSTM 与时空序列网络 |
 | [Koopman 与降阶模型](#koopman-与降阶模型) | 16 | Koopman、DMD、POD 与降阶动力系统 |
-| [生成式与概率方法](#生成式与概率方法) | 15 | 扩散模型、VAE、概率预报与不确定性量化 |
-| [卷积与编码器网络](#卷积与编码器网络) | 30 | CNN、U-Net、自编码器与多尺度视觉网络 |
-| [通用神经网络与基础模型](#通用神经网络与基础模型) | 15 | 通用深度学习、MLP、基础模型与端到端学习 |
-| [其他数值与机器学习方法](#其他数值与机器学习方法) | 1 | 插值、核方法、聚类及未单列的数值学习方法 |
+| [生成式与概率方法](#生成式与概率方法) | 17 | 扩散模型、VAE、概率预报与不确定性量化 |
+| [卷积与编码器网络](#卷积与编码器网络) | 31 | CNN、U-Net、自编码器与多尺度视觉网络 |
+| [通用神经网络与基础模型](#通用神经网络与基础模型) | 18 | 通用深度学习、MLP、基础模型与端到端学习 |
+| [其他数值与机器学习方法](#其他数值与机器学习方法) | 2 | 插值、核方法、聚类及未单列的数值学习方法 |
 
 ---
 
 ## 数据同化算法
 
-> 4D-Var、EnKF、连续同化及可学习同化，共 41 篇。
+> 4D-Var、EnKF、连续同化及可学习同化，共 50 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要应用 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [Data Driven Reconstruction of Upper Ocean Profiles for Improved State Estimation in the Philippine Sea](https://doi.org/10.1029/2025ms005679) | Journal of Advances in Modeling Earth Systems | 同化与预报一体化 | 海表温度与上层海洋 / 区域海洋与近岸 | [笔记](./2026/doi-10-1029-2025ms005679/abstract.md) |
+| 2026 | [Specialized SWOT SSH Data Assimilation Improves the Representation of Multiscale Variability in the Ocean Model](https://doi.org/10.1029/2026gl124606) | Geophysical Research Letters | 数据同化与状态重建 | 海表温度与上层海洋 / 海表高度与海平面 / 区域海洋与近岸 | [笔记](./2026/doi-10-1029-2026gl124606/abstract.md) |
+| 2026 | [A Variationally Constrained Attention Model for Sea Surface Height Reconstruction With Multisource Observations](https://doi.org/10.1109/lsens.2026.3721340) | IEEE Sensors Letters | 数据同化与状态重建 | 海表高度与海平面 / 区域海洋与近岸 | [笔记](./2026/doi-10-1109-lsens-2026-3721340/abstract.md) |
+| 2026 | [Variational multivariate data assimilation improves sea-ice analysis and forecasting](https://doi.org/10.21203/rs.3.rs-10699873/v1) | Research Square | 同化与预报一体化 | 区域海洋与近岸 / 海冰与深海 | [笔记](./2026/doi-10-21203-rs-3-rs-10699873-v1/abstract.md) |
+| 2026 | [Reconstructing the Global Ocean from the Historical Observing Record with Generative Data Assimilation](https://doi.org/10.22541/essoar.15011822/v1) | ESS Open Archive | 数据同化与状态重建 | 海表温度与上层海洋 / 全球海洋与气候系统 / 海冰与深海 | [笔记](./2026/doi-10-22541-essoar-15011822-v1/abstract.md) |
+| 2026 | [Recovering Unobserved Ocean States from Atmospheric Observations with Latent Strongly Coupled Data Assimilation](https://doi.org/10.3390/atmos17121206) | Atmosphere | 数据同化与状态重建 | 通用海洋建模与观测 / 跨领域动力系统与方法验证 | [笔记](./2026/doi-10-3390-atmos17121206/abstract.md) |
+| 2026 | [Three-Dimensional Thermohaline Field Forecast Using a Numerical Model Assimilating AI-Reconstructed Parameters in the Western Indian Ocean](https://doi.org/10.3390/jmse14131214) | Journal of Marine Science and Engineering | 同化与预报一体化 | 海表温度与上层海洋 / 区域海洋与近岸 | [笔记](./2026/doi-10-3390-jmse14131214/abstract.md) |
+| 2026 | [Nonlinear Latent-Space Data Assimilation for Sea Surface Height Reconstruction from Sparse Observations](https://doi.org/10.3390/rs18183221) | Remote Sensing | 数据同化与状态重建 | 海表高度与海平面 / 区域海洋与近岸 / 跨领域动力系统与方法验证 | [笔记](./2026/doi-10-3390-rs18183221/abstract.md) |
+| 2026 | [LETKF-based Ocean Research Analysis version 2.0 for a quasi-global domain (LORA-QG): validation and intercomparison with eddy-permitting global ocean reanalysis datasets](https://doi.org/10.5194/os-22-2915-2026) | Ocean science | 数据同化与状态重建 | 海表温度与上层海洋 / 通用海洋建模与观测 | [笔记](./2026/doi-10-5194-os-22-2915-2026/abstract.md) |
 | 2026 | [Probabilistic reconstruction of global sea surface temperature using generative diffusion models](https://arxiv.org/abs/2603.16272) | arXiv | 数据同化与状态重建 | 海表温度与上层海洋 / ENSO 与气候变率 | [笔记](./2026/2603.16272/abstract.md) |
 | 2026 | [A Lagrangian Conditional Gaussian Koopman Network for Data Assimilation and Prediction](https://arxiv.org/abs/2603.14115) | arXiv | 同化与预报一体化 | 环流、流场与涡旋 | [笔记](./2026/2603.14115/abstract.md) |
 | 2026 | [Two Localization Strategies for Sequential MCMC Data Assimilation with Applications to Nonlinear Non-Gaussian Geophysical Models](https://arxiv.org/abs/2603.05817) | arXiv | 数据同化与状态重建 | 海表高度与海平面 | [笔记](./2026/2603.05817/abstract.md) |
@@ -73,10 +82,11 @@
 
 ## 物理约束学习
 
-> PINN、可微分物理与物理约束神经网络，共 21 篇。
+> PINN、可微分物理与物理约束神经网络，共 22 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要应用 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [A Variationally Constrained Attention Model for Sea Surface Height Reconstruction With Multisource Observations](https://doi.org/10.1109/lsens.2026.3721340) | IEEE Sensors Letters | 数据同化与状态重建 | 海表高度与海平面 / 区域海洋与近岸 | [笔记](./2026/doi-10-1109-lsens-2026-3721340/abstract.md) |
 | 2026 | [HybridOM: Hybrid Physics-Based and Data-Driven Global Ocean Modeling with Efficient Spatial Downscaling](https://arxiv.org/abs/2602.00598) | arXiv | 海洋预报与模拟 | 全球海洋与气候系统 | [笔记](./2026/2602.00598/abstract.md) |
 | 2025 | [NeuralOGCM: Differentiable Ocean Modeling with Learnable Physics](https://arxiv.org/abs/2512.11525) | NeurIPS | 海洋预报与模拟 | 海表温度与上层海洋 / 海表高度与海平面 / 环流、流场与涡旋 / +1 | [笔记](./2025/2512.11525/abstract.md) |
 | 2025 | [SWR-Viz: AI-assisted Interactive Visual Analytics Framework for Ship Weather Routing](https://arxiv.org/abs/2511.15182) | arXiv | 海洋预报与模拟 | 海浪与潮汐 | [笔记](./2025/2511.15182/abstract.md) |
@@ -149,10 +159,12 @@
 
 ## 时序与注意力模型
 
-> Transformer、Mamba、LSTM 与时空序列网络，共 17 篇。
+> Transformer、Mamba、LSTM 与时空序列网络，共 19 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要应用 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [Data Driven Reconstruction of Upper Ocean Profiles for Improved State Estimation in the Philippine Sea](https://doi.org/10.1029/2025ms005679) | Journal of Advances in Modeling Earth Systems | 同化与预报一体化 | 海表温度与上层海洋 / 区域海洋与近岸 | [笔记](./2026/doi-10-1029-2025ms005679/abstract.md) |
+| 2026 | [A Variationally Constrained Attention Model for Sea Surface Height Reconstruction With Multisource Observations](https://doi.org/10.1109/lsens.2026.3721340) | IEEE Sensors Letters | 数据同化与状态重建 | 海表高度与海平面 / 区域海洋与近岸 | [笔记](./2026/doi-10-1109-lsens-2026-3721340/abstract.md) |
 | 2026 | [CNN-based forecasting of early winter NAO using sea surface temperature](https://arxiv.org/abs/2603.16312) | arXiv | 海洋预报与模拟 | 海表温度与上层海洋 / ENSO 与气候变率 / 全球海洋与气候系统 | [笔记](./2026/2603.16312/abstract.md) |
 | 2026 | [Benchmarking Artificial Intelligence Models for Daily Coastal Hypoxia Forecasting](https://arxiv.org/abs/2602.05178) | arXiv | 海洋预报与模拟 | 区域海洋与近岸 / 生物地球化学与环境 | [笔记](./2026/2602.05178/abstract.md) |
 | 2025 | [Data-Driven Reconstruction of Significant Wave Heights from Sparse Observations](https://arxiv.org/abs/2509.19384) | arXiv | 数据同化与状态重建 | 海浪与潮汐 | [笔记](./2025/2509.19384/abstract.md) |
@@ -200,10 +212,12 @@
 
 ## 生成式与概率方法
 
-> 扩散模型、VAE、概率预报与不确定性量化，共 15 篇。
+> 扩散模型、VAE、概率预报与不确定性量化，共 17 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要应用 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [Variational multivariate data assimilation improves sea-ice analysis and forecasting](https://doi.org/10.21203/rs.3.rs-10699873/v1) | Research Square | 同化与预报一体化 | 区域海洋与近岸 / 海冰与深海 | [笔记](./2026/doi-10-21203-rs-3-rs-10699873-v1/abstract.md) |
+| 2026 | [Reconstructing the Global Ocean from the Historical Observing Record with Generative Data Assimilation](https://doi.org/10.22541/essoar.15011822/v1) | ESS Open Archive | 数据同化与状态重建 | 海表温度与上层海洋 / 全球海洋与气候系统 / 海冰与深海 | [笔记](./2026/doi-10-22541-essoar-15011822-v1/abstract.md) |
 | 2026 | [Probabilistic reconstruction of global sea surface temperature using generative diffusion models](https://arxiv.org/abs/2603.16272) | arXiv | 数据同化与状态重建 | 海表温度与上层海洋 / ENSO 与气候变率 | [笔记](./2026/2603.16272/abstract.md) |
 | 2026 | [Ensemble Graph Neural Networks for Probabilistic Sea Surface Temperature Forecasting via Input Perturbations](https://arxiv.org/abs/2603.06153) | NeurIPS | 海洋预报与模拟 | 海表温度与上层海洋 / 区域海洋与近岸 | [笔记](./2026/2603.06153/abstract.md) |
 | 2026 | [Spatio-temporal modeling and forecasting with Fourier neural operators](https://arxiv.org/abs/2601.01813) | arXiv | 海洋预报与模拟 | 海表温度与上层海洋 | [笔记](./2026/2601.01813/abstract.md) |
@@ -224,10 +238,11 @@
 
 ## 卷积与编码器网络
 
-> CNN、U-Net、自编码器与多尺度视觉网络，共 30 篇。
+> CNN、U-Net、自编码器与多尺度视觉网络，共 31 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要应用 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [Nonlinear Latent-Space Data Assimilation for Sea Surface Height Reconstruction from Sparse Observations](https://doi.org/10.3390/rs18183221) | Remote Sensing | 数据同化与状态重建 | 海表高度与海平面 / 区域海洋与近岸 / 跨领域动力系统与方法验证 | [笔记](./2026/doi-10-3390-rs18183221/abstract.md) |
 | 2026 | [CNN-based forecasting of early winter NAO using sea surface temperature](https://arxiv.org/abs/2603.16312) | arXiv | 海洋预报与模拟 | 海表温度与上层海洋 / ENSO 与气候变率 / 全球海洋与气候系统 | [笔记](./2026/2603.16312/abstract.md) |
 | 2026 | [CT-KAE: Continuous-Time Koopman Autoencoder for Efficient and Stable Ocean State Forecasting](https://arxiv.org/abs/2603.05560) | ICLR 2026 | 海洋预报与模拟 | 环流、流场与涡旋 | [笔记](./2026/2603.05560/abstract.md) |
 | 2026 | [Reduced-Order Surrogates for Forced Flexible Mesh Coastal-Ocean Models](https://arxiv.org/abs/2602.05416) | arXiv | 海洋预报与模拟 | 海表高度与海平面 / 环流、流场与涡旋 / 区域海洋与近岸 | [笔记](./2026/2602.05416/abstract.md) |
@@ -263,10 +278,13 @@
 
 ## 通用神经网络与基础模型
 
-> 通用深度学习、MLP、基础模型与端到端学习，共 15 篇。
+> 通用深度学习、MLP、基础模型与端到端学习，共 18 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要应用 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [Recovering Unobserved Ocean States from Atmospheric Observations with Latent Strongly Coupled Data Assimilation](https://doi.org/10.3390/atmos17121206) | Atmosphere | 数据同化与状态重建 | 通用海洋建模与观测 / 跨领域动力系统与方法验证 | [笔记](./2026/doi-10-3390-atmos17121206/abstract.md) |
+| 2026 | [Three-Dimensional Thermohaline Field Forecast Using a Numerical Model Assimilating AI-Reconstructed Parameters in the Western Indian Ocean](https://doi.org/10.3390/jmse14131214) | Journal of Marine Science and Engineering | 同化与预报一体化 | 海表温度与上层海洋 / 区域海洋与近岸 | [笔记](./2026/doi-10-3390-jmse14131214/abstract.md) |
+| 2026 | [A continuous implicit neural representation framework with gradient regularization for sea surface height reconstruction from satellite altimetry](https://doi.org/10.5194/gmd-19-7349-2026) | Geoscientific model development | 数据同化与状态重建 | 海表高度与海平面 | [笔记](./2026/doi-10-5194-gmd-19-7349-2026/abstract.md) |
 | 2026 | [Large-Ensemble Simulations Reveal Links Between Atmospheric Blocking Frequency and Sea Surface Temperature Variability](https://arxiv.org/abs/2602.05083) | arXiv | 海洋预报与模拟 | 海表温度与上层海洋 / 环流、流场与涡旋 | [笔记](./2026/2602.05083/abstract.md) |
 | 2026 | [Data Driven Air Entrainment Velocity Parameterization by Breaking Waves](https://arxiv.org/abs/2602.04067) | arXiv | 海洋预报与模拟 | 海浪与潮汐 | [笔记](./2026/2602.04067/abstract.md) |
 | 2026 | [Explore the Ideology of Deep Learning in ENSO Forecasts](https://arxiv.org/abs/2601.02050) | arXiv | 海洋预报与模拟 | ENSO 与气候变率 | [笔记](./2026/2601.02050/abstract.md) |
@@ -287,10 +305,11 @@
 
 ## 其他数值与机器学习方法
 
-> 插值、核方法、聚类及未单列的数值学习方法，共 1 篇。
+> 插值、核方法、聚类及未单列的数值学习方法，共 2 篇。
 
 | 年份 | 论文 | Venue | 主任务 | 主要应用 | 笔记 |
 |------|------|-------|--------|----------|------|
+| 2026 | [A continuous implicit neural representation framework with gradient regularization for sea surface height reconstruction from satellite altimetry](https://doi.org/10.5194/gmd-19-7349-2026) | Geoscientific model development | 数据同化与状态重建 | 海表高度与海平面 | [笔记](./2026/doi-10-5194-gmd-19-7349-2026/abstract.md) |
 | 2019 | [A Fast Tunable Blurring Algorithm for Scattered Data](https://arxiv.org/abs/1906.06722) | SIAM Journal on Scientific Computing | 数据同化与状态重建 | 通用海洋建模与观测 | [笔记](./2019/1906.06722/abstract.md) |
 
 ---

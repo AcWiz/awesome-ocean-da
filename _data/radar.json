@@ -743,67 +743,6 @@
     }
   },
   {
-    "arxiv": "",
-    "doi": "10.3390/atmos17121206",
-    "title": "Recovering Unobserved Ocean States from Atmospheric Observations with Latent Strongly Coupled Data Assimilation",
-    "authors": [
-      "Yi Li",
-      "Hao Liu",
-      "Shouwen Zhang",
-      "Feng Pan"
-    ],
-    "published_date": "2026-12-05",
-    "paper_url": "https://doi.org/10.3390/atmos17121206",
-    "source": "OpenAlex",
-    "venue": "Atmosphere",
-    "task": "assimilation",
-    "methods": [
-      "assimilation-methods"
-    ],
-    "applications": [
-      "enso-climate"
-    ],
-    "score": 24,
-    "signals": [
-      "ocean:ocean",
-      "ocean:oceanic",
-      "ocean:ocean model",
-      "ai:neural network",
-      "ai:neural",
-      "assimilation:data assimilation",
-      "assimilation:enkf",
-      "task:prediction",
-      "task:simulation",
-      "title-bonus:2"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/assimilation"
-    ],
-    "analysis": {
-      "summary": "针对海气时间尺度差异及海洋观测稀疏，潜空间强耦合同化利用大气观测历史改善未观测海洋状态估计。",
-      "method": "用神经网络编码器将模型状态和大气观测历史映射到共同潜空间，并在概念海气模型中开展集合分析与观测系统模拟试验。",
-      "evidence": "强反馈下WCDA和物理空间SCDA技巧下降；LSCDA对慢、上层海洋状态的异常相关约0.76和0.74，优于LACC的0.69和0.13–0.24。",
-      "limit": "仅以概念海气模型为受控试验平台，摘要未说明真实观测或业务系统验证。",
-      "task": "assimilation",
-      "methods": [
-        "assimilation-methods",
-        "general-neural-learning"
-      ],
-      "applications": [
-        "cross-domain",
-        "general-ocean"
-      ],
-      "model": "MiniMax-M4"
-    },
-    "priority": {
-      "score": 98,
-      "reason": "强耦合同化由大气观测反演未观测海洋状态",
-      "model": "MiniMax-M4",
-      "basis": "标题与摘要解读"
-    }
-  },
-  {
     "arxiv": "2612.07085",
     "doi": "10.48550/arxiv.2612.07085",
     "title": "Forecasting Global Ocean Eddies with Physics-Informed Deep Learning",
@@ -2278,70 +2217,6 @@
     }
   },
   {
-    "arxiv": "",
-    "doi": "10.22541/essoar.15011822/v1",
-    "title": "Reconstructing the Global Ocean from the Historical Observing Record with Generative Data Assimilation",
-    "authors": [
-      "Andrei Medvedev",
-      "Vincent T. Cooper",
-      "Georgy E. Manucharyan"
-    ],
-    "published_date": "2026-11-06",
-    "paper_url": "https://doi.org/10.22541/essoar.15011822/v1",
-    "source": "OpenAlex",
-    "venue": "ESS Open Archive",
-    "task": "assimilation",
-    "methods": [
-      "assimilation-methods",
-      "generative-probabilistic"
-    ],
-    "applications": [
-      "sst",
-      "ssh",
-      "enso-climate",
-      "global-climate",
-      "cryosphere-deep-ocean"
-    ],
-    "score": 21,
-    "signals": [
-      "ocean:ocean",
-      "ocean:sea surface",
-      "ocean:sea-surface",
-      "ai:diffusion model",
-      "assimilation:data assimilation",
-      "task:reconstructing",
-      "task:reconstruction",
-      "title-bonus:3"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/assimilation"
-    ],
-    "priority": {
-      "score": 98,
-      "reason": "全球历史观测重建并明确采用生成式数据同化",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
-    },
-    "analysis": {
-      "summary": "研究用扩散模型同化历史观测，重建1950—2020年全球海洋，发现上层及部分内部大尺度状态可被约束。",
-      "method": "以MIROC6模拟训练基于得分的扩散模型，条件化海表温度、海平面气压及温盐剖面；不运行GCM，开展完美模式、跨模式和真实重建。",
-      "evidence": "模式试验恢复大尺度上层海洋及若干内部模态；未同化海面高度与高度计中位相关0.41，1990年后热含量与观测产品一致。",
-      "limit": "三组集合均欠离散；观测变稀时趋近先验，跨模式出现热含量、海冰趋势偏差，并漏掉南极海冰下降。",
-      "task": "assimilation",
-      "methods": [
-        "generative-probabilistic",
-        "assimilation-methods"
-      ],
-      "applications": [
-        "global-climate",
-        "sst",
-        "cryosphere-deep-ocean"
-      ],
-      "model": "MiniMax-M4"
-    }
-  },
-  {
     "arxiv": "2611.07969",
     "doi": "",
     "title": "Estimating Vertical Ocean Velocity from Horizontal Currents: Linear and Depth-Conditional Neural-Network Approaches on a High-Resolution Regional Ocean Model",
@@ -2463,66 +2338,6 @@
       "reason": "由海表高度反演流速，直接对应海洋状态估计",
       "model": "MiniMax-M4",
       "basis": "仅标题"
-    }
-  },
-  {
-    "arxiv": "",
-    "doi": "10.1029/2026gl124606",
-    "title": "Specialized SWOT SSH Data Assimilation Improves the Representation of Multiscale Variability in the Ocean Model",
-    "authors": [
-      "Chaojie Zhou",
-      "Wei Wu",
-      "Jungang Yang",
-      "Xinhua Zhao",
-      "Zhanpeng Zhuang"
-    ],
-    "published_date": "2026-11-03",
-    "paper_url": "https://doi.org/10.1029/2026gl124606",
-    "source": "OpenAlex",
-    "venue": "Geophysical Research Letters",
-    "task": "assimilation-forecast",
-    "methods": [
-      "assimilation-methods"
-    ],
-    "applications": [
-      "sst",
-      "ssh"
-    ],
-    "score": 19,
-    "signals": [
-      "ocean:ocean",
-      "ocean:sea surface",
-      "ocean:altimetry",
-      "assimilation:data assimilation",
-      "assimilation:4dvar",
-      "task:forecast",
-      "title-bonus:2"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/assimilation"
-    ],
-    "priority": {
-      "score": 98,
-      "reason": "明确同化SWOT海表高度并改进多尺度变率",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
-    },
-    "analysis": {
-      "summary": "针对有限分辨率区域模式难以同化SWOT短波SSH的问题，构建多尺度4DVAR并改善多尺度变率表示。",
-      "method": "采用两步多尺度4DVAR：先约束大尺度SSH差异，再以较短去相关尺度同化残余信息，并结合SST、Argo和漂流浮标检验。",
-      "evidence": "南海北部试验中，SWOT残差降低，多尺度SSH变率及预报持续性改善；独立观测显示混合层内热偏差减小。",
-      "limit": "结果限于有限分辨率区域模式；摘要未说明其他海区、模式配置及长期预报验证。",
-      "task": "assimilation",
-      "methods": [
-        "assimilation-methods"
-      ],
-      "applications": [
-        "ssh",
-        "regional-coastal",
-        "sst"
-      ],
-      "model": "MiniMax-M4"
     }
   },
   {
@@ -4471,66 +4286,6 @@
     }
   },
   {
-    "arxiv": "",
-    "doi": "10.5194/os-22-2915-2026",
-    "title": "LETKF-based Ocean Research Analysis version 2.0 for a quasi-global domain (LORA-QG): validation and intercomparison with eddy-permitting global ocean reanalysis datasets",
-    "authors": [
-      "Shun Ohishi",
-      "Takemasa Miyoshi",
-      "Misako Kachi"
-    ],
-    "published_date": "2026-09-25",
-    "paper_url": "https://doi.org/10.5194/os-22-2915-2026",
-    "source": "OpenAlex",
-    "venue": "Ocean science",
-    "task": "forecast",
-    "methods": [
-      "assimilation-methods"
-    ],
-    "applications": [
-      "sst",
-      "waves-tides",
-      "circulation-eddies",
-      "regional-coastal",
-      "global-climate"
-    ],
-    "score": 19,
-    "signals": [
-      "ocean:ocean",
-      "ocean:sea surface",
-      "ocean:sea surface temperature",
-      "assimilation:data assimilation",
-      "assimilation:ocean reanalysis",
-      "task:forecasting",
-      "title-bonus:2"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/assimilation"
-    ],
-    "analysis": {
-      "summary": "研究构建准全球涡分辨LETKF海洋再分析LORA-QG，其总体精度在四套比较数据集中居第二。",
-      "method": "采用LETKF构建准全球涡分辨同化系统，自2002年6月生成LORA-QG；验证采用漂流浮标、潮位站和海洋气候站观测。",
-      "evidence": "与GLORYS2V4、ORAS5和C-GLORSv7相比，LORA-QG总体均方根偏差精度居第二，并提供集合不确定度及热量、盐度收支项。",
-      "limit": "热带尤其西热带太平洋有显著暖偏差；混合层盐度松弛可能限制海表盐度；验证观测并非完全独立于GLORYS2V4。",
-      "task": "assimilation",
-      "methods": [
-        "assimilation-methods"
-      ],
-      "applications": [
-        "general-ocean",
-        "sst"
-      ],
-      "model": "MiniMax-M4"
-    },
-    "priority": {
-      "score": 98,
-      "reason": "LETKF海洋同化系统并开展准全球再分析验证",
-      "model": "MiniMax-M4",
-      "basis": "标题及摘要节选"
-    }
-  },
-  {
     "arxiv": "2609.30688",
     "doi": "10.1016/j.oceaneng.2026.127187",
     "title": "On the Limits of Univariate Deep Learning for Significant Wave Height Forecasting",
@@ -4863,65 +4618,6 @@
       "reason": "理想化海洋涡旋中的相干结构数据同化",
       "model": "MiniMax-M4",
       "basis": "仅标题"
-    }
-  },
-  {
-    "arxiv": "",
-    "doi": "10.3390/rs18183221",
-    "title": "Nonlinear Latent-Space Data Assimilation for Sea Surface Height Reconstruction from Sparse Observations",
-    "authors": [
-      "Mengge Zhou",
-      "Xiaoqun Cao",
-      "Yan Chen",
-      "Xiaoyong Li"
-    ],
-    "published_date": "2026-09-19",
-    "paper_url": "https://doi.org/10.3390/rs18183221",
-    "source": "OpenAlex",
-    "venue": "Remote Sensing",
-    "task": "assimilation",
-    "methods": [
-      "assimilation-methods"
-    ],
-    "applications": [
-      "ssh"
-    ],
-    "score": 19,
-    "signals": [
-      "ocean:ocean",
-      "ocean:sea surface",
-      "ocean:sea surface height",
-      "assimilation:data assimilation",
-      "assimilation:4dvarnet",
-      "task:reconstruction",
-      "title-bonus:3"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/surface"
-    ],
-    "priority": {
-      "score": 99,
-      "reason": "潜空间同化并由稀疏观测重建海表高度",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
-    },
-    "analysis": {
-      "summary": "提出潜空间局地加权集合变换卡尔曼滤波，用于由稀疏观测重建多尺度海表高度，并提高非线性后验估计精度。",
-      "method": "卷积自编码器将SSH场映射为空间潜张量，分块进行非线性集合分析，并通过物理空间观测算子评估解码场似然。",
-      "evidence": "在Lorenz-63及吕宋海峡实验中，较局地粒子滤波改善边缘分布与低概率状态恢复；较4DVarNet-SSH的RMSE降低3.4%–12.6%。",
-      "limit": "摘要未说明该方法在其他海区、其他观测类型或更大规模系统上的泛化验证。",
-      "task": "assimilation",
-      "methods": [
-        "assimilation-methods",
-        "convolutional-encoders"
-      ],
-      "applications": [
-        "ssh",
-        "regional-coastal",
-        "cross-domain"
-      ],
-      "model": "MiniMax-M4"
     }
   },
   {
@@ -5387,70 +5083,6 @@
       "reason": "区域海洋模拟器评估，属直接海洋预报",
       "model": "MiniMax-M4",
       "basis": "仅标题"
-    }
-  },
-  {
-    "arxiv": "",
-    "doi": "10.21203/rs.3.rs-10699873/v1",
-    "title": "Variational multivariate data assimilation improves sea-ice analysis and forecasting",
-    "authors": [
-      "Vasily Ivanov",
-      "Liubov Antiufrieva",
-      "Vladimir Vanovskiy",
-      "Evgeny Vladimirovich Burnaev"
-    ],
-    "published_date": "2026-09-03",
-    "paper_url": "https://doi.org/10.21203/rs.3.rs-10699873/v1",
-    "source": "OpenAlex",
-    "venue": "Research Square",
-    "task": "assimilation-forecast",
-    "methods": [
-      "assimilation-methods",
-      "generative-probabilistic"
-    ],
-    "applications": [
-      "regional-coastal",
-      "cryosphere-deep-ocean"
-    ],
-    "score": 23,
-    "signals": [
-      "ocean:ocean",
-      "ocean:ocean model",
-      "ocean:sea ice",
-      "ai:neural",
-      "assimilation:data assimilation",
-      "assimilation:3d-var",
-      "assimilation:state estimation",
-      "task:forecast",
-      "task:forecasting",
-      "task:modeling",
-      "title-bonus:3"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/coastal"
-    ],
-    "analysis": {
-      "summary": "提出VAE-MDA联合同化海冰相关多变量，仅用稀疏轨道观测降低海冰浓度误差，并改善72小时预报技巧。",
-      "method": "共享VAE联合处理多物理场，同化沿SRAL轨道采样的AMSR2海冰浓度；背景为NEMO/SI3，并作有物理边界的上层海洋重启调整。",
-      "evidence": "同化稀疏轨道观测后，海冰浓度相对密集AMSR2和稀疏SRAL条件AMSR2验证目标的误差均降低；加入上层海洋调整显著提升72小时预报技巧。",
-      "limit": "摘要未说明误差幅度、与3D-VAR的定量比较、区域外验证及更长时效预报。",
-      "task": "assimilation-forecast",
-      "methods": [
-        "assimilation-methods",
-        "generative-probabilistic"
-      ],
-      "applications": [
-        "cryosphere-deep-ocean",
-        "regional-coastal"
-      ],
-      "model": "MiniMax-M4"
-    },
-    "priority": {
-      "score": 98,
-      "reason": "稀疏轨道观测联合同化并改善海冰预报",
-      "model": "MiniMax-M4",
-      "basis": "标题与摘要解读"
     }
   },
   {
@@ -6873,49 +6505,6 @@
     }
   },
   {
-    "arxiv": "",
-    "doi": "10.5194/gmd-19-7349-2026",
-    "title": "A continuous implicit neural representation framework with gradient regularization for sea surface height reconstruction from satellite altimetry",
-    "authors": [
-      "Dongshuang Li",
-      "L. Pan",
-      "Zhaoyuan Yu",
-      "Linwang Yuan"
-    ],
-    "published_date": "2026-08-07",
-    "paper_url": "https://doi.org/10.5194/gmd-19-7349-2026",
-    "source": "OpenAlex",
-    "venue": "Geoscientific model development",
-    "task": "assimilation",
-    "methods": [
-      "other-methods"
-    ],
-    "applications": [
-      "ssh",
-      "circulation-eddies"
-    ],
-    "score": 19,
-    "signals": [
-      "ocean:oceanographic",
-      "ocean:sea surface",
-      "ocean:altimetry",
-      "ai:neural",
-      "assimilation:data assimilation",
-      "task:reconstruction",
-      "title-bonus:3"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/surface"
-    ],
-    "priority": {
-      "score": 97,
-      "reason": "卫星高度计稀疏观测的SSH神经重建",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
-    }
-  },
-  {
     "arxiv": "2608.10003",
     "doi": "",
     "title": "Remote Sensing-Based Hybrid Statistical and Machine Learning Ensemble Modeling of Yellowfin Tuna Catch in the Western Equatorial Indian Ocean",
@@ -6954,74 +6543,6 @@
       "reason": "用于金枪鱼渔获预测，非海洋状态同化",
       "model": "MiniMax-M4",
       "basis": "仅标题"
-    }
-  },
-  {
-    "arxiv": "",
-    "doi": "10.1109/lsens.2026.3721340",
-    "title": "A Variationally Constrained Attention Model for Sea Surface Height Reconstruction With Multisource Observations",
-    "authors": [
-      "Xuerong Cui",
-      "Yuanhao Fang",
-      "Juan Li",
-      "Yu Zhang",
-      "Lei Li",
-      "Bin Jiang"
-    ],
-    "published_date": "2026-08-06",
-    "paper_url": "https://doi.org/10.1109/lsens.2026.3721340",
-    "source": "OpenAlex",
-    "venue": "IEEE Sensors Letters",
-    "task": "assimilation",
-    "methods": [
-      "assimilation-methods",
-      "physics-informed",
-      "sequence-models",
-      "convolutional-encoders"
-    ],
-    "applications": [
-      "ssh",
-      "regional-coastal"
-    ],
-    "score": 26,
-    "signals": [
-      "ocean:ocean",
-      "ocean:oceanic",
-      "ocean:sea surface",
-      "ai:deep learning",
-      "ai:neural networks",
-      "ai:neural",
-      "assimilation:data assimilation",
-      "assimilation:4dvar",
-      "task:reconstruction",
-      "title-bonus:2"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/surface"
-    ],
-    "analysis": {
-      "summary": "针对稀疏卫星观测下高分辨率SSH重建难题，提出物理约束4DVar Attention并联合多源观测，提升重建精度与时空连续性。",
-      "method": "基于4DVar，以神经网络近似梯度更新，联合卫星高度计和PIES观测，并用双尺度U-Net与Vision Transformer建模时空依赖。",
-      "evidence": "墨西哥湾实验显示，该模型在重建精度和时空连续性上优于多种代表方法，加入PIES显著提高重建SSH场分辨率。",
-      "limit": "摘要仅报告墨西哥湾实验，未验证在更广海域的适用性。",
-      "task": "assimilation",
-      "methods": [
-        "assimilation-methods",
-        "physics-informed",
-        "sequence-models"
-      ],
-      "applications": [
-        "ssh",
-        "regional-coastal"
-      ],
-      "model": "MiniMax-M4"
-    },
-    "priority": {
-      "score": 98,
-      "reason": "物理约束4DVar注意力融合多源观测重建SSH",
-      "model": "MiniMax-M4",
-      "basis": "标题与摘要解读"
     }
   },
   {
@@ -7209,69 +6730,6 @@
       "reason": "全球海洋预报大模型，主题直接相关",
       "model": "MiniMax-M4",
       "basis": "仅标题"
-    }
-  },
-  {
-    "arxiv": "",
-    "doi": "10.1029/2025ms005679",
-    "title": "Data Driven Reconstruction of Upper Ocean Profiles for Improved State Estimation in the Philippine Sea",
-    "authors": [
-      "Guangpeng Liu",
-      "Brian Powell"
-    ],
-    "published_date": "2026-08-01",
-    "paper_url": "https://doi.org/10.1029/2025ms005679",
-    "source": "OpenAlex",
-    "venue": "Journal of Advances in Modeling Earth Systems",
-    "task": "assimilation",
-    "methods": [
-      "assimilation-methods"
-    ],
-    "applications": [
-      "sst",
-      "ssh",
-      "regional-coastal",
-      "cryosphere-deep-ocean"
-    ],
-    "score": 29,
-    "signals": [
-      "ocean:ocean",
-      "ocean:sea surface",
-      "ocean:ocean model",
-      "ai:neural network",
-      "ai:neural",
-      "ai:data driven",
-      "assimilation:data assimilation",
-      "assimilation:state estimation",
-      "task:forecast",
-      "task:reconstruction",
-      "title-bonus:4"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/assimilation"
-    ],
-    "analysis": {
-      "summary": "利用卫星SSH和SST异常重建菲律宾海上层温盐剖面，并同化以改善区域海洋状态估计。",
-      "method": "以17年Argo配对资料训练自注意力网络，生成2010年650米内逐日剖面，并用4D-Var同化至区域模式。",
-      "evidence": "摘要称引入合成剖面后，温盐、SSH和水平流速总体改善，150–600米分析与预报误差显著降低。",
-      "limit": "摘要未说明误差幅度、独立观测验证、跨区域泛化及不确定性评估。",
-      "task": "assimilation-forecast",
-      "methods": [
-        "sequence-models",
-        "assimilation-methods"
-      ],
-      "applications": [
-        "sst",
-        "regional-coastal"
-      ],
-      "model": "MiniMax-M4"
-    },
-    "priority": {
-      "score": 97,
-      "reason": "重建上层温盐剖面并同化以改善状态估计",
-      "model": "MiniMax-M4",
-      "basis": "标题与摘要解读"
     }
   },
   {
@@ -8251,53 +7709,6 @@
     "priority": {
       "score": 18,
       "reason": "土壤湿度产品与陆面同化，非海洋",
-      "model": "MiniMax-M4",
-      "basis": "仅标题"
-    }
-  },
-  {
-    "arxiv": "",
-    "doi": "10.3390/jmse14131214",
-    "title": "Three-Dimensional Thermohaline Field Forecast Using a Numerical Model Assimilating AI-Reconstructed Parameters in the Western Indian Ocean",
-    "authors": [
-      "Qi Yang",
-      "Dianjun Zhang",
-      "Jun Wang",
-      "Ruixue Xia",
-      "Xuefeng Zhang"
-    ],
-    "published_date": "2026-06-30",
-    "paper_url": "https://doi.org/10.3390/jmse14131214",
-    "source": "OpenAlex",
-    "venue": "Journal of Marine Science and Engineering",
-    "task": "forecast",
-    "methods": [
-      "assimilation-methods"
-    ],
-    "applications": [
-      "regional-coastal",
-      "global-climate",
-      "cryosphere-deep-ocean"
-    ],
-    "score": 20,
-    "signals": [
-      "ocean:ocean",
-      "ocean:sea surface",
-      "ocean:ocean model",
-      "assimilation:data assimilation",
-      "assimilation:3dvar",
-      "task:forecast",
-      "task:forecasting",
-      "task:forecasts",
-      "title-bonus:2"
-    ],
-    "review_status": "pending",
-    "queries": [
-      "OpenAlex/forecast"
-    ],
-    "priority": {
-      "score": 97,
-      "reason": "同化AI重建参数开展三维温盐预报",
       "model": "MiniMax-M4",
       "basis": "仅标题"
     }

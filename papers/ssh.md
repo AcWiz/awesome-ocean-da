@@ -1,11 +1,15 @@
 # 海表高度 (SSH) 论文列表
 
-> 收录 AI/深度学习 + 海表高度 (SSH) 相关论文，共 9 篇。
+> 收录 AI/深度学习 + 海表高度 (SSH) 相关论文，共 13 篇。
 
 ---
 
 | 年份 | 论文 | arXiv | Venue | 方法标签 | 应用 | 总结 |
 |------|------|-------|-------|----------|------|------|
+| 2026 | [Specialized SWOT SSH Data Assimilation Improves the Representation of Multiscale Variability in the Ocean Model](https://doi.org/10.1029/2026gl124606) | — | Geophysical Research Letters | assimilation-methods | ssh, regional-coastal, sst | [总结](./2026/doi-10-1029-2026gl124606/abstract.md) |
+| 2026 | [A Variationally Constrained Attention Model for Sea Surface Height Reconstruction With Multisource Observations](https://doi.org/10.1109/lsens.2026.3721340) | — | IEEE Sensors Letters | assimilation-methods, physics-informed, sequence-models | ssh, regional-coastal | [总结](./2026/doi-10-1109-lsens-2026-3721340/abstract.md) |
+| 2026 | [Nonlinear Latent-Space Data Assimilation for Sea Surface Height Reconstruction from Sparse Observations](https://doi.org/10.3390/rs18183221) | — | Remote Sensing | assimilation-methods, convolutional-encoders | ssh, regional-coastal, cross-domain | [总结](./2026/doi-10-3390-rs18183221/abstract.md) |
+| 2026 | [A continuous implicit neural representation framework with gradient regularization for sea surface height reconstruction from satellite altimetry](https://doi.org/10.5194/gmd-19-7349-2026) | — | Geoscientific model development | general-neural-learning, other-methods | ssh | [总结](./2026/doi-10-5194-gmd-19-7349-2026/abstract.md) |
 | 2025 | [Neural ocean forecasting from sparse satellite-derived observations: a case-study for SSH dynamics and altimetry data](https://arxiv.org/abs/2512.22152) | [2512.22152](https://arxiv.org/abs/2512.22152) | arXiv | U-Net, 4DVarNet, satellite-altimetry, SSH-forecasting, end-to-end-learning | sea-surface-height, ocean-circulation, nadir-altimeters, GLO12, ocean-forecasting | [总结](./2025/2512.22152/abstract.md) |
 | 2025 | [NeuralOGCM: Differentiable Ocean Modeling with Learnable Physics](https://arxiv.org/abs/2512.11525) | [2512.11525](https://arxiv.org/abs/2512.11525) | NeurIPS | differentiable-physics, hybrid-model, neural-network-corrector, ocean-GCM, end-to-end-training | global-ocean, sea-temperature, sea-salinity, ocean-currents, sea-surface-height | [总结](./2025/2512.11525/abstract.md) |
 | 2025 | [GTS_Forecaster: a novel deep learning based geodetic time series forecasting toolbox with python](https://arxiv.org/abs/2509.10560) | [2509.10560](https://arxiv.org/abs/2509.10560) | arXiv | Deep-Learning, Graph-Neural-Networks, Time-Series-Forecasting, KAN, GNN-GRU, Reinforcement-Learning, Gap-filling | Geodetic-Time-Series, GNSS, Sea-Surface-Height, Tide-Gauge, Hazard-Mitigation | [总结](./2025/2509.10560/abstract.md) |
