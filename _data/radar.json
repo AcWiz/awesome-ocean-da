@@ -781,9 +781,25 @@
     ],
     "priority": {
       "score": 72,
-      "reason": "海冰预报与北极航运，属较窄海洋应用",
+      "reason": "海冰预报属较窄应用，含遥感融合但非数据同化",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "综述人工智能在海冰预报和北极航运中的技术、运行与应用潜力，并讨论其优势、挑战及未来方向。",
+      "method": "梳理MODIS、AMSR2、Sentinel-1和CryoSat-2数据、预处理、多模态融合及LSTM、CNN、ConvLSTM和Transformer。",
+      "evidence": "摘要称这些AI方法比传统模型更能准确表征海冰时空动态，但未提供具体比较实验或量化结果。",
+      "limit": "指出数据缺口、模型透明度、环境风险伦理和原住民排斥；摘要未说明量化验证。",
+      "task": "foundations",
+      "methods": [
+        "sequence-models",
+        "convolutional-encoders"
+      ],
+      "applications": [
+        "cryosphere-deep-ocean",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -821,10 +837,25 @@
       "arXiv/assimilation"
     ],
     "priority": {
-      "score": 77,
-      "reason": "通用长程同化采样，未体现海洋对象",
+      "score": 82,
+      "reason": "通用长程同化方法，明确面向海洋状态估计",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "提出GiBBS，将短时域生成模型组合用于长程数据同化，并在一定假设下证明其收敛。",
+      "method": "基于Gibbs采样与图模型，迭代组合马尔可夫局部生成模型，并在三个动力系统上测试。",
+      "evidence": "在OU、Kuramoto-Sivashinsky和湍流Navier-Stokes系统上，1至16轮内均显著优于初始猜测。",
+      "limit": "摘要未说明收敛假设细节及实际海洋或业务同化验证。",
+      "task": "assimilation",
+      "methods": [
+        "assimilation-methods",
+        "generative-probabilistic"
+      ],
+      "applications": [
+        "cross-domain"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -868,10 +899,27 @@
       "arXiv/forecast"
     ],
     "priority": {
-      "score": 88,
-      "reason": "海洋边界预报结合动力与AI季节预测",
+      "score": 68,
+      "reason": "以海温海冰边界驱动大气降水预测，海洋仅间接参与",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究用预报演变的海温与海冰边界驱动混合动力—AI大气模型，提升季节降水预测。",
+      "method": "以再分析气候态叠加预报海表温度和海冰异常驱动NeuralGCM，并开展季节性回报试验。",
+      "evidence": "演变强迫较持续性改善环流和降水；精度总体近SEAS5、校准更好，但区域结果不一。",
+      "limit": "摘要未说明明确局限；与SEAS5的比较因区域而异，诊断属探索性。",
+      "task": "forecast",
+      "methods": [
+        "physics-informed",
+        "general-neural-learning"
+      ],
+      "applications": [
+        "atmosphere-weather",
+        "sst",
+        "cryosphere-deep-ocean"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -911,10 +959,24 @@
       "arXiv/coastal"
     ],
     "priority": {
-      "score": 80,
-      "reason": "生成式AI增强海冰记录，属状态重建但同化不明",
+      "score": 84,
+      "reason": "生成式AI重建历史海冰卫星记录，属遥感降尺度",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究利用条件生成式机器学习，将历史SSM/I亮温重建为AMSR样高分辨率记录，并发现重建海冰范围小于既有记录。",
+      "method": "利用1987年以来的历史SSM/I观测，以条件生成式机器学习重建AMSR样多频高分辨率亮温，并以集合表征不确定性。",
+      "evidence": "模型重现了现代卫星观测的精细空间结构；重建海冰范围小于现有记录，且记录可追溯至1987年。",
+      "limit": "摘要未说明验证设计、定量误差及海冰范围差异的成因。",
+      "task": "assimilation",
+      "methods": [
+        "generative-probabilistic"
+      ],
+      "applications": [
+        "cryosphere-deep-ocean"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -956,10 +1018,10 @@
       "OpenAlex/forecast"
     ],
     "priority": {
-      "score": 38,
-      "reason": "海洋遥相关仅用于约旦降雪预测",
+      "score": 28,
+      "reason": "仅借海洋遥相关指数预测降雪，研究对象非海洋",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1003,10 +1065,10 @@
       "OpenAlex/surface"
     ],
     "priority": {
-      "score": 83,
-      "reason": "直接评估ENSO对南海SST预测技巧的影响",
+      "score": 86,
+      "reason": "深度学习直接预测南海海温，并分析ENSO作用",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1046,10 +1108,10 @@
       "arXiv/coastal"
     ],
     "priority": {
-      "score": 67,
-      "reason": "飓风致海岸洪水模拟，属较窄海洋应用",
+      "score": 68,
+      "reason": "飓风海岸洪水模拟器，属风暴潮窄应用",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1100,10 +1162,10 @@
       "arXiv/assimilation"
     ],
     "priority": {
-      "score": 80,
-      "reason": "通用潜空间同化与偏差订正，未指明海洋",
+      "score": 97,
+      "reason": "扩散模型在海洋潜空间同化稀疏卫星观测并纠偏",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1142,10 +1204,10 @@
       "arXiv/forecast"
     ],
     "priority": {
-      "score": 92,
-      "reason": "海洋波浪场稀疏探测重建，正中稀疏重建",
+      "score": 91,
+      "reason": "EnKF融合稀疏探头重建海浪场，属直接状态估计",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1192,10 +1254,10 @@
       "OpenAlex/surface"
     ],
     "priority": {
-      "score": 84,
-      "reason": "海表温度预测模型，属直接海洋预报",
+      "score": 86,
+      "reason": "物理启发神经网络直接预测海温多尺度演化",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1236,9 +1298,9 @@
     ],
     "priority": {
       "score": 79,
-      "reason": "通用窗口4D-Var框架，具同化方法相关性",
+      "reason": "通用4D-Var与降阶模型结合，未见明确海洋应用",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1279,10 +1341,10 @@
       "OpenAlex/surface"
     ],
     "priority": {
-      "score": 72,
-      "reason": "亚得里亚海高频海平面预测，应用较窄",
+      "score": 70,
+      "reason": "深度学习预测亚得里亚海高频水位振荡，属窄应用",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -8026,6 +8088,23 @@
       "reason": "物理信息Koopman用于热带太平洋与ENSO预测",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "研究热带太平洋SST变率的动力学结构及ENSO可预报性，发现残差约束的Koopman骨架兼具解释与预测能力。",
+      "method": "结合核扩展动态模态分解、残差最小化与伪谱分析，以Koopman特征值关系作物理一致性检验，并分析ERA5和HadISST SST异常。",
+      "evidence": "识别出19个跨产品与抽样实现持续存在的稳健频率；骨架重建较多Nino3.4方差，8—18个月提前期预测增益最大。",
+      "limit": "摘要未说明明确局限；预测技巧指标、基线比较及独立验证信息缺失。",
+      "task": "forecast",
+      "methods": [
+        "koopman-rom",
+        "physics-informed",
+        "other-methods"
+      ],
+      "applications": [
+        "enso-climate",
+        "sst"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -8122,6 +8201,23 @@
       "reason": "面向连续海洋时空预报的直接方法研究",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "KFTD用于连续海洋时空预报，在四个海洋数据集上降低预测误差并提升计算效率。",
+      "method": "先以Koopman线性映射和傅里叶分析进行任意子步连续插值，再用轻量残差网络预测，并以DPP损失施加PDE约束。",
+      "evidence": "四个海洋数据集上MSE平均降低5.6%，SST最高降低12.7%；较MCVD效率提高76.25%，摘要另称计算加速4倍。",
+      "limit": "摘要未说明数据集构成、PDE约束具体形式及跨场景泛化验证。",
+      "task": "forecast",
+      "methods": [
+        "koopman-rom",
+        "physics-informed",
+        "general-neural-learning"
+      ],
+      "applications": [
+        "sst",
+        "general-ocean"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -8170,6 +8266,21 @@
       "reason": "全球海浪参数预测，属海浪窄应用",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "研究利用多参数海气数据预测全球有效波高和主波向，整体表现良好，但近岸极端波高存在低估。",
+      "method": "采用CNN提取空间特征、LSTM建模时间依赖，输入2020—2024年ERA5的10米风分量、海表温度、海平面气压和测深数据。",
+      "evidence": "SWH相关系数为0.909–0.938、RMSE为0.549–0.552 m；54个NDBC浮标验证得SWH r=0.932、PWD r=0.889。",
+      "limit": "近岸极端波高存在系统性低估；与传统数值模型的定量比较摘要未说明。",
+      "task": "forecast",
+      "methods": [
+        "convolutional-encoders",
+        "sequence-models"
+      ],
+      "applications": [
+        "waves-tides"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -8216,6 +8327,22 @@
       "reason": "多变量海气数据预测ENSO，关联较间接",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "研究评估多种机器学习模型利用海气多变量预测ENSO，发现1D-CNN和LSTM优于传统方法。",
+      "method": "以1980—2023年温度、风、热含量等海气变量，比较随机森林、梯度提升、支持向量回归、XGBoost、LSTM和1D-CNN。",
+      "evidence": "模型用于预测Niño 3.4和Niño 4指数；1D-CNN与LSTM优于传统方法，Niño 3.4 SST、温跃层深度和海洋热含量最显著。",
+      "limit": "摘要未说明预测提前期、验证方案及模型泛化能力。",
+      "task": "forecast",
+      "methods": [
+        "sequence-models",
+        "convolutional-encoders",
+        "other-methods"
+      ],
+      "applications": [
+        "enso-climate"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
