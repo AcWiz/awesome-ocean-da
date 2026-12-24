@@ -8,12 +8,12 @@
 
 ## 最新发现
 
-arXiv 与 OpenAlex 自动筛选，**258** 篇待审核，含 **25** 篇 AI 摘要解读。以下内容不计入正式馆藏。
+arXiv 与 OpenAlex 自动筛选，**260** 篇待审核，含 **33** 篇 AI 摘要解读。以下内容不计入正式馆藏。
 
+- 2026-12-22 · [Multi-scale oceanic Niño index forecasting integrating ensemble empirical mode decomposition and bidirectional LSTM with attention](https://doi.org/10.3389/fclim.2026.1958987)
+- 2026-12-22 · [Generative sea ice forecasting with data-driven weather ensembles](https://arxiv.org/abs/2612.37961)
 - 2026-12-21 · [PREDICTION OF SIGNIFICANT WAVE HEIGHT IN THE WESTERN PACIFIC OCEAN USING TRANSFORMER MODEL](https://doi.org/10.9753/icce.v39.waves.82)
 - 2026-12-21 · [Uncertainty-aware prediction of breaking wave height: A comparative study of neural networks and deep ensembles](https://doi.org/10.1016/j.oceaneng.2026.130331)
-- 2026-12-17 · [Four-dimensional North Pacific variability and regional impacts from a high-resolution ocean reanalysis](https://arxiv.org/abs/2612.29575)
-- 2026-12-14 · [ExtremeOceanBench: Benchmarking Global Ocean Forecasting Models Under Extreme Events](https://arxiv.org/abs/2612.26048)
 
 [浏览全部候选与 AI 解读 →](https://acwiz.github.io/awesome-ocean-da/#radar)
 

@@ -1,6 +1,125 @@
 [
   {
     "arxiv": "",
+    "doi": "10.3389/fclim.2026.1958987",
+    "title": "Multi-scale oceanic Niño index forecasting integrating ensemble empirical mode decomposition and bidirectional LSTM with attention",
+    "authors": [
+      "Sneha Baskaran",
+      "Malathi Venkatesan",
+      "Ezhilmaran Devarasan"
+    ],
+    "published_date": "2026-12-22",
+    "paper_url": "https://doi.org/10.3389/fclim.2026.1958987",
+    "source": "OpenAlex",
+    "venue": "Frontiers in Climate",
+    "task": "forecast",
+    "methods": [
+      "sequence-models"
+    ],
+    "applications": [
+      "enso-climate"
+    ],
+    "score": 21,
+    "signals": [
+      "ocean:oceanic",
+      "ocean:enso",
+      "ocean:el niño",
+      "ai:lstm",
+      "ai:data-driven",
+      "ai:data driven",
+      "task:forecast",
+      "task:forecasting",
+      "task:prediction",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/forecast"
+    ],
+    "analysis": {
+      "summary": "研究提出EEMD结合双向LSTM与加性注意力的框架，用于多尺度ONI短期预测，并报告其精度优于对比变体。",
+      "method": "先以EEMD将ONI时间序列分解为多个本征模态函数，再用BiLSTM–AAM分别建模并合并预测；与RAW、EMD、CEEMDAN和VMD变体比较。",
+      "evidence": "在RAW、EMD、CEEMDAN及VMD变体中，该模型误差最低，R²、NSE和OI最高；MAE为0.1535、R²为0.9775。",
+      "limit": "残差自相关表明部分时间依赖仍未解释；摘要未说明KGE结果及外部验证。",
+      "task": "forecast",
+      "methods": [
+        "sequence-models",
+        "other-methods"
+      ],
+      "applications": [
+        "enso-climate"
+      ],
+      "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 78,
+      "reason": "ENSO海洋指数预测，属直接气候海洋预报",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
+  },
+  {
+    "arxiv": "2612.37961",
+    "doi": "",
+    "title": "Generative sea ice forecasting with data-driven weather ensembles",
+    "authors": [
+      "Andrew McDonald",
+      "Jonathan Smith",
+      "J. Scott Hosking",
+      "Andrew Fleming",
+      "Richard E. Turner"
+    ],
+    "published_date": "2026-12-22",
+    "paper_url": "https://arxiv.org/abs/2612.37961",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "forecast",
+    "methods": [
+      "generative-probabilistic"
+    ],
+    "applications": [
+      "global-climate",
+      "cryosphere-deep-ocean"
+    ],
+    "score": 17,
+    "signals": [
+      "ocean:sea ice",
+      "ai:machine learning",
+      "ai:data-driven",
+      "ai:data driven",
+      "task:forecast",
+      "task:forecasting",
+      "task:forecasts",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/coastal"
+    ],
+    "analysis": {
+      "summary": "Nilas结合生成式流匹配与AI天气集合，生成15天高分辨率海冰浓度集合预报，并在巴伦支海和威德尔海降低预报误差。",
+      "method": "采用生成式流匹配，以二十年卫星海冰观测和大气再分析训练；推理时由AI天气集合驱动，输出16成员、6.25公里逐日15天预报。",
+      "evidence": "对训练所用卫星反演，CRPS较业务系统低29%—57%；巴伦支海独立冰图验证优于所有物理系统，成员第10天保留88%观测冰缘长度。",
+      "limit": "卫星验证使用训练同源反演；独立冰图验证仅报告巴伦支海，摘要未说明威德尔海结果。",
+      "task": "forecast",
+      "methods": [
+        "generative-probabilistic"
+      ],
+      "applications": [
+        "cryosphere-deep-ocean",
+        "cross-domain"
+      ],
+      "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 82,
+      "reason": "生成式海冰集合预报，属直接海洋预报",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
+  },
+  {
+    "arxiv": "",
     "doi": "10.9753/icce.v39.waves.82",
     "title": "PREDICTION OF SIGNIFICANT WAVE HEIGHT IN THE WESTERN PACIFIC OCEAN USING TRANSFORMER MODEL",
     "authors": [
@@ -1022,6 +1141,21 @@
       "reason": "仅借海洋遥相关指数预测降雪，研究对象非海洋",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究利用大气和海洋遥相关指数提前一个月预测约旦降雪；类比模型在独立测试中检出近半数降雪月。",
+      "method": "采用7项标准化气候振荡指数构建相似性类比模型，以1950—2003年冬季数据训练、2004—2021年数据独立测试。",
+      "evidence": "测试集准确率0.774、精确率0.364、召回率0.444、F1为0.400；准确率略低于气候态基线，但降雪检出能力提高。",
+      "limit": "摘要未说明相似度准则、类别判定阈值、基线具体设置及不确定性评估。",
+      "task": "forecast",
+      "methods": [
+        "other-methods"
+      ],
+      "applications": [
+        "atmosphere-weather",
+        "enso-climate"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -1069,6 +1203,23 @@
       "reason": "深度学习直接预测南海海温，并分析ENSO作用",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究ENSO对南海海表温度预测技巧的影响，发现ENSO海温信号可提升预报精度，暖相贡献更强。",
+      "method": "采用深度学习模型和敏感性分析，考察时间演变、空间分布及ENSO冷暖相位下的预测表现。",
+      "evidence": "ENSO海温信号在4–8个月提前期影响最大，主要贡献于中部、北部南海及越南近海；暖相增强，冷相减弱或转负，风应力作用有限。",
+      "limit": "摘要未说明模型结构、数据时段、样本规模及独立验证信息。",
+      "task": "forecast",
+      "methods": [
+        "general-neural-learning",
+        "other-methods"
+      ],
+      "applications": [
+        "sst",
+        "enso-climate",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -1425,9 +1576,25 @@
     ],
     "priority": {
       "score": 86,
-      "reason": "热带太平洋潜状态建模并用于ENSO预测",
+      "reason": "学习热带太平洋潜状态并开展ENSO预测",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "LatENSO以32维热带太平洋学习状态开展ENSO季节预报，XRO-lat与含远海指数模型相当，FMO亦具竞争力。",
+      "method": "将13个海气场月均值经Swin-transformer自编码器压缩为32维状态，再用XRO-lat和Floquet模态算子预报。",
+      "evidence": "在1981–2024年同数据交叉验证中，对比RO、XRO和DESN，XRO-lat的1–18月ACC为0.673，15–24月最优；FMO为0.619。",
+      "limit": "FMO在3–9个月落后于XRO、DESN及域内XRO，摘要称部分归因于基础预报。",
+      "task": "forecast",
+      "methods": [
+        "sequence-models",
+        "physics-informed",
+        "other-methods"
+      ],
+      "applications": [
+        "enso-climate"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -1473,10 +1640,10 @@
       "arXiv/subsurface"
     ],
     "priority": {
-      "score": 93,
-      "reason": "异构观测端到端预测海冰与上层海洋状态",
+      "score": 98,
+      "reason": "由异构稀疏观测重建状态并端到端预报",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1519,10 +1686,10 @@
       "arXiv/operators"
     ],
     "priority": {
-      "score": 55,
-      "reason": "综述聚焦海洋工程与自主系统，非状态同化",
+      "score": 67,
+      "reason": "海洋工程世界模型综述，仅间接涉及状态预测",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1652,9 +1819,9 @@
     ],
     "priority": {
       "score": 85,
-      "reason": "长时程海洋动力学建模，属直接相关",
+      "reason": "神经网络长时程预测海洋动力学场",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1701,10 +1868,10 @@
       "OpenAlex/assimilation"
     ],
     "priority": {
-      "score": 88,
-      "reason": "高分辨率南海海洋再分析数据集",
+      "score": 95,
+      "reason": "区域高分辨率再分析并同化多源观测",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1751,10 +1918,27 @@
       "arXiv/surface"
     ],
     "priority": {
-      "score": 82,
-      "reason": "聚焦海表温度概率预报与校准",
+      "score": 83,
+      "reason": "概率SST预报，直接面向海洋场预测",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究物理先验应如何融入概率性SST预报；平流扩散约束未可靠提升技巧，预报校准更为关键。",
+      "method": "在孟加拉湾用异方差ConvLSTM比较平流扩散先验注入方式，数据含1982—2024年OISST、GLORYS12流场及同网格合成基准。",
+      "evidence": "软约束无可靠增益，学习流速未恢复参考流；已知流场主要作为输入有益，再分析传输更差，方差校准改善覆盖率与CRPS。",
+      "limit": "未证实平流扩散与平滑惩罚在3%内等价；长时效覆盖率修正会牺牲短时效技巧。",
+      "task": "forecast",
+      "methods": [
+        "physics-informed",
+        "sequence-models",
+        "generative-probabilistic"
+      ],
+      "applications": [
+        "sst",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -1798,9 +1982,9 @@
     ],
     "priority": {
       "score": 68,
-      "reason": "利用多模态高度计改进涡旋识别",
+      "reason": "主任务为涡旋检测，附带SST场重建",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1843,10 +2027,10 @@
       "arXiv/operators"
     ],
     "priority": {
-      "score": 67,
-      "reason": "预测海洋表层碳化学变量，属较窄应用",
+      "score": 91,
+      "reason": "利用稀疏观测概率估计海表ΔpCO2",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1886,10 +2070,10 @@
       "arXiv/coastal"
     ],
     "priority": {
-      "score": 55,
-      "reason": "强化学习用于沿海应急决策，非状态估计",
+      "score": 62,
+      "reason": "风暴潮应急决策，属窄应用且非预报同化",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -1932,10 +2116,10 @@
       "OpenAlex/forecast"
     ],
     "priority": {
-      "score": 88,
-      "reason": "端到端机器学习直接进行全球高分辨率海洋预报",
+      "score": 98,
+      "reason": "由多源观测端到端生成全球海洋预报",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -9179,6 +9363,22 @@
       "reason": "局地海平面上升预测，应用较窄",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "针对喀拉拉海岸海平面上升与洪涝风险，构建CNN-LSTM混合模型；摘要称其可提供可靠的局地预测并识别高风险区。",
+      "method": "CNN提取SST、NDVI和NDWI卫星影像的空间特征，LSTM学习温度、降水、风速和海平面气压的时间依赖，并结合DEM划示洪泛风险。",
+      "evidence": "摘要称模型能提供可靠的局地海平面上升预测，并结合DEM展示Ernakulam高风险洪泛区；未报告基线比较或量化指标。",
+      "limit": "摘要未说明数据时段、样本规模、评价指标、基线比较及独立验证。",
+      "task": "forecast",
+      "methods": [
+        "convolutional-encoders",
+        "sequence-models"
+      ],
+      "applications": [
+        "ssh",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -9524,6 +9724,22 @@
       "reason": "数据驱动预报系统中的海表海洋表示",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "研究扩展AIFS以联合预报大气和表层海洋；近全部受评海洋变量的中期预报技巧较物理模式提升约一天。",
+      "method": "构建组件无关的大气—表层海洋联合机器学习模型，使用针对性数据集，处理陆地缺测、多时间尺度及物理真实性，并用损失缩放引导学习。",
+      "evidence": "评估中期天气、涌浪及热带气旋冷尾流；近全部受评海洋变量的预报技巧较物理模式提升约一天，并对分布外理想初值作物理一致响应。",
+      "limit": "摘要未说明具体局限、样本规模、评估指标及统计显著性。",
+      "task": "forecast",
+      "methods": [
+        "general-neural-learning"
+      ],
+      "applications": [
+        "cross-domain",
+        "atmosphere-weather",
+        "waves-tides"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
