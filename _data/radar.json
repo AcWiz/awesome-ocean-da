@@ -1,5 +1,63 @@
 [
   {
+    "arxiv": "2612.39547",
+    "doi": "",
+    "title": "OcMAE: Ocean Masked Autoencoders for Biogeochemistry Prediction",
+    "authors": [
+      "Zuchuan Li",
+      "Kaishan Song",
+      "Changyou Chen",
+      "Yibin Huang",
+      "Weiyi Tang",
+      "Weilei Wang"
+    ],
+    "published_date": "2026-12-23",
+    "paper_url": "https://arxiv.org/abs/2612.39547",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "forecast",
+    "methods": [
+      "other-methods"
+    ],
+    "applications": [
+      "global-climate",
+      "biogeochemistry"
+    ],
+    "score": 12,
+    "signals": [
+      "ocean:ocean",
+      "ai:machine learning",
+      "task:prediction",
+      "task:predictions",
+      "task:reconstruction",
+      "title-bonus:2"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/forecast"
+    ],
+    "analysis": {
+      "summary": "针对海洋生物地球化学预测中标注数据稀疏问题，提出OcMAE；卫星自监督预训练仅在部分任务上提升表现。",
+      "method": "将2003—2023年卫星观测离散分箱，以掩码重建进行自监督预训练，并关联示踪物输运方程。",
+      "evidence": "在9项任务中，OcMAE在3项上优于RF、XGB和TabPFN；RF、XGB在NPP等任务上更优。",
+      "limit": "摘要未说明具体局限及外部验证；RF、XGB在部分任务仍更优。",
+      "task": "foundations",
+      "methods": [
+        "general-neural-learning"
+      ],
+      "applications": [
+        "biogeochemistry"
+      ],
+      "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 90,
+      "reason": "海洋自监督掩码重建并预测生物地球化学",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
+  },
+  {
     "arxiv": "",
     "doi": "10.3389/fclim.2026.1958987",
     "title": "Multi-scale oceanic Niño index forecasting integrating ensemble empirical mode decomposition and bidirectional LSTM with attention",
@@ -1263,6 +1321,22 @@
       "reason": "飓风海岸洪水模拟器，属风暴潮窄应用",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究以广义分层采样和深度学习快速模拟飓风驱动的社区尺度沿海洪水，未见风暴峰值水位相关系数达0.9935。",
+      "method": "以峰值风速指导水动力模拟采样；卷积自编码器提取空间潜变量，卷积门控循环网络据风暴轨迹和局地风场预测其演变并解码。",
+      "evidence": "在马科岛未见训练的风暴上，预测与模拟峰值水位相关系数为0.9935；生成18小时高分辨率序列平均0.17秒，区域水动力模拟约7小时。",
+      "limit": "仅在马科岛一个社区评估；摘要未说明跨区域泛化及与实测水位对比。",
+      "task": "forecast",
+      "methods": [
+        "convolutional-encoders",
+        "sequence-models",
+        "other-methods"
+      ],
+      "applications": [
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -1359,6 +1433,21 @@
       "reason": "EnKF融合稀疏探头重建海浪场，属直接状态估计",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究利用稀疏探针重建相位解析海浪场；修正色散的线性模型与EnKF在测试条件下兼顾精度和效率。",
+      "method": "将线性波理论及修正色散关系与随机EnKF结合，采用协方差局地化、自适应膨胀和谱滤波，并以HOS-Ocean合成场测试。",
+      "evidence": "周期域与开放边界归一化RMSE为0.0750±0.0035和0.0640±0.0032；修正色散较未修正传播分别降低高陡度误差25.9%和32.1%。",
+      "limit": "仅在合成单向JONSWAP海况下测试；独立预报技巧和场验证仍待证明。",
+      "task": "assimilation",
+      "methods": [
+        "assimilation-methods",
+        "other-methods"
+      ],
+      "applications": [
+        "waves-tides"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -1644,6 +1733,22 @@
       "reason": "由异构稀疏观测重建状态并端到端预报",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "Arctic E2E直接由异构观测预报北极海冰与上层海洋状态，并在八项指标中的六项取得最低误差。",
+      "method": "以7天AMSR/SSMIS亮温和稀疏温盐剖面为输入，经密度感知编码器、Swin Transformer及双解码器预报；训练用GLORYS12。",
+      "evidence": "在2023—2025年961个验证初始化上，8项指标中6项误差最低；SIC、SIT七日报RMSE较各指标最佳基线降32.0%、22.3%。",
+      "limit": "摘要未说明模型局限，也未报告其余两项指标、点预测性能及独立测试结果。",
+      "task": "forecast",
+      "methods": [
+        "sequence-models",
+        "general-neural-learning"
+      ],
+      "applications": [
+        "cryosphere-deep-ocean",
+        "sst"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -1985,6 +2090,22 @@
       "reason": "主任务为涡旋检测，附带SST场重建",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究利用多模态测高与SST数据联合检测涡旋并重建SST异常，模型精度较高且可跨产品泛化。",
+      "method": "以测高和SST为输入，浅层卷积U-Net联合分割涡旋并重建SST异常，加入边界耦合和梯度匹配损失；SWOTnet采用课程学习。",
+      "evidence": "两模型相对真值的像素和结构得分均高，差异主要在边界；SST任务使边界更清晰，SWOTnet检出更多涡旋并泛化至未见产品。",
+      "limit": "摘要未说明明确局限，也未给出近实时业务部署或下游应用的实际验证。",
+      "task": "foundations",
+      "methods": [
+        "convolutional-encoders"
+      ],
+      "applications": [
+        "circulation-eddies",
+        "ssh",
+        "sst"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -2171,10 +2292,10 @@
       "arXiv/forecast"
     ],
     "priority": {
-      "score": 77,
-      "reason": "研究厄尔尼诺预测及海洋流速不确定性来源",
+      "score": 85,
+      "reason": "诊断海洋初始状态误差对厄尔尼诺预测影响",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -8268,10 +8389,10 @@
       "arXiv/climate"
     ],
     "priority": {
-      "score": 74,
-      "reason": "物理信息Koopman用于热带太平洋与ENSO预测",
+      "score": 80,
+      "reason": "Koopman框架用于热带太平洋与ENSO预测",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题与摘要解读"
     },
     "analysis": {
       "summary": "研究热带太平洋SST变率的动力学结构及ENSO可预报性，发现残差约束的Koopman骨架兼具解释与预测能力。",
@@ -8381,10 +8502,10 @@
       "arXiv/operators"
     ],
     "priority": {
-      "score": 86,
-      "reason": "面向连续海洋时空预报的直接方法研究",
+      "score": 87,
+      "reason": "神经网络直接进行连续海洋时空预报",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题与摘要解读"
     },
     "analysis": {
       "summary": "KFTD用于连续海洋时空预报，在四个海洋数据集上降低预测误差并提升计算效率。",
@@ -8446,10 +8567,10 @@
       "OpenAlex/forecast"
     ],
     "priority": {
-      "score": 68,
-      "reason": "全球海浪参数预测，属海浪窄应用",
+      "score": 66,
+      "reason": "全球海浪参数预测，属于较窄应用",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题与摘要解读"
     },
     "analysis": {
       "summary": "研究利用多参数海气数据预测全球有效波高和主波向，整体表现良好，但近岸极端波高存在低估。",
@@ -8507,10 +8628,10 @@
       "OpenAlex/forecast"
     ],
     "priority": {
-      "score": 72,
-      "reason": "多变量海气数据预测ENSO，关联较间接",
+      "score": 78,
+      "reason": "利用海气多变量直接预测ENSO",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题与摘要解读"
     },
     "analysis": {
       "summary": "研究评估多种机器学习模型利用海气多变量预测ENSO，发现1D-CNN和LSTM优于传统方法。",
@@ -9359,10 +9480,10 @@
       "OpenAlex/surface"
     ],
     "priority": {
-      "score": 64,
-      "reason": "局地海平面上升预测，应用较窄",
+      "score": 63,
+      "reason": "局地海平面与洪涝预测，应用较窄",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题与摘要解读"
     },
     "analysis": {
       "summary": "针对喀拉拉海岸海平面上升与洪涝风险，构建CNN-LSTM混合模型；摘要称其可提供可靠的局地预测并识别高风险区。",
@@ -9560,10 +9681,10 @@
       "arXiv/forecast"
     ],
     "priority": {
-      "score": 74,
-      "reason": "耦合系统评估海洋对次季节预测的作用",
+      "score": 78,
+      "reason": "评估海气耦合对次季节预测的作用",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -9720,10 +9841,10 @@
       "arXiv/forecast"
     ],
     "priority": {
-      "score": 82,
-      "reason": "数据驱动预报系统中的海表海洋表示",
+      "score": 89,
+      "reason": "数据驱动系统联合预报大气和表层海洋",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题与摘要解读"
     },
     "analysis": {
       "summary": "研究扩展AIFS以联合预报大气和表层海洋；近全部受评海洋变量的中期预报技巧较物理模式提升约一天。",
@@ -10403,10 +10524,10 @@
       "arXiv/surface"
     ],
     "priority": {
-      "score": 94,
-      "reason": "融合卫星SST与稀疏测站重建珊瑚礁温度场",
+      "score": 95,
+      "reason": "融合卫星与稀疏实测重构垂向温度场",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -10550,10 +10671,10 @@
       "arXiv/subsurface"
     ],
     "priority": {
-      "score": 82,
+      "score": 85,
       "reason": "比较不同大气强迫驱动的海洋预报",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -10688,10 +10809,10 @@
       "arXiv/operators"
     ],
     "priority": {
-      "score": 85,
-      "reason": "海洋遥感基础模型，属直接相关",
+      "score": 80,
+      "reason": "海洋遥感基础模型，侧重分割与测深",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -10820,6 +10941,21 @@
       "reason": "厄尔尼诺预测属海气气候间接应用",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "研究提出融合全球天气预报与地理时序数据的CNN-LSTM框架，用于提高厄尔尼诺预测准确性和提前期；摘要未报告实际效果。",
+      "method": "融合实时全球天气预报及异常、海洋次表层热含量和大气压数据，以CNN提取空间特征、LSTM建模时间依赖。",
+      "evidence": "摘要仅说明框架设计，未提供实验比较、预测精度、提前期或统计结果。",
+      "limit": "摘要未说明训练数据、验证方案、基线比较及实际预测性能。",
+      "task": "forecast",
+      "methods": [
+        "convolutional-encoders",
+        "sequence-models"
+      ],
+      "applications": [
+        "enso-climate"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -11445,6 +11581,21 @@
       "reason": "深度学习直接预测近岸海表温度",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "研究针对近岸站点SST预测，提出Attn-PMF框架；其可保留高频变率，且超过48小时的预报优于FIO-COM。",
+      "method": "采用季节分层抽样和SegRNN，以全局注意力检索历史序列高方差特征；数据为2021—2024年东海31站逐时观测。",
+      "evidence": "与业务化FIO-COM比较，所提方法表现更优，尤其超过48小时；Attn-PMF保留高频变率并减缓预报退化。",
+      "limit": "摘要未说明跨海域或站点外泛化、极端事件表现及不确定性评估。",
+      "task": "forecast",
+      "methods": [
+        "sequence-models"
+      ],
+      "applications": [
+        "sst",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -11671,6 +11822,23 @@
       "reason": "数据驱动全球海洋集合预测，直接相关",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "研究全球海洋概率集合预报，FuXi-ONS最长预报365天，并提升集合均值与概率预报质量。",
+      "method": "FuXi-ONS学习物理结构扰动并引入大气编码模块，在全球1°网格生成多变量海洋集合预报。",
+      "evidence": "以GLORYS12再分析评估，较确定性和噪声扰动基线改善集合均值技巧与概率质量；SST和Niño3.4表现可比季节预报参考，速度快数个数量级。",
+      "limit": "摘要未说明模型局限、训练数据来源及独立观测验证。",
+      "task": "forecast",
+      "methods": [
+        "generative-probabilistic",
+        "physics-informed"
+      ],
+      "applications": [
+        "global-climate",
+        "sst",
+        "general-ocean"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
