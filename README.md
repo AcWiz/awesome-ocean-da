@@ -8,7 +8,7 @@
 
 ## 最新发现
 
-arXiv 与 OpenAlex 自动筛选，**261** 篇待审核，含 **41** 篇 AI 摘要解读。以下内容不计入正式馆藏。
+arXiv 与 OpenAlex 自动筛选，**267** 篇待审核，含 **48** 篇 AI 摘要解读。以下内容不计入正式馆藏。
 
 - 2026-12-23 · [OcMAE: Ocean Masked Autoencoders for Biogeochemistry Prediction](https://arxiv.org/abs/2612.39547)
 - 2026-12-22 · [Multi-scale oceanic Niño index forecasting integrating ensemble empirical mode decomposition and bidirectional LSTM with attention](https://doi.org/10.3389/fclim.2026.1958987)

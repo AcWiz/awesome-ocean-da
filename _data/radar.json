@@ -1,7 +1,7 @@
 [
   {
     "arxiv": "2612.39547",
-    "doi": "",
+    "doi": "10.48550/arxiv.2612.39547",
     "title": "OcMAE: Ocean Masked Autoencoders for Biogeochemistry Prediction",
     "authors": [
       "Zuchuan Li",
@@ -34,6 +34,7 @@
     ],
     "review_status": "pending",
     "queries": [
+      "OpenAlex/forecast",
       "arXiv/forecast"
     ],
     "analysis": {
@@ -118,7 +119,7 @@
   },
   {
     "arxiv": "2612.37961",
-    "doi": "",
+    "doi": "10.48550/arxiv.2612.37961",
     "title": "Generative sea ice forecasting with data-driven weather ensembles",
     "authors": [
       "Andrew McDonald",
@@ -152,6 +153,7 @@
     ],
     "review_status": "pending",
     "queries": [
+      "OpenAlex/coastal",
       "arXiv/coastal"
     ],
     "analysis": {
@@ -1498,6 +1500,22 @@
       "reason": "物理启发神经网络直接预测海温多尺度演化",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "针对SST多尺度演化难以兼顾物理一致性与小尺度变异的问题，提出尺度感知模型并提升中国近海预测。",
+      "method": "将SST分解为低频确定性与高频随机分量，分别采用物理启发神经ODE和频域注意力建模，再动态融合。",
+      "evidence": "在中国近海多个预报时效上优于现有数据驱动方法，与HYCOM年度比较保持主要演化，并在高温及海洋热浪事件中占优。",
+      "limit": "摘要未说明模型局限；验证限于中国近海，未说明跨区域泛化能力。",
+      "task": "forecast",
+      "methods": [
+        "physics-informed",
+        "sequence-models"
+      ],
+      "applications": [
+        "sst",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -1541,6 +1559,22 @@
       "reason": "通用4D-Var与降阶模型结合，未见明确海洋应用",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "针对降阶模型长期外推失准，耦合OpInf与间歇4D-Var表明短时精度和稀疏校正可维持长期预测。",
+      "method": "以多项式OpInf构造降阶雅可比与伴随，阈值触发窗口4D-Var，并用列主元QR选择测点。",
+      "evidence": "在Duffing、Burgers和海表温度问题中，间歇同化延长了有效预测期，稀疏测点表现接近全状态同化。",
+      "limit": "摘要未说明阈值敏感性、计算成本及真实海洋观测验证。",
+      "task": "assimilation-forecast",
+      "methods": [
+        "koopman-rom",
+        "assimilation-methods"
+      ],
+      "applications": [
+        "sst",
+        "cross-domain"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -1585,6 +1619,21 @@
       "reason": "深度学习预测亚得里亚海高频水位振荡，属窄应用",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究深度学习预测亚得里亚海高频海平面振荡；模型能再现变率，但极端事件仍被系统低估。",
+      "method": "基于ERA5和CERRA的大气预测因子，测试HFNet及HFNet JE预测每日最大振幅，并开展消融与分辨率实验。",
+      "evidence": "两模型均再现观测变率，常规事件技巧更高；HFNet JE总体最佳，HFNet较善捕捉极端事件，CERRA未稳定优于ERA5。",
+      "limit": "罕见高振幅事件持续被低估，且再分析分辨率差异不足以解释性能差异。",
+      "task": "forecast",
+      "methods": [
+        "general-neural-learning"
+      ],
+      "applications": [
+        "regional-coastal",
+        "ssh"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -10937,10 +10986,10 @@
       "arXiv/climate"
     ],
     "priority": {
-      "score": 61,
-      "reason": "厄尔尼诺预测属海气气候间接应用",
+      "score": 76,
+      "reason": "厄尔尼诺属海气耦合预测，但非数据同化",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题与摘要解读"
     },
     "analysis": {
       "summary": "研究提出融合全球天气预报与地理时序数据的CNN-LSTM框架，用于提高厄尔尼诺预测准确性和提前期；摘要未报告实际效果。",
@@ -11577,10 +11626,10 @@
       "OpenAlex/surface"
     ],
     "priority": {
-      "score": 83,
-      "reason": "深度学习直接预测近岸海表温度",
+      "score": 84,
+      "reason": "近岸海表温度直接预报，未涉及资料同化",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题与摘要解读"
     },
     "analysis": {
       "summary": "研究针对近岸站点SST预测，提出Attn-PMF框架；其可保留高频变率，且超过48小时的预报优于FIO-COM。",
@@ -11819,9 +11868,9 @@
     ],
     "priority": {
       "score": 88,
-      "reason": "数据驱动全球海洋集合预测，直接相关",
+      "reason": "全球海洋集合预报，直接相关但非同化",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题与摘要解读"
     },
     "analysis": {
       "summary": "研究全球海洋概率集合预报，FuXi-ONS最长预报365天，并提升集合均值与概率预报质量。",
@@ -11969,10 +12018,10 @@
       "OpenAlex/coastal"
     ],
     "priority": {
-      "score": 65,
-      "reason": "海浪高度预测属较窄海洋应用",
+      "score": 68,
+      "reason": "有效波高预测属海浪窄领域",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -12012,10 +12061,10 @@
       "arXiv/coastal"
     ],
     "priority": {
-      "score": 56,
-      "reason": "海冰SAR反演非海洋同化或预报",
+      "score": 48,
+      "reason": "SAR海冰分割检索，非海洋状态估计",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -12062,10 +12111,10 @@
       "arXiv/coastal"
     ],
     "priority": {
-      "score": 62,
-      "reason": "全球海冰模拟器与海洋主题间接相关",
+      "score": 69,
+      "reason": "全球海冰模拟器，仅间接关联海洋预报",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -12110,10 +12159,25 @@
       "OpenAlex/forecast"
     ],
     "priority": {
-      "score": 70,
-      "reason": "利用次表层变量预测南极海冰，属间接应用",
+      "score": 72,
+      "reason": "南极海冰季节预测，海洋变量仅作预测因子",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究以LSTM预测南极海冰1–12个月变化，发现次表层海洋变量可提升预测技巧。",
+      "method": "基于MEOF提取多变量信息，以LSTM替代多元线性Markov结构，并通过敏感性实验筛选预测因子。",
+      "evidence": "LSTM预测海冰主成分序列的技巧与Markov模型相当或更高，并优于持续性、气候态及其他变量组合。",
+      "limit": "摘要未说明样本划分、独立验证及预测不确定性。",
+      "task": "forecast",
+      "methods": [
+        "sequence-models",
+        "other-methods"
+      ],
+      "applications": [
+        "cryosphere-deep-ocean"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -12158,9 +12222,9 @@
     ],
     "priority": {
       "score": 70,
-      "reason": "图模型与Transformer预报北极海冰，非海洋同化",
+      "reason": "北极海冰联合预报，属较窄冰冻圈应用",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -12201,10 +12265,10 @@
       "arXiv/coastal"
     ],
     "priority": {
-      "score": 64,
-      "reason": "多保真张量模拟器用于海冰动力学，关联较间接",
+      "score": 65,
+      "reason": "海冰动力学代理模拟，非观测同化或海洋预报",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -12287,10 +12351,10 @@
       "OpenAlex/coastal"
     ],
     "priority": {
-      "score": 68,
-      "reason": "深度学习模拟极端风暴潮，属窄领域应用",
+      "score": 69,
+      "reason": "风暴潮情景代理模型，属窄应用",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -12328,10 +12392,10 @@
       "OpenAlex/forecast"
     ],
     "priority": {
-      "score": 45,
-      "reason": "机器学习分析陆海沉积有机质，非同化预报",
+      "score": 35,
+      "reason": "沉积物有机质溯源，非海洋预报或同化",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -12374,10 +12438,26 @@
       "OpenAlex/coastal"
     ],
     "priority": {
-      "score": 72,
-      "reason": "物理信息网络预测海洋热浪，属窄领域应用",
+      "score": 81,
+      "reason": "海洋热浪物理约束预测，属直接海洋预报",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "针对海洋热浪预测，提出融合混合层热收支与自适应学习的HW-OPINN，其SST预测优于基线并可重现热浪特征。",
+      "method": "将海洋混合层热收支约束、玻尔兹曼自适应采样、残差自适应权重及高斯过程贝叶斯优化结合，使用地中海二十余年多源再分析数据验证。",
+      "evidence": "测试中MSE为0.009138、RMSE为0.095595，较ConvLSTM分别改善43.9%和25.1%，较标准PINN改善44.8%和25.7%。",
+      "limit": "摘要未说明模型局限；验证仅见地中海多源再分析数据，跨区域及真实观测验证信息未说明。",
+      "task": "forecast",
+      "methods": [
+        "physics-informed",
+        "generative-probabilistic"
+      ],
+      "applications": [
+        "sst",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -12419,5 +12499,253 @@
       "model": "MiniMax-M4",
       "basis": "仅标题"
     }
+  },
+  {
+    "arxiv": "",
+    "doi": "10.1017/eds.2026.10033",
+    "title": "Skillful subseasonal Indian Ocean marine heatwave forecasts using a neural network",
+    "authors": [
+      "Lucas J. Howard",
+      "Aneesh C. Subramanian",
+      "Jithendra Raju Nadimpalli",
+      "Donata Giglio",
+      "Ibrahim Hoteit"
+    ],
+    "published_date": "2026-02-24",
+    "paper_url": "https://doi.org/10.1017/eds.2026.10033",
+    "source": "OpenAlex",
+    "venue": "Environmental Data Science",
+    "task": "forecast",
+    "methods": [
+      "convolutional-encoders"
+    ],
+    "applications": [
+      "sst",
+      "ssh",
+      "regional-coastal"
+    ],
+    "score": 23,
+    "signals": [
+      "ocean:ocean",
+      "ocean:sea surface",
+      "ocean:marine heatwave",
+      "ai:neural network",
+      "ai:neural",
+      "ai:u-net",
+      "task:forecast",
+      "task:forecasts",
+      "task:predicting",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/forecast"
+    ],
+    "analysis": {
+      "summary": "研究针对北印度洋和阿拉伯海次季节海洋热浪，构建U-Net概率预报工具，并发现其最长可提前10周保持显著预报技巧。",
+      "method": "采用U-Net神经网络，以海表温度和海表高度再分析数据训练，开展北印度洋和阿拉伯海概率性次季节预报。",
+      "evidence": "在多种确定性和概率性指标上，预报提前期最长达10周且技巧显著；优于持续性和气候态基准，尤其在热带暖池。",
+      "limit": "摘要未说明独立验证与概率校准；XAI仅为未来设想。",
+      "task": "forecast",
+      "methods": [
+        "convolutional-encoders"
+      ],
+      "applications": [
+        "sst",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
+    }
+  },
+  {
+    "arxiv": "2602.19494",
+    "doi": "",
+    "title": "Koopman Analysis of Sea Surface Temperature with a Signature Kernel",
+    "authors": [
+      "Nozomi Sugiura",
+      "Satoshi Osafune",
+      "Shinya Kouketsu"
+    ],
+    "published_date": "2026-02-23",
+    "paper_url": "https://arxiv.org/abs/2602.19494",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "forecast",
+    "methods": [
+      "koopman-rom"
+    ],
+    "applications": [
+      "sst"
+    ],
+    "score": 16,
+    "signals": [
+      "ocean:sea surface",
+      "ocean:sea surface temperature",
+      "ocean:sst",
+      "ai:koopman",
+      "task:forecast",
+      "task:forecasting",
+      "title-bonus:2"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/surface"
+    ]
+  },
+  {
+    "arxiv": "",
+    "doi": "10.1016/j.ocemod.2026.102706",
+    "title": "Data-driven forecasting insights into ocean mesoscale eddy genesis inferred from sea level anomaly",
+    "authors": [
+      "Yi Shi",
+      "Jiale Wang",
+      "Guihua Wang"
+    ],
+    "published_date": "2026-02-22",
+    "paper_url": "https://doi.org/10.1016/j.ocemod.2026.102706",
+    "source": "OpenAlex",
+    "venue": "Ocean Modelling",
+    "task": "forecast",
+    "methods": [
+      "other-methods"
+    ],
+    "applications": [
+      "ssh",
+      "circulation-eddies"
+    ],
+    "score": 18,
+    "signals": [
+      "ocean:ocean",
+      "ocean:sea level anomaly",
+      "ocean:sea level",
+      "ai:data-driven",
+      "ai:data driven",
+      "task:forecasting",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/forecast"
+    ]
+  },
+  {
+    "arxiv": "2602.17971",
+    "doi": "",
+    "title": "Domain-Decomposed Lagrangian Data Assimilation for Drifting Sea-Ice Floe Dynamics",
+    "authors": [
+      "Danyang Li",
+      "John Taylor",
+      "Quanling Deng"
+    ],
+    "published_date": "2026-02-20",
+    "paper_url": "https://arxiv.org/abs/2602.17971",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "assimilation",
+    "methods": [
+      "assimilation-methods"
+    ],
+    "applications": [
+      "cryosphere-deep-ocean"
+    ],
+    "score": 12,
+    "signals": [
+      "ocean:ocean",
+      "ocean:sea ice",
+      "assimilation:data assimilation",
+      "title-bonus:2"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/assimilation",
+      "arXiv/coastal"
+    ]
+  },
+  {
+    "arxiv": "2602.16213",
+    "doi": "10.1007/s13369-026-11188-z",
+    "title": "Graph neural network for colliding particles with an application to sea ice floe modeling",
+    "authors": [
+      "Ruibiao Zhu"
+    ],
+    "published_date": "2026-02-18",
+    "paper_url": "https://arxiv.org/abs/2602.16213",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "assimilation",
+    "methods": [
+      "assimilation-methods",
+      "graph-networks"
+    ],
+    "applications": [
+      "cryosphere-deep-ocean"
+    ],
+    "score": 22,
+    "signals": [
+      "ocean:sea ice",
+      "ai:machine learning",
+      "ai:neural network",
+      "ai:neural networks",
+      "assimilation:data assimilation",
+      "task:forecasting",
+      "task:simulation",
+      "task:modeling",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/coastal"
+    ],
+    "analysis": {
+      "summary": "提出一种结合数据同化的海冰图神经网络，以图结构表示冰块及碰撞相互作用，并预测海冰动力学。",
+      "method": "在一维框架中以冰块为节点、相互作用为边，构建碰撞捕获网络，结合数据同化并用有无观测点的合成数据验证。",
+      "evidence": "合成数据验证显示轨迹模拟得到加速且不牺牲精度；摘要未说明具体基线、误差或加速幅度。",
+      "limit": "仅在一维框架和合成数据上验证；摘要未说明真实观测及更高维场景验证。",
+      "task": "assimilation-forecast",
+      "methods": [
+        "graph-networks",
+        "assimilation-methods"
+      ],
+      "applications": [
+        "cryosphere-deep-ocean"
+      ],
+      "model": "MiniMax-M4"
+    }
+  },
+  {
+    "arxiv": "2602.16857",
+    "doi": "",
+    "title": "Distillation and Interpretability of Ensemble Forecasts of ENSO Phase using Entropic Learning",
+    "authors": [
+      "Michael Groom",
+      "Davide Bassetti",
+      "Illia Horenko",
+      "Terence J. O'Kane"
+    ],
+    "published_date": "2026-02-15",
+    "paper_url": "https://arxiv.org/abs/2602.16857",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "forecast",
+    "methods": [
+      "other-methods"
+    ],
+    "applications": [
+      "enso-climate"
+    ],
+    "score": 13,
+    "signals": [
+      "ocean:enso",
+      "ai:data-driven",
+      "ai:data driven",
+      "task:forecast",
+      "task:prediction",
+      "task:forecasts",
+      "title-bonus:2"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/climate"
+    ]
   }
 ]
