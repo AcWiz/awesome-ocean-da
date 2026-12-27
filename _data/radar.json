@@ -1393,6 +1393,23 @@
       "reason": "扩散模型在海洋潜空间同化稀疏卫星观测并纠偏",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "提出条件去噪扩散模型，以稀疏卫星观测同化并校正海洋模拟偏差，在地中海改善SST、SSS及海平面异常估计。",
+      "method": "以自由运行NEMO模拟与再分析配对训练一次；在潜空间注入观测，结合陆地掩膜和可选尾网络，无需重训即可同化或偏差校正。",
+      "evidence": "在地中海1/24°两年试验中，CDDPM使NEMO的SST、SSS和SSS极值误差分别降25%、16%和40%，概率评分最佳；尾网络使SLA误差降34–35%。",
+      "limit": "摘要未说明跨海域或跨时段泛化、计算成本及更多观测配置下的验证。",
+      "task": "assimilation",
+      "methods": [
+        "generative-probabilistic",
+        "assimilation-methods"
+      ],
+      "applications": [
+        "sst",
+        "ssh",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -1844,6 +1861,23 @@
       "reason": "海洋工程世界模型综述，仅间接涉及状态预测",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "综述海洋机器人在部分可观测、非平稳和稀疏通信下的世界模型，聚焦JEPA与测试时自适应，并归纳应用证据及基准、不确定性校准和安全适应缺口。",
+      "method": "采用功能性分类综述JEPA与AdaJEPA测试时自适应及其模型预测控制映射；摘要未说明文献检索、样本或新观测数据。",
+      "evidence": "综述区分已验证证据与潜在应用，涵盖导航、自适应采样、数字孪生及生物多样性监测；摘要未提供具体比较或定量结果。",
+      "limit": "摘要明确指出基准、不确定性校准和安全适应缺口，并提出以仿真和现场任务验证。",
+      "task": "foundations",
+      "methods": [
+        "general-neural-learning",
+        "other-methods"
+      ],
+      "applications": [
+        "general-ocean",
+        "biogeochemistry",
+        "cross-domain"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -1976,6 +2010,23 @@
       "reason": "神经网络长时程预测海洋动力学场",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "针对自回归网络长期海洋预测中的高频衰减与失稳，提出尺度谱解耦模型，提升中尺度能量保持和长时预报。",
+      "method": "在0.25°网格训练，以低波数潜空间演化、全分辨率残差旁路、非局部注意力和分辨率不变扩张门控，并零样本测试全球0.125°网格。",
+      "evidence": "三条西边界流第120天保留43.7%–86.5%谱能量；黑潮ACC为0.66，是最佳基线的2.5–7.7倍，16项指标中15项居首。",
+      "limit": "摘要未说明模型局限、基线细节、计算成本及独立观测验证。",
+      "task": "forecast",
+      "methods": [
+        "sequence-models",
+        "general-neural-learning"
+      ],
+      "applications": [
+        "circulation-eddies",
+        "global-climate",
+        "atmosphere-weather"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -2026,6 +2077,22 @@
       "reason": "区域高分辨率再分析并同化多源观测",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "SCSORA以1/30°重建2001—2024年南海逐日三维状态，验证较好，并能表征中尺度过程与海洋热浪。",
+      "method": "基于SCSOFSv2同化OISST、AVISO沿轨SLA和Argo温盐剖面，生成1/30°逐日温盐流及SSH场。",
+      "evidence": "多源验证显示SST、SLA均方根误差为0.357°C、5.9 cm；谱分析显示其可解析中尺度，并可能解析部分次中尺度。",
+      "limit": "摘要未说明同化算法细节，也未给出次中尺度解析能力的独立验证。",
+      "task": "assimilation",
+      "methods": [
+        "assimilation-methods"
+      ],
+      "applications": [
+        "regional-coastal",
+        "sst",
+        "circulation-eddies"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -2290,6 +2357,21 @@
       "reason": "由多源观测端到端生成全球海洋预报",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "WenHai-E2E由多源海洋观测直接生成全球涡分辨率预报，精度优于先进数值系统。",
+      "method": "部署时以端到端机器学习替代数值GOFS全流程，不依赖其业务初始场；具体网络与观测类型摘要未说明。",
+      "evidence": "摘要报告其预报精度优于一个最先进的数值GOFS，但未说明指标、基线名称及比较时段。",
+      "limit": "摘要未说明预报变量、预报时效、观测种类及独立验证结果。",
+      "task": "forecast",
+      "methods": [
+        "other-methods"
+      ],
+      "applications": [
+        "general-ocean",
+        "circulation-eddies"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -2345,6 +2427,22 @@
       "reason": "诊断海洋初始状态误差对厄尔尼诺预测影响",
       "model": "MiniMax-M4",
       "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究指出，初始中尺度洋流误差可经涡旋和温度结构演变放大为极端厄尔尼诺预报误差，且关键区域随事件而异。",
+      "method": "将条件非线性最优扰动（CNOP）用于可微分海洋AI模型，追踪初始中尺度流误差对ENSO预报的影响。",
+      "evidence": "1997/98年东太平洋流误差抑制次表层增暖；2015/16年西太平洋误差重塑上层温度并经赤道波导影响东太平洋。",
+      "limit": "摘要未说明模型架构、扰动幅度、定量预报技巧及实际观测验证。",
+      "task": "forecast",
+      "methods": [
+        "other-methods",
+        "general-neural-learning"
+      ],
+      "applications": [
+        "enso-climate",
+        "circulation-eddies"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -12555,6 +12653,12 @@
         "regional-coastal"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 74,
+      "reason": "次季节海洋热浪AI预报，属较窄海洋应用",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -12590,7 +12694,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/surface"
-    ]
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "仅见海表温度Koopman分析，同化预报不明确",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -12626,7 +12736,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 80,
+      "reason": "基于海面高度开展中尺度涡生成预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2602.17971",
@@ -12659,7 +12775,13 @@
     "queries": [
       "arXiv/assimilation",
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 74,
+      "reason": "海冰浮冰动力学同化，属较窄冰海应用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2602.16213",
@@ -12710,6 +12832,12 @@
         "cryosphere-deep-ocean"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 73,
+      "reason": "图网络结合同化预测海冰浮冰，应用较窄",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -12746,6 +12874,676 @@
     "review_status": "pending",
     "queries": [
       "arXiv/climate"
+    ],
+    "priority": {
+      "score": 82,
+      "reason": "利用观测与再分析资料直接预报ENSO位相",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
+  },
+  {
+    "arxiv": "",
+    "doi": "10.3390/rs18040575",
+    "title": "FWinFormer: A Frequency-Domain Deep Learning Framework for 3D Ocean Subsurface Temperature Prediction",
+    "authors": [
+      "Juntong Wu",
+      "Miao Hu",
+      "Xiulin Geng",
+      "Xun Zhang"
+    ],
+    "published_date": "2026-02-12",
+    "paper_url": "https://doi.org/10.3390/rs18040575",
+    "source": "OpenAlex",
+    "venue": "Remote Sensing",
+    "task": "forecast",
+    "methods": [
+      "sequence-models"
+    ],
+    "applications": [
+      "sst",
+      "ssh",
+      "cryosphere-deep-ocean"
+    ],
+    "score": 20,
+    "signals": [
+      "ocean:ocean",
+      "ocean:oceanic",
+      "ocean:sea surface",
+      "ai:deep learning",
+      "ai:transformer",
+      "task:prediction",
+      "task:predictions",
+      "task:modeling",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/forecast"
+    ],
+    "analysis": {
+      "summary": "FWinFormer融合频域与时序建模，利用24天卫星观测预测未来24天三维次表层温度，平均R²为0.994。",
+      "method": "模型由空间块编码器、转换器和空间块解码器组成，输入24天SST、SSS、SSU、SSV和SSH，融合空间、多尺度时序及频域特征。",
+      "evidence": "与再分析资料比较时间演变、空间分布和垂向结构，并以现场观测验证；24天平均预测MAE为0.529、RMSE为0.785、R²为0.994。",
+      "limit": "摘要未说明模型局限、适用区域、泛化能力及与基线方法的定量比较。",
+      "task": "forecast",
+      "methods": [
+        "sequence-models",
+        "other-methods"
+      ],
+      "applications": [
+        "sst"
+      ],
+      "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 86,
+      "reason": "AI直接预测三维海洋次表层温度",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
+  },
+  {
+    "arxiv": "",
+    "doi": "10.1002/qj.70118",
+    "title": "Background error covariances for a future coupled ocean–atmosphere data assimilation system: Case of tropical cyclone Batsirai",
+    "authors": [
+      "Argan Purcell",
+      "Pierre Brousseau",
+      "Sylvie Malardel",
+      "Loïk Berre"
+    ],
+    "published_date": "2026-02-11",
+    "paper_url": "https://doi.org/10.1002/qj.70118",
+    "source": "OpenAlex",
+    "venue": "Quarterly Journal of the Royal Meteorological Society",
+    "task": "assimilation",
+    "methods": [
+      "assimilation-methods"
+    ],
+    "applications": [
+      "enso-climate",
+      "circulation-eddies"
+    ],
+    "score": 18,
+    "signals": [
+      "ocean:ocean",
+      "ocean:oceanic",
+      "ocean:mesoscale",
+      "assimilation:data assimilation",
+      "task:forecast",
+      "task:prediction",
+      "task:forecasts",
+      "title-bonus:2"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/assimilation"
+    ],
+    "priority": {
+      "score": 92,
+      "reason": "研究海气耦合EnVar背景误差协方差",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
+  },
+  {
+    "arxiv": "2602.07269",
+    "doi": "10.3934/ammc.2026006",
+    "title": "Multifidelity sensor placement in Bayesian state estimation problems",
+    "authors": [
+      "Gabriela Ramon",
+      "Geena Sarnoski",
+      "Vasishta Tumuluri",
+      "Hugo Díaz",
+      "Arvind K. Saibaba"
+    ],
+    "published_date": "2026-02-06",
+    "paper_url": "https://arxiv.org/abs/2602.07269",
+    "source": "arXiv",
+    "venue": "Applied Mathematics for Modern Challenges, 2026, 9: 1-29",
+    "task": "assimilation",
+    "methods": [
+      "assimilation-methods",
+      "generative-probabilistic"
+    ],
+    "applications": [
+      "sst"
+    ],
+    "score": 11,
+    "signals": [
+      "ocean:sea surface",
+      "ocean:sea surface temperature",
+      "assimilation:state estimation",
+      "title-bonus:1"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/assimilation"
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "通用传感器布设方法，仅以海温为基准案例",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
+  },
+  {
+    "arxiv": "",
+    "doi": "10.3329/bimradj.v6i1.87345",
+    "title": "Smart Ocean: A Comprehensive Review of Artificial Intelligence-Driven Ocean Monitoring, Forecasting, Exploration and Conservation",
+    "authors": [
+      "Md Ariful Islam",
+      "Sadia Haque Sadi",
+      "Mosa. Tania Alim Shampa"
+    ],
+    "published_date": "2026-02-05",
+    "paper_url": "https://doi.org/10.3329/bimradj.v6i1.87345",
+    "source": "OpenAlex",
+    "venue": "BIMRAD Journal",
+    "task": "forecast",
+    "methods": [
+      "other-methods"
+    ],
+    "applications": [
+      "general-ocean"
+    ],
+    "score": 16,
+    "signals": [
+      "ocean:ocean",
+      "ocean:oceans",
+      "ocean:marine",
+      "ai:artificial intelligence",
+      "task:forecasting",
+      "task:predicting",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/forecast"
+    ],
+    "priority": {
+      "score": 70,
+      "reason": "AI海洋监测预报综述宽泛，同化并非核心",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
+  },
+  {
+    "arxiv": "2602.04689",
+    "doi": "",
+    "title": "Static and auto-regressive neural emulation of phytoplankton biomass dynamics from physical predictors in the global ocean",
+    "authors": [
+      "Mahima Lakra",
+      "Ronan Fablet",
+      "Lucas Drumetz",
+      "Etienne Pauthenet",
+      "Elodie Martinez"
+    ],
+    "published_date": "2026-02-04",
+    "paper_url": "https://arxiv.org/abs/2602.04689",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "forecast",
+    "methods": [
+      "other-methods"
+    ],
+    "applications": [
+      "global-climate",
+      "biogeochemistry"
+    ],
+    "score": 18,
+    "signals": [
+      "ocean:ocean",
+      "ocean:oceanic",
+      "ocean:marine",
+      "ai:deep learning",
+      "ai:neural",
+      "task:forecast",
+      "task:prediction",
+      "task:forecasts",
+      "title-bonus:2"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/forecast"
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "全球浮游植物预测，属海洋生态间接应用",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
+  },
+  {
+    "arxiv": "",
+    "doi": "10.1080/20964471.2025.2603809",
+    "title": "Bridging gaps in ocean current modelling: a hybrid physics-driven deep learning approach",
+    "authors": [
+      "Peipei Chang",
+      "Linyao Ge",
+      "Baoxiang Huang",
+      "Ge Chen"
+    ],
+    "published_date": "2026-02-03",
+    "paper_url": "https://doi.org/10.1080/20964471.2025.2603809",
+    "source": "OpenAlex",
+    "venue": "Big Earth Data",
+    "task": "forecast",
+    "methods": [
+      "general-neural-learning"
+    ],
+    "applications": [
+      "circulation-eddies",
+      "global-climate",
+      "biogeochemistry"
+    ],
+    "score": 13,
+    "signals": [
+      "ocean:ocean",
+      "ocean:marine",
+      "ai:deep learning",
+      "task:reconstructing",
+      "task:reconstruction",
+      "title-bonus:2"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/forecast"
+    ],
+    "priority": {
+      "score": 91,
+      "reason": "融合物理先验与稀疏观测重建全球表层流",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
+  },
+  {
+    "arxiv": "2602.01904",
+    "doi": "",
+    "title": "Role of the ocean for fast atmospheric evolution revealed by machine learning",
+    "authors": [
+      "Bobby Antonio",
+      "Kristian Strommen",
+      "Hannah M. Christensen"
+    ],
+    "published_date": "2026-02-02",
+    "paper_url": "https://arxiv.org/abs/2602.01904",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "forecast",
+    "methods": [
+      "general-neural-learning"
+    ],
+    "applications": [
+      "enso-climate",
+      "global-climate"
+    ],
+    "score": 17,
+    "signals": [
+      "ocean:ocean",
+      "ocean:oceans",
+      "ocean:air-sea",
+      "ai:machine learning",
+      "task:forecast",
+      "task:forecasting",
+      "task:prediction",
+      "title-bonus:2"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/forecast"
+    ]
+  },
+  {
+    "arxiv": "",
+    "doi": "10.1134/s0001433826700131",
+    "title": "DeepWave TurbNet: a Hybrid CNN-LSTM Framework for Ocean Turbulence Prediction",
+    "authors": [
+      "Jai Prakash Mishra",
+      "Kulwant Singh",
+      "Himanshu Chaudhary",
+      "Shweta Sharda"
+    ],
+    "published_date": "2026-02-01",
+    "paper_url": "https://doi.org/10.1134/s0001433826700131",
+    "source": "OpenAlex",
+    "venue": "Izvestiya, Atmospheric and Oceanic Physics",
+    "task": "forecast",
+    "methods": [
+      "sequence-models",
+      "convolutional-encoders"
+    ],
+    "applications": [
+      "waves-tides",
+      "circulation-eddies",
+      "global-climate"
+    ],
+    "score": 16,
+    "signals": [
+      "ocean:ocean",
+      "ocean:ocean wave",
+      "ocean:wave height",
+      "ai:lstm",
+      "task:prediction",
+      "task:modeling",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/forecast"
+    ]
+  },
+  {
+    "arxiv": "2602.02567",
+    "doi": "10.48550/arxiv.2602.02567",
+    "title": "IceBench-S2S: A Benchmark of Deep Learning for Challenging Subseasonal-to-Seasonal Daily Arctic Sea Ice Forecasting in Deep Latent Space",
+    "authors": [
+      "Jingyi Xu",
+      "Shengnan Wang",
+      "Weidong Yang",
+      "Siwei Tu",
+      "Lei Bai",
+      "Ben Fei"
+    ],
+    "published_date": "2026-01-31",
+    "paper_url": "https://arxiv.org/abs/2602.02567",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "forecast",
+    "methods": [
+      "general-neural-learning"
+    ],
+    "applications": [
+      "regional-coastal",
+      "cryosphere-deep-ocean"
+    ],
+    "score": 20,
+    "signals": [
+      "ocean:sea ice",
+      "ocean:coastal",
+      "ai:deep learning",
+      "ai:data-driven",
+      "ai:data driven",
+      "task:forecasting",
+      "task:forecasts",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/coastal",
+      "arXiv/coastal"
+    ],
+    "analysis": {
+      "summary": "IceBench-S2S提出北极海冰浓度连续180天日尺度预报的深度学习基准。",
+      "method": "将每日海冰空间特征压缩至深度潜空间，拼接时序特征后由深度学习骨干预测变化，并统一训练评估。",
+      "evidence": "摘要称其为首个综合基准并提供统一流程，但未说明具体模型比较、评价指标或实验结果。",
+      "limit": "摘要未报告模型性能、泛化能力及实际业务应用验证。",
+      "task": "forecast",
+      "methods": [
+        "general-neural-learning"
+      ],
+      "applications": [
+        "cryosphere-deep-ocean"
+      ],
+      "model": "MiniMax-M4"
+    }
+  },
+  {
+    "arxiv": "2601.23190",
+    "doi": "",
+    "title": "Hybrid physics-data-driven modeling for sea ice thermodynamics and transfer learning",
+    "authors": [
+      "Giovanni De Cillis",
+      "Alberto Carrassi",
+      "Julien Brajard",
+      "Laurent Bertino",
+      "Matteo Broccoli",
+      "Dorotea Iovino",
+      "Tobias Sebastian Finn",
+      "Marc Bocquet"
+    ],
+    "published_date": "2026-01-30",
+    "paper_url": "https://arxiv.org/abs/2601.23190",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "forecast",
+    "methods": [
+      "other-methods"
+    ],
+    "applications": [
+      "cryosphere-deep-ocean"
+    ],
+    "score": 18,
+    "signals": [
+      "ocean:sea ice",
+      "ai:machine learning",
+      "ai:neural networks",
+      "ai:neural",
+      "task:forecast",
+      "task:forecasts",
+      "task:modeling",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/coastal"
+    ]
+  },
+  {
+    "arxiv": "",
+    "doi": "10.5194/egusphere-2026-262",
+    "title": "An interpretable machine learning for marine heatwave prediction for the south China sea",
+    "authors": [
+      "Peihao Yang",
+      "Guodong Ye"
+    ],
+    "published_date": "2026-01-30",
+    "paper_url": "https://doi.org/10.5194/egusphere-2026-262",
+    "source": "OpenAlex",
+    "venue": "DOI",
+    "task": "forecast",
+    "methods": [
+      "general-neural-learning"
+    ],
+    "applications": [
+      "sst",
+      "global-climate"
+    ],
+    "score": 15,
+    "signals": [
+      "ocean:marine heatwave",
+      "ocean:marine",
+      "ai:machine learning",
+      "task:prediction",
+      "task:predictions",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/coastal"
+    ]
+  },
+  {
+    "arxiv": "2601.21913",
+    "doi": "",
+    "title": "Rapid estimation of global sea surface temperatures from sparse streaming in situ observations",
+    "authors": [
+      "Cassidy All",
+      "Kevin Ho",
+      "Maya Magnuski",
+      "Christopher Nicolaides",
+      "Louisa B. Ebby",
+      "Mohammad Farazmand"
+    ],
+    "published_date": "2026-01-29",
+    "paper_url": "https://arxiv.org/abs/2601.21913",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "assimilation-forecast",
+    "methods": [
+      "other-methods"
+    ],
+    "applications": [
+      "sst"
+    ],
+    "score": 18,
+    "signals": [
+      "ocean:oceanic",
+      "ocean:sea surface",
+      "ocean:sst",
+      "ai:neural networks",
+      "ai:neural",
+      "task:forecasting",
+      "task:reconstructing",
+      "task:reconstruction",
+      "title-bonus:1"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/surface"
+    ]
+  },
+  {
+    "arxiv": "",
+    "doi": "10.1016/j.aiig.2026.100191",
+    "title": "Application of YOLOv11 deep learning model for classification and counting ice-rafted debris (IRD) in core sediments in the Arctic Ocean",
+    "authors": [
+      "Sunhwa Bang",
+      "Jae‐Yoon Keum",
+      "Yoon Ji",
+      "Yang Jae Kang",
+      "Byung‐Dal So",
+      "Jong Kuk Hong",
+      "Hyo‐Im Kim"
+    ],
+    "published_date": "2026-01-29",
+    "paper_url": "https://doi.org/10.1016/j.aiig.2026.100191",
+    "source": "OpenAlex",
+    "venue": "Artificial Intelligence in Geosciences",
+    "task": "foundations",
+    "methods": [
+      "general-neural-learning"
+    ],
+    "applications": [
+      "regional-coastal",
+      "cryosphere-deep-ocean"
+    ],
+    "score": 11,
+    "signals": [
+      "ocean:ocean",
+      "ocean:marine",
+      "ai:deep learning",
+      "task:reconstructing",
+      "title-bonus:2"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/forecast"
+    ]
+  },
+  {
+    "arxiv": "",
+    "doi": "10.1007/s41748-026-01039-0",
+    "title": "Large-Scale Deep Learning-Based Hourly Storm Surge Modeling: Application Across the U.S. Gulf and East Coasts",
+    "authors": [
+      "Md Abu Zafor",
+      "Md Mamunur Rashid"
+    ],
+    "published_date": "2026-01-29",
+    "paper_url": "https://doi.org/10.1007/s41748-026-01039-0",
+    "source": "OpenAlex",
+    "venue": "Earth Systems and Environment",
+    "task": "foundations",
+    "methods": [
+      "general-neural-learning"
+    ],
+    "applications": [
+      "cross-domain"
+    ],
+    "score": 10,
+    "signals": [
+      "ocean:storm surge",
+      "ai:deep learning",
+      "task:modeling",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/coastal"
+    ]
+  },
+  {
+    "arxiv": "2601.17647",
+    "doi": "",
+    "title": "Knowledge-Guided Time-Varying Causal Inference for Arctic Sea Ice Dynamics",
+    "authors": [
+      "Akila Sampath",
+      "Vandana Janeja",
+      "Jianwu Wang"
+    ],
+    "published_date": "2026-01-25",
+    "paper_url": "https://arxiv.org/abs/2601.17647",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "foundations",
+    "methods": [
+      "generative-probabilistic"
+    ],
+    "applications": [
+      "ssh",
+      "cryosphere-deep-ocean"
+    ],
+    "score": 13,
+    "signals": [
+      "ocean:sea surface",
+      "ocean:sea surface height",
+      "ocean:ssh",
+      "ai:deep learning",
+      "task:modeling",
+      "title-bonus:1"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/coastal"
+    ]
+  },
+  {
+    "arxiv": "",
+    "doi": "10.1088/1402-4896/ae3706",
+    "title": "STCA-DeFormer: a spatio-temporal Transformer with seasonal decomposition and cross-modal attention for sea surface temperature prediction",
+    "authors": [
+      "Weijie Ren",
+      "Yao Li",
+      "Mingjian Gao",
+      "Xiaodong Na"
+    ],
+    "published_date": "2026-01-23",
+    "paper_url": "https://doi.org/10.1088/1402-4896/ae3706",
+    "source": "OpenAlex",
+    "venue": "Physica Scripta",
+    "task": "forecast",
+    "methods": [
+      "sequence-models"
+    ],
+    "applications": [
+      "sst",
+      "ssh",
+      "global-climate"
+    ],
+    "score": 16,
+    "signals": [
+      "ocean:sea surface",
+      "ocean:sea surface temperature",
+      "ocean:sea level",
+      "ai:transformer",
+      "task:prediction",
+      "task:modeling",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/surface"
     ]
   }
 ]
