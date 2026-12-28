@@ -13193,7 +13193,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 63,
+      "reason": "机器学习分析海洋对大气演变的作用",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -13232,7 +13238,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 79,
+      "reason": "直接预测海洋湍流的人工智能模型",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2602.02567",
@@ -13287,6 +13299,12 @@
         "cryosphere-deep-ocean"
       ],
       "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 71,
+      "reason": "北极海冰次季节预测，属窄领域预报",
+      "model": "MiniMax-M4",
+      "basis": "标题与摘要解读"
     }
   },
   {
@@ -13328,7 +13346,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 63,
+      "reason": "海冰热力学混合建模，非同化预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -13362,7 +13386,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "南海海洋热浪预测，属海洋应用预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2601.21913",
@@ -13402,7 +13432,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/surface"
-    ]
+    ],
+    "priority": {
+      "score": 96,
+      "reason": "由稀疏现场观测快速重建全球海表温度",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -13440,7 +13476,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/forecast"
-    ]
+    ],
+    "priority": {
+      "score": 18,
+      "reason": "沉积物图像分类计数，非海洋同化",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -13471,7 +13513,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "深度学习风暴潮模拟，属窄领域预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2601.17647",
@@ -13506,7 +13554,13 @@
     "review_status": "pending",
     "queries": [
       "arXiv/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 61,
+      "reason": "海冰动力学因果分析，非同化或预报",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "",
@@ -13544,6 +13598,102 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/surface"
-    ]
+    ],
+    "priority": {
+      "score": 85,
+      "reason": "基于时空Transformer直接预测海表温度",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
+  },
+  {
+    "arxiv": "2601.02090",
+    "doi": "",
+    "title": "Flo: A data-driven limited-area storm surge model",
+    "authors": [
+      "Nils Melsom Kristensen",
+      "Mateusz Matuszak",
+      "Paulina Tedesco",
+      "Ina Kristine Berentsen Kullmann",
+      "Johannes Röhrs"
+    ],
+    "published_date": "2026-01-05",
+    "paper_url": "https://arxiv.org/abs/2601.02090",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "assimilation",
+    "methods": [
+      "assimilation-methods",
+      "graph-networks"
+    ],
+    "applications": [
+      "ssh"
+    ],
+    "score": 24,
+    "signals": [
+      "ocean:storm surge",
+      "ocean:sea level",
+      "ai:machine learning",
+      "ai:neural network",
+      "ai:neural",
+      "assimilation:data assimilation",
+      "task:forecasting",
+      "task:forecasts",
+      "title-bonus:2"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/coastal"
+    ],
+    "priority": {
+      "score": 72,
+      "reason": "数据驱动风暴潮模型，属窄领域预报",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
+  },
+  {
+    "arxiv": "2512.17153",
+    "doi": "10.1088/3049-4753/ae4fc0",
+    "title": "Am I Confused or Is This Confusing?: Deep Ensembles for ENSO Uncertainty Quantification",
+    "authors": [
+      "Devin M. McAfee",
+      "Elizabeth A. Barnes"
+    ],
+    "published_date": "2025-12-19",
+    "paper_url": "https://arxiv.org/abs/2512.17153",
+    "source": "arXiv",
+    "venue": "McAfee, Devin M. and Elizabeth A. Barnes (2026). \"Am I Confused or Is This Confusing?: Deep Ensembles for ENSO Uncertainty Quantification.\" Machine Learning: Earth",
+    "task": "forecast",
+    "methods": [
+      "generative-probabilistic"
+    ],
+    "applications": [
+      "sst",
+      "enso-climate",
+      "global-climate"
+    ],
+    "score": 20,
+    "signals": [
+      "ocean:ocean",
+      "ocean:sea surface",
+      "ocean:sea-surface",
+      "ai:machine learning",
+      "ai:neural networks",
+      "ai:neural",
+      "task:prediction",
+      "task:modeling",
+      "title-bonus:1"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/climate"
+    ],
+    "priority": {
+      "score": 68,
+      "reason": "ENSO不确定性量化，间接涉及海洋预测",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
   }
 ]
