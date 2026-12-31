@@ -1,23 +1,23 @@
 {
-  "collected_at": "2026-12-30T02:46:53+00:00",
-  "start": "2026-11-16",
-  "end": "2026-12-30",
-  "analysis_errors": 2,
+  "collected_at": "2026-12-31T02:53:26+00:00",
+  "start": "2026-11-17",
+  "end": "2026-12-31",
+  "analysis_errors": 0,
   "queries": {
     "arXiv/assimilation": {
-      "scanned": 22,
-      "new": 1
+      "scanned": 23,
+      "new": 0
     },
     "arXiv/forecast": {
       "scanned": 25,
-      "new": 0
+      "new": 1
     },
     "arXiv/surface": {
-      "scanned": 5,
+      "scanned": 4,
       "new": 0
     },
     "arXiv/subsurface": {
-      "scanned": 4,
+      "scanned": 5,
       "new": 0
     },
     "arXiv/coastal": {
@@ -29,7 +29,7 @@
       "new": 0
     },
     "arXiv/operators": {
-      "scanned": 9,
+      "scanned": 8,
       "new": 0
     },
     "OpenAlex/assimilation": {
@@ -49,47 +49,47 @@
       "new": 0
     },
     "archive/arXiv/assimilation": {
-      "scanned": 9,
+      "scanned": 5,
       "new": 0
     },
     "archive/arXiv/forecast": {
-      "scanned": 15,
-      "new": 0
-    },
-    "archive/arXiv/surface": {
-      "scanned": 2,
-      "new": 0
-    },
-    "archive/arXiv/subsurface": {
-      "scanned": 4,
-      "new": 0
-    },
-    "archive/arXiv/coastal": {
-      "scanned": 1,
-      "new": 0
-    },
-    "archive/arXiv/climate": {
-      "scanned": 0,
-      "new": 0
-    },
-    "archive/arXiv/operators": {
       "scanned": 8,
       "new": 0
     },
-    "archive/OpenAlex/assimilation": {
+    "archive/arXiv/surface": {
+      "scanned": 7,
+      "new": 0
+    },
+    "archive/arXiv/subsurface": {
       "scanned": 5,
+      "new": 0
+    },
+    "archive/arXiv/coastal": {
+      "scanned": 4,
+      "new": 0
+    },
+    "archive/arXiv/climate": {
+      "scanned": 1,
+      "new": 0
+    },
+    "archive/arXiv/operators": {
+      "scanned": 4,
+      "new": 0
+    },
+    "archive/OpenAlex/assimilation": {
+      "scanned": 7,
       "new": 0
     },
     "archive/OpenAlex/forecast": {
-      "scanned": 20,
+      "scanned": 15,
       "new": 0
     },
     "archive/OpenAlex/surface": {
-      "scanned": 9,
+      "scanned": 5,
       "new": 0
     },
     "archive/OpenAlex/coastal": {
-      "scanned": 5,
+      "scanned": 9,
       "new": 0
     }
   }

@@ -1,5 +1,59 @@
 [
   {
+    "arxiv": "2612.47530",
+    "doi": "",
+    "title": "Where Does Neural Ocean Emulator Error Live? A Depth-Resolved Decomposition",
+    "authors": [
+      "Manjaree Binjolkar",
+      "Mayuree Binjolkar"
+    ],
+    "published_date": "2026-12-30",
+    "paper_url": "https://arxiv.org/abs/2612.47530",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "forecast",
+    "methods": [
+      "other-methods"
+    ],
+    "applications": [
+      "cryosphere-deep-ocean"
+    ],
+    "score": 12,
+    "signals": [
+      "ocean:ocean",
+      "ocean:thermocline",
+      "ai:neural",
+      "task:emulator",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/forecast"
+    ],
+    "analysis": {
+      "summary": "研究神经海洋模拟器误差随深度恶化的构成，发现深层误差主要源于与参考场相关性不足，而非变率幅度错误。",
+      "method": "对Samudra 1/2的8.2年滚动结果，在19个深度层去除各场气候态后，与参考场比较，并将MSE分解为偏差、振幅和相关项。",
+      "evidence": "375、1050和3100 m处相关项占MSE的81%–100%；速度输入改善375–1050 m，却使6000 m的σf/σo达3.3。",
+      "limit": "摘要未说明该分解结果是否经独立观测、其他模拟器或更长滚动验证。",
+      "task": "foundations",
+      "methods": [
+        "other-methods",
+        "general-neural-learning"
+      ],
+      "applications": [
+        "general-ocean",
+        "cryosphere-deep-ocean"
+      ],
+      "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 82,
+      "reason": "分析神经海洋模拟器滚动误差，非同化",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
+  },
+  {
     "arxiv": "2612.44516",
     "doi": "",
     "title": "Making Waves in the Cloud: A Paradigm Shift for Atmosphere and Ocean Modeling through Compiler Technology",
@@ -75,7 +129,29 @@
     "queries": [
       "arXiv/assimilation",
       "arXiv/forecast"
-    ]
+    ],
+    "analysis": {
+      "summary": "针对高分辨率大气海洋模式难以在云端AI加速器运行的问题，提出编译器自动转换技术，并实现全球亚公里级模拟。",
+      "method": "以确定性编译器将单一Julia源码转换为分布式、可微张量操作，并自动推导精确伴随灵敏度，支持TPU与GPU。",
+      "evidence": "摘要称同一源码可扩展至8192个云端TPU和8192个GH200 GPU，完成首个在AI加速器上的全球亚公里级海洋与大气动力核心模拟。",
+      "limit": "摘要未报告数值漂移、内存开销和性能的定量对比，也未验证同化应用效果。",
+      "task": "foundations",
+      "methods": [
+        "other-methods"
+      ],
+      "applications": [
+        "atmosphere-weather",
+        "global-climate",
+        "general-ocean"
+      ],
+      "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 72,
+      "reason": "云端海洋动力核心编译技术，非数据同化",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
   },
   {
     "arxiv": "2612.39547",
@@ -3795,10 +3871,26 @@
       "arXiv/surface"
     ],
     "priority": {
-      "score": 57,
-      "reason": "由海平面指纹反演冰损失，主题间接",
+      "score": 55,
+      "reason": "用海表高反演冰盖损失，非海洋状态估计",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究从SSH指纹反演格陵兰冰损失的尺度分辨极限，发现大尺度结构可恢复，而精细结构受先验限制。",
+      "method": "构建受海平面方程神经算子模拟器约束的物理信息神经算子，结合合成集合、卫星测高参考场及1993—2019年SSH速率分析。",
+      "evidence": "不同冰变化场可产生近乎相同的指纹；当前观测几何与匹配先验下上限约R²=0.79，前三主成分解释99.76%方差，高阶成分仍含细尺度信息。",
+      "limit": "细尺度恢复依赖先验分布；摘要未说明独立观测和冰盖约束改善反演的验证结果。",
+      "task": "assimilation",
+      "methods": [
+        "physics-informed",
+        "neural-operators"
+      ],
+      "applications": [
+        "ssh",
+        "cryosphere-deep-ocean"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -3838,10 +3930,25 @@
       "OpenAlex/coastal"
     ],
     "priority": {
-      "score": 72,
-      "reason": "海冰浓度预测，属较窄海洋预报应用",
+      "score": 68,
+      "reason": "海冰浓度预测，属较窄海洋应用",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "针对北极海冰浓度多时间尺度预测难题，STICEnet在1—6个月预报中表现出良好拟合、时空一致性和边界刻画能力。",
+      "method": "构建U-Net序列模型，采用单向时间因果卷积、多尺度时空编码解码和通道—空间注意力，并融合NSIDC海冰浓度与海气多变量。",
+      "evidence": "对比实验显示，该模型在1—6个月预报中具有良好数值拟合与时空一致性，并改善春季融化和秋季冻结期的海冰边界刻画。",
+      "limit": "摘要未说明模型局限，也未给出具体指标、基线名称、数据划分或独立验证结果。",
+      "task": "forecast",
+      "methods": [
+        "convolutional-encoders",
+        "sequence-models"
+      ],
+      "applications": [
+        "cryosphere-deep-ocean"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -3880,10 +3987,10 @@
       "OpenAlex/coastal"
     ],
     "priority": {
-      "score": 74,
-      "reason": "海冰观测偏差校正并影响预报，非明确同化",
+      "score": 78,
+      "reason": "机器学习校正海冰观测并同化预报",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -3924,10 +4031,10 @@
       "OpenAlex/forecast"
     ],
     "priority": {
-      "score": 68,
-      "reason": "聚焦海浪高度及波浪能应用，范围较窄",
+      "score": 65,
+      "reason": "显著波高预测，属海浪窄应用",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -3968,10 +4075,10 @@
       "OpenAlex/coastal"
     ],
     "priority": {
-      "score": 94,
-      "reason": "明确同化海冰浓度并评估南极次季节预报",
+      "score": 76,
+      "reason": "南极海冰同化及次季节预测评估",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -4010,10 +4117,10 @@
       "arXiv/subsurface"
     ],
     "priority": {
-      "score": 82,
-      "reason": "概率海洋建模，属直接海洋AI模型研究",
+      "score": 83,
+      "reason": "概率全球海洋建模，未涉及同化",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -4064,9 +4171,9 @@
     ],
     "priority": {
       "score": 83,
-      "reason": "学习涡解析海洋动力学，属直接海洋建模",
+      "reason": "直接学习涡分辨率海洋动力学",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -4109,10 +4216,27 @@
       "OpenAlex/surface"
     ],
     "priority": {
-      "score": 69,
-      "reason": "海岸平均海平面建模，属较窄应用",
+      "score": 63,
+      "reason": "单站沿海海平面预测，应用较窄",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "比较四种神经网络预测海岸月均海平面；结果显示其未优于ARIMA等统计时间序列模型。",
+      "method": "利用单个NOAA潮位站2002年8月至2025年2月的季节调整月均海平面，比较LSTM、GRU、CNN、FFNN及统计基线，并做滚动起点评估。",
+      "evidence": "单次划分中GRU为最佳神经模型（RMSE 0.0704米），但ARIMA(3,0,0)为0.0642米；49个滚动起点各提前期均以ARIMA最低或接近最低。",
+      "limit": "仅验证单个站点和单变量记录；其他站点未测试，神经模型多步低估且部分区间过窄。",
+      "task": "forecast",
+      "methods": [
+        "sequence-models",
+        "convolutional-encoders",
+        "other-methods"
+      ],
+      "applications": [
+        "ssh",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -4155,10 +4279,26 @@
       "arXiv/surface"
     ],
     "priority": {
-      "score": 81,
-      "reason": "基于大模型与空间图进行区域海温预报",
+      "score": 79,
+      "reason": "区域海表温度预测，未涉及同化",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究以文本环境上下文和空间图增强LLM开展南海多步SST预测，完整配置在比较中表现最佳。",
+      "method": "历史SST与异常、环境记录和海洋知识组成文本；静态及动态图经两个GNN生成空间前缀并注入LLM，另以规则模块生成解释。",
+      "evidence": "在南海十步SST预测中，完整配置在所比较方法中取得最佳MAE和R²。",
+      "limit": "摘要未说明局限；仅报告南海十步预测，未说明外部区域或独立数据验证。",
+      "task": "forecast",
+      "methods": [
+        "graph-networks",
+        "general-neural-learning"
+      ],
+      "applications": [
+        "sst",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -4198,10 +4338,10 @@
       "OpenAlex/assimilation"
     ],
     "priority": {
-      "score": 83,
-      "reason": "神经方案用于海洋生物地球化学再分析校准",
+      "score": 87,
+      "reason": "一维海洋生物地球化学标定与再分析",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -4909,6 +5049,22 @@
       "reason": "全球非结构网格海洋模拟器，属直接海洋AI模型",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "HClimRep-Ocean在FESOM2原生非结构网格上模拟全球海洋，30天流场预报优于参照，但温盐不及持续性基线。",
+      "method": "以AWI-CM3的209年控制积分训练，运行中无大气强迫，仅初始化时输入大气状态；另在OceanBench独立评估。",
+      "evidence": "30天流场预报胜过所有参照；温盐以阻尼异常持续性更准；再分析训练版在OceanBench中RMSE最低。",
+      "limit": "温盐预报不及持续性基线；模型架构和计算成本摘要未说明。",
+      "task": "forecast",
+      "methods": [
+        "general-neural-learning"
+      ],
+      "applications": [
+        "global-climate",
+        "circulation-eddies",
+        "sst"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -4977,6 +5133,22 @@
       "reason": "全球业务海洋预报长期评估，直接相关",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "综述全球业务海洋预报十余年近实时比较，发现多模式集合平均通常优于单个系统。",
+      "method": "自2012年起以一致观测比较全球业务化分析与预报，并纳入海冰密集度和15米流速数据。",
+      "evidence": "共同观测比较显示，多模式集合平均在温度、盐度、海平面异常和海冰密集度预报中通常更准确一致。",
+      "limit": "摘要未说明具体误差指标与统计检验；自动化业务验证和AI系统验证仍属后续方向。",
+      "task": "foundations",
+      "methods": [
+        "other-methods"
+      ],
+      "applications": [
+        "general-ocean",
+        "cryosphere-deep-ocean",
+        "circulation-eddies"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
