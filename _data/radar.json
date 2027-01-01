@@ -1,5 +1,47 @@
 [
   {
+    "arxiv": "2612.49687",
+    "doi": "",
+    "title": "Effective climate simulations underpin AI-based ENSO prediction",
+    "authors": [
+      "Jianan Wei",
+      "Yipeng Chen",
+      "Chenxi Yu",
+      "Wen Xu",
+      "Yi Yang",
+      "Xianyao Chen",
+      "Wenguan Wang"
+    ],
+    "published_date": "2026-12-31",
+    "paper_url": "https://arxiv.org/abs/2612.49687",
+    "source": "arXiv",
+    "venue": "arXiv",
+    "task": "forecast",
+    "methods": [
+      "other-methods"
+    ],
+    "applications": [
+      "enso-climate"
+    ],
+    "score": 21,
+    "signals": [
+      "ocean:ocean",
+      "ocean:enso",
+      "ocean:el niño",
+      "ai:neural networks",
+      "ai:neural",
+      "ai:artificial intelligence",
+      "task:forecast",
+      "task:prediction",
+      "task:forecasts",
+      "title-bonus:2"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "arXiv/climate"
+    ]
+  },
+  {
     "arxiv": "2612.47530",
     "doi": "",
     "title": "Where Does Neural Ocean Emulator Error Live? A Depth-Resolved Decomposition",
@@ -1435,6 +1477,43 @@
       ],
       "model": "MiniMax-M4"
     }
+  },
+  {
+    "arxiv": "",
+    "doi": "10.1016/j.aosl.2026.100948",
+    "title": "ArcSIE-Diff: A conditional diffusion model for 15-day probabilistic forecasting of Arctic sea-ice extent",
+    "authors": [
+      "Mingjian Yu",
+      "Wei Han",
+      "Keyi Chen"
+    ],
+    "published_date": "2026-12-01",
+    "paper_url": "https://doi.org/10.1016/j.aosl.2026.100948",
+    "source": "OpenAlex",
+    "venue": "Atmospheric and Oceanic Science Letters",
+    "task": "forecast",
+    "methods": [
+      "generative-probabilistic"
+    ],
+    "applications": [
+      "sst",
+      "cryosphere-deep-ocean"
+    ],
+    "score": 17,
+    "signals": [
+      "ocean:ocean",
+      "ocean:sea surface",
+      "ocean:sea surface temperature",
+      "ai:diffusion model",
+      "task:forecast",
+      "task:forecasting",
+      "task:forecasts",
+      "title-bonus:3"
+    ],
+    "review_status": "pending",
+    "queries": [
+      "OpenAlex/coastal"
+    ]
   },
   {
     "arxiv": "2612.23256",

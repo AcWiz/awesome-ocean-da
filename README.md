@@ -8,12 +8,12 @@
 
 ## 最新发现
 
-arXiv 与 OpenAlex 自动筛选，**314** 篇待审核，含 **71** 篇 AI 摘要解读。以下内容不计入正式馆藏。
+arXiv 与 OpenAlex 自动筛选，**316** 篇待审核，含 **71** 篇 AI 摘要解读。以下内容不计入正式馆藏。
 
+- 2026-12-31 · [Effective climate simulations underpin AI-based ENSO prediction](https://arxiv.org/abs/2612.49687)
 - 2026-12-30 · [Where Does Neural Ocean Emulator Error Live? A Depth-Resolved Decomposition](https://arxiv.org/abs/2612.47530)
 - 2026-12-28 · [Making Waves in the Cloud: A Paradigm Shift for Atmosphere and Ocean Modeling through Compiler Technology](https://arxiv.org/abs/2612.44516)
 - 2026-12-23 · [OcMAE: Ocean Masked Autoencoders for Biogeochemistry Prediction](https://arxiv.org/abs/2612.39547)
-- 2026-12-22 · [Multi-scale oceanic Niño index forecasting integrating ensemble empirical mode decomposition and bidirectional LSTM with attention](https://doi.org/10.3389/fclim.2026.1958987)
 
 [浏览全部候选与 AI 解读 →](https://acwiz.github.io/awesome-ocean-da/#radar)
 

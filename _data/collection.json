@@ -1,19 +1,19 @@
 {
-  "collected_at": "2026-12-31T02:53:26+00:00",
-  "start": "2026-11-17",
-  "end": "2026-12-31",
-  "analysis_errors": 0,
+  "collected_at": "2027-01-01T02:52:17+00:00",
+  "start": "2026-11-18",
+  "end": "2027-01-01",
+  "analysis_errors": 2,
   "queries": {
     "arXiv/assimilation": {
-      "scanned": 23,
+      "scanned": 22,
       "new": 0
     },
     "arXiv/forecast": {
       "scanned": 25,
-      "new": 1
+      "new": 0
     },
     "arXiv/surface": {
-      "scanned": 4,
+      "scanned": 2,
       "new": 0
     },
     "arXiv/subsurface": {
@@ -25,8 +25,8 @@
       "new": 0
     },
     "arXiv/climate": {
-      "scanned": 3,
-      "new": 0
+      "scanned": 4,
+      "new": 1
     },
     "arXiv/operators": {
       "scanned": 8,
@@ -45,23 +45,23 @@
       "new": 0
     },
     "OpenAlex/coastal": {
-      "scanned": 15,
-      "new": 0
+      "scanned": 16,
+      "new": 1
     },
     "archive/arXiv/assimilation": {
-      "scanned": 5,
+      "scanned": 4,
       "new": 0
     },
     "archive/arXiv/forecast": {
-      "scanned": 8,
+      "scanned": 14,
       "new": 0
     },
     "archive/arXiv/surface": {
-      "scanned": 7,
+      "scanned": 0,
       "new": 0
     },
     "archive/arXiv/subsurface": {
-      "scanned": 5,
+      "scanned": 3,
       "new": 0
     },
     "archive/arXiv/coastal": {
@@ -69,15 +69,15 @@
       "new": 0
     },
     "archive/arXiv/climate": {
-      "scanned": 1,
+      "scanned": 0,
       "new": 0
     },
     "archive/arXiv/operators": {
-      "scanned": 4,
+      "scanned": 5,
       "new": 0
     },
     "archive/OpenAlex/assimilation": {
-      "scanned": 7,
+      "scanned": 4,
       "new": 0
     },
     "archive/OpenAlex/forecast": {
@@ -85,11 +85,11 @@
       "new": 0
     },
     "archive/OpenAlex/surface": {
-      "scanned": 5,
+      "scanned": 0,
       "new": 0
     },
     "archive/OpenAlex/coastal": {
-      "scanned": 9,
+      "scanned": 12,
       "new": 0
     }
   }
