@@ -39,7 +39,28 @@
     "review_status": "pending",
     "queries": [
       "arXiv/climate"
-    ]
+    ],
+    "analysis": {
+      "summary": "研究气候模拟档案对AI ENSO预测的知识贡献，发现预测信息分布高度不均，少量高贡献模拟即可恢复全档案预测技能。",
+      "method": "构建观测约束的贡献归因框架，应用于含21个模拟的多模式档案；用不同子集训练神经网络，并进行独立物理诊断。",
+      "evidence": "仅用贡献最高的3个模拟即可恢复全档案技能，包括跨越春季可预报性障碍的长提前期预测；低贡献子集明显更差，移除这3个后其余18个无法恢复长提前期技能。",
+      "limit": "摘要未说明研究局限及跨档案、跨气候模态验证情况。",
+      "task": "forecast",
+      "methods": [
+        "general-neural-learning",
+        "other-methods"
+      ],
+      "applications": [
+        "enso-climate"
+      ],
+      "model": "MiniMax-M4"
+    },
+    "priority": {
+      "score": 82,
+      "reason": "AI预测ENSO并筛选观测约束模拟",
+      "model": "MiniMax-M4",
+      "basis": "标题及摘要节选"
+    }
   },
   {
     "arxiv": "2612.47530",
@@ -1513,7 +1534,13 @@
     "review_status": "pending",
     "queries": [
       "OpenAlex/coastal"
-    ]
+    ],
+    "priority": {
+      "score": 80,
+      "reason": "扩散模型直接概率预报北极海冰",
+      "model": "MiniMax-M4",
+      "basis": "仅标题"
+    }
   },
   {
     "arxiv": "2612.23256",
@@ -5124,10 +5151,10 @@
       "arXiv/subsurface"
     ],
     "priority": {
-      "score": 85,
-      "reason": "全球非结构网格海洋模拟器，属直接海洋AI模型",
+      "score": 86,
+      "reason": "全球海洋模拟器开展30天流场预报",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题与摘要解读"
     },
     "analysis": {
       "summary": "HClimRep-Ocean在FESOM2原生非结构网格上模拟全球海洋，30天流场预报优于参照，但温盐不及持续性基线。",
@@ -5209,9 +5236,9 @@
     ],
     "priority": {
       "score": 83,
-      "reason": "全球业务海洋预报长期评估，直接相关",
+      "reason": "评估全球业务海洋预报系统",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题与摘要解读"
     },
     "analysis": {
       "summary": "综述全球业务海洋预报十余年近实时比较，发现多模式集合平均通常优于单个系统。",
@@ -6380,10 +6407,25 @@
       "arXiv/assimilation"
     ],
     "priority": {
-      "score": 81,
-      "reason": "四维变分古气候重建，海洋范围未明",
+      "score": 82,
+      "reason": "四维变分同化重建古气候及海洋热含量",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究利用四维变分同化整合异质古气候档案，重建气候轨迹，并提高全球平均温度重建技能。",
+      "method": "LMR4D-Var平衡模型、观测和初始条件误差，不将异质记录视为瞬时等价量，同化PAGES2k、Temp12k及钻孔温度。",
+      "evidence": "仪器期验证中，其全球均温重建技能居现有重建之首；钻孔同化保持留出记录技能，并提高300–2000米热含量与独立估计的一致性。",
+      "limit": "摘要称其全新世及更早应用需合适模拟器，未说明相关验证结果。",
+      "task": "assimilation",
+      "methods": [
+        "assimilation-methods"
+      ],
+      "applications": [
+        "global-climate",
+        "cryosphere-deep-ocean"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -6464,10 +6506,25 @@
       "arXiv/forecast"
     ],
     "priority": {
-      "score": 55,
-      "reason": "预测海洋生态分区，非状态或同化",
+      "score": 48,
+      "reason": "利用海洋色数据划分生态区，非海洋状态估计",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "研究划定全球海洋生态省，并发现其可由水色数据高技能推断，但输入增益并不稳定。",
+      "method": "利用全球浮游植物功能型模拟和无监督学习划定生态省，并以分层可解释集成网络从模拟水色场推断。",
+      "evidence": "生态省具有生态意义且推断技能高；增加输入未带来一致提升，输入与预测保真度存在复杂权衡。",
+      "limit": "属概念验证，并强调需量化不确定性和谨慎验证；摘要未说明卫星实测验证。",
+      "task": "foundations",
+      "methods": [
+        "general-neural-learning",
+        "other-methods"
+      ],
+      "applications": [
+        "biogeochemistry"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -6602,10 +6659,26 @@
       "arXiv/operators"
     ],
     "priority": {
-      "score": 87,
-      "reason": "全球海洋预报模型，直接相关",
+      "score": 88,
+      "reason": "图神经网络直接开展全球海洋预报",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "OceanLight以几何自适应非结构网格提升全球海洋预报效率，并兼顾精度、动能谱和涡旋表征。",
+      "method": "采用几何自适应非结构网格分词与图神经网络骨干，进行数据驱动的全球海洋预报。",
+      "evidence": "其精度和动能谱保真度超过业务数值分析及现有AI模型；显存和FLOPs分别降低62%和70%。",
+      "limit": "摘要未说明方法局限，也未提供独立数据或业务环境下的验证信息。",
+      "task": "forecast",
+      "methods": [
+        "graph-networks"
+      ],
+      "applications": [
+        "global-climate",
+        "circulation-eddies",
+        "general-ocean"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -6695,10 +6768,25 @@
       "arXiv/operators"
     ],
     "priority": {
-      "score": 71,
-      "reason": "地中海长期海浪重建，属窄领域应用",
+      "score": 70,
+      "reason": "图神经网络重建地中海海浪演变",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "WaveGraph在非结构网格上模拟地中海波浪，实现连续17年的稳定重建。",
+      "method": "采用多尺度GNN融合非结构模型网格与均匀图，以偏差校正模拟数据训练，自回归重建有效波高、平均周期和平均方向。",
+      "evidence": "与浮标和卫星观测验证，技巧与输入数据集相当；连续17年自回归且无需再初始化，未出现漂移。",
+      "limit": "摘要未说明模型局限，也未报告其他海盆、网格或更长时段的验证。",
+      "task": "forecast",
+      "methods": [
+        "graph-networks"
+      ],
+      "applications": [
+        "waves-tides",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -6744,10 +6832,10 @@
       "arXiv/forecast"
     ],
     "priority": {
-      "score": 65,
-      "reason": "海表与次表层配对观测，间接支持重建",
+      "score": 73,
+      "reason": "海表与剖面配对数据集，尚未展示重建方法",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -6926,10 +7014,10 @@
       "arXiv/forecast"
     ],
     "priority": {
-      "score": 84,
-      "reason": "全球上层海洋与海冰概率模拟，直接相关",
+      "score": 87,
+      "reason": "深度学习概率模拟全球上层海洋与海冰",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -7063,10 +7151,26 @@
       "arXiv/surface"
     ],
     "priority": {
-      "score": 71,
-      "reason": "海表温度降尺度，非同化或预报",
+      "score": 79,
+      "reason": "神经网络降尺度提升区域海表温度预报",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
+    },
+    "analysis": {
+      "summary": "针对全球模式海岸SST分辨率不足，提出RCNN统计降尺度，并在西澳海洋热浪案例中解析更精细异常。",
+      "method": "以ACCESS-S2预报为输入、ROMS SST为目标，先用U-Net估计，再以动态缩放残差逐步校正，并设极端事件损失变体。",
+      "evidence": "2011年海洋热浪案例中，RCNN将分辨率由25 km提高至2 km，并识别出ACCESS-S2未解析的精细SST异常。",
+      "limit": "极端事件可能因气候驱动变化缺席训练；摘要未说明定量误差、数据划分及损失变体验证。",
+      "task": "forecast",
+      "methods": [
+        "convolutional-encoders",
+        "general-neural-learning"
+      ],
+      "applications": [
+        "sst",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -7105,9 +7209,9 @@
     ],
     "priority": {
       "score": 35,
-      "reason": "用于金枪鱼渔获预测，非海洋状态同化",
+      "reason": "以海洋遥感数据预测金枪鱼渔获，非目标研究",
       "model": "MiniMax-M4",
-      "basis": "仅标题"
+      "basis": "标题及摘要节选"
     }
   },
   {
@@ -7157,6 +7261,22 @@
       "reason": "SST降尺度属海洋状态重建，但同化不明确",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "针对海表温度降尺度中多尺度结构易被平滑的问题，EddyFlow在跨区域测试中兼顾精度与中尺度谱保真。",
+      "method": "在圣劳伦斯湾训练物理信息双流表示学习框架，并在芬迪湾和墨西哥湾开展零样本及少样本评估。",
+      "evidence": "零样本RMSE降低21%，未见区域相对持续性预测的技巧最高达85.6%，PSD比约为1.00。",
+      "limit": "摘要未说明21%的比较基线、少样本结果及物理约束的具体形式。",
+      "task": "forecast",
+      "methods": [
+        "physics-informed",
+        "general-neural-learning"
+      ],
+      "applications": [
+        "sst",
+        "regional-coastal"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {
@@ -7646,6 +7766,22 @@
       "reason": "区域海气冰浪耦合预报系统，海洋预报直接相关",
       "model": "MiniMax-M4",
       "basis": "仅标题"
+    },
+    "analysis": {
+      "summary": "Borey构建巴伦支—喀拉海多要素高分辨率预报与后报系统，可捕捉大气和海温变率，但存在持续偏差。",
+      "method": "组合WRF、NEMO-SI3和WW3，在约3–6 km网格逐日预报72小时，并生成2015年8月至2023年8月小时后报。",
+      "evidence": "与观测及观测产品比较显示，其能捕捉近地面大气和海温的大部分变率，三日技巧仅小幅变化；海温偏冷、退冰期海冰浓度和出现率偏高、波高偏低。",
+      "limit": "主要误差持续而非快速增长；公开发布尚属计划，摘要未说明所用观测数据集及误差幅度。",
+      "task": "forecast",
+      "methods": [
+        "other-methods"
+      ],
+      "applications": [
+        "regional-coastal",
+        "cross-domain",
+        "cryosphere-deep-ocean"
+      ],
+      "model": "MiniMax-M4"
     }
   },
   {

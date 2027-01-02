@@ -8,7 +8,7 @@
 
 ## 最新发现
 
-arXiv 与 OpenAlex 自动筛选，**316** 篇待审核，含 **71** 篇 AI 摘要解读。以下内容不计入正式馆藏。
+arXiv 与 OpenAlex 自动筛选，**316** 篇待审核，含 **79** 篇 AI 摘要解读。以下内容不计入正式馆藏。
 
 - 2026-12-31 · [Effective climate simulations underpin AI-based ENSO prediction](https://arxiv.org/abs/2612.49687)
 - 2026-12-30 · [Where Does Neural Ocean Emulator Error Live? A Depth-Resolved Decomposition](https://arxiv.org/abs/2612.47530)
